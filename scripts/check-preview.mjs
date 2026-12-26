@@ -1,0 +1,82 @@
+import { chromium } from '@playwright/test'
+import { pathToFileURL } from 'node:url'
+import assert from 'node:assert/strict'
+
+const url = pathToFileURL(process.argv[2] || 'out/HappyWorld-Preview.html').href
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH,
+  args: [
+    '--use-gl=angle',
+    '--enable-webgl',
+    '--ignore-gpu-blocklist',
+    '--use-angle=swiftshader',
+    '--enable-unsafe-swiftshader',
+  ],
+})
+try {
+  for (const mobile of [true, false]) {
+    const p = await browser.newPage({
+      viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 800 },
+      reducedMotion: mobile ? 'reduce' : 'no-preference',
+      offline: true,
+    })
+    const errors = []
+    p.on('pageerror', (e) => errors.push(e.message))
+    p.on('requestfailed', (r) => errors.push(r.url().slice(0, 120)))
+    p.setDefaultTimeout(17000)
+    const atHome = async () => {
+      await p.waitForSelector(mobile ? '.world.ready.lite' : '.world.ready:not(.lite) canvas')
+      assert.equal(await p.title(), 'HappyWorld — Art for Humanity')
+      assert.equal(await p.evaluate(() => scrollY), 0)
+    }
+    await p.goto(url)
+    await atHome()
+    await p.evaluate(() => (window.savedDocument = document))
+    await p.locator('nav .soulLink').click()
+    await p.waitForSelector('.sHero')
+    assert.equal(await p.title(), 'Soul — HappyWorld')
+    assert.equal(p.url(), url + '#soul')
+    await p.getByRole('button', { name: 'Spin the HappyWorld logo' }).click()
+    await p.getByText('Begin practice').click()
+    await p.getByText('Start breathing').click()
+    await p.getByText('Inhale', { exact: true }).first().waitFor()
+    await p.locator('#stretch').scrollIntoViewIfNeeded()
+    await p.getByRole('button', { name: 'Shoulders', exact: true }).click()
+    assert.ok(
+      await p.locator('.posePanel img').evaluate(async (i) => {
+        await i.decode()
+        return i.naturalWidth === 512
+      }),
+    )
+    await p.getByText('Explore the store').click()
+    await p.getByRole('dialog').waitFor()
+    await p.keyboard.press('Escape')
+    await p.waitForSelector('dialog', { state: 'detached' })
+    await p.locator('.sEnd .brand').click()
+    await atHome()
+    await p.getByRole('button', { name: 'All causes' }).click()
+    await p
+      .locator('.entry img')
+      .first()
+      .evaluate(async (i) => i.decode())
+    await p.keyboard.press('Escape')
+    await p.waitForSelector('dialog', { state: 'detached' })
+    await p.locator('nav .soulLink').click()
+    await p.locator('.sHero').waitFor()
+    await p.goBack()
+    await atHome()
+    await p.goForward()
+    await p.locator('.sHero').waitFor()
+    await p.locator('nav a[href="#home"]').click()
+    await atHome()
+    assert.equal(await p.evaluate(() => window.savedDocument === document), true)
+    assert.deepEqual(errors, [])
+    console.log(
+      mobile ? 'Phone' : 'Desktop',
+      'passed offline navigation, exercises, store, gallery, history and return to home',
+    )
+    await p.close()
+  }
+} finally {
+  await browser.close()
+}

@@ -95,3 +95,9 @@ npm run soul:close -- --upload
 A per-date attempt marker prevents duplicate submissions to Studio on the same archive. A successful response creates a receipt with the returned token UID. If a request fails or times out, reconcile the token in Studio before removing an attempt marker. Never retry blindly. The job does not sign or broadcast a Cardano transaction.
 
 When ready, configure minting, distribution and payout in Studio with the beneficiary. Only add a date to `releases` in [the Soul page](app/soul/page.tsx) once the specific edition is approved. The key is YYYY-MM-DD and the value requires `artist`, `beneficiary`, `proceeds` and the confirmed `payUrl` on pay.nmkr.io. Recheck the final token and recipient before opening a sale.
+
+## Single-file preview
+
+Run `npm run preview` to build the production site and export `out/HappyWorld-Preview.html`. Open that one file in a browser to start at the giving tree. Choose **Soul** for the full practice page and **Home** to return. The embedded pages share one document. Both work offline, including the illustrated exercises, gallery, and daily store previews. External websites still require internet. The standalone directory links to Every.org for wider searches.
+
+With Chromium installed, run `node scripts/check-preview.mjs` to test offline navigation, history, the gallery, and the Soul controls. The check also accepts an optional path to a downloaded copy.

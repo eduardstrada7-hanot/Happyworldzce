@@ -8,7 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
-    "soul:close": "node --experimental-strip-types scripts/close-day.mjs"
+    "soul:close": "node --experimental-strip-types scripts/close-day.mjs",
+    "preview": "npm run build && node scripts/preview.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",
@@ -33,6 +34,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.183.1",
+    "esbuild": "0.28.2",
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
