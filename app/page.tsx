@@ -1,5 +1,6 @@
 'use client'
 import { Component, useState, useEffect, useCallback, type ReactNode } from 'react'
+import { Logo } from '../src/Logo'
 import dynamic from 'next/dynamic'
 import {
   ArrowUpRight,
@@ -30,26 +31,6 @@ class Boundary extends Component<{ fail: () => void; children: ReactNode }, { fa
   render() {
     return this.state.failed ? null : this.props.children
   }
-}
-function Logo() {
-  return (
-    <svg
-      viewBox="0 0 44 44"
-      width="42"
-      height="42"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-    >
-      <g transform="rotate(-20 22 22)">
-        <circle cx="22" cy="22" r="19.5" />
-        <ellipse cx="22" cy="22" rx="10" ry="19.5" />
-        <path d="M2.5 22h39M6.7 10Q22 19 37.3 10M6.7 34Q22 25 37.3 34" />
-      </g>
-    </svg>
-  )
 }
 function Spark() {
   return (
@@ -109,7 +90,7 @@ export default function Home() {
         <div className="sky" aria-hidden />
         <header>
           <button className="brand" onClick={() => jump(0)} aria-label="HappyWorld home">
-            <Logo />
+            <Logo small />
             HappyWorld
           </button>
           <nav aria-label="Main">
@@ -129,6 +110,7 @@ export default function Home() {
                 {text}
               </button>
             ))}
+            <a className="soulLink" href="/soul">Soul</a>
           </nav>
         </header>
         <div className="home copy" inert={step > 1}>

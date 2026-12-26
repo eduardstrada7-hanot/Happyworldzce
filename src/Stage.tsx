@@ -203,7 +203,7 @@ function animate(
       -0.31,
     )
     gate.globe.visible = finish
-    gate.globe.rotation.y = time * 0.32
+    gate.globe.rotation.z = 0.31 + 0.14 * Math.sin(time * 0.46)
     gate.rings.forEach((r, n) => {
       r.rotation.set(
         n === 2 && !finish ? time * 0.8 + n : 0.06 * n,

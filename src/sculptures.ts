@@ -1,3 +1,4 @@
+import { bands, links, rings as radii } from './mark'
 import * as T from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { glass } from './materials'
@@ -50,17 +51,27 @@ export function portal() {
     return mesh
   })
   const globe = new T.Group()
-  for (let n = 0; n < 3; n++) {
-    const meridian = new T.Mesh(new T.TorusGeometry(1.9, 0.038, 8, 80), mat)
-    meridian.rotation.y = ((n + 1) * Math.PI) / 4
-    globe.add(meridian)
+  // Cast the same logo as the two-dimensional mark, with metallic chords and inset jewels.
+  const scale = 1.68 / 168
+  const frame: T.BufferGeometry[] = radii.map((r) => new T.TorusGeometry(r * scale, 0.016, 6, 96))
+  for (const { from, to } of links) {
+    const dx = to.x - from.x,
+      dy = to.y - from.y
+    frame.push(
+      new T.CylinderGeometry(0.014, 0.014, scale * Math.hypot(dx, dy), 6)
+        .rotateZ(Math.atan2(dx, dy))
+        .translate((scale * (from.x + to.x)) / 2, (-scale * (from.y + to.y)) / 2, 0),
+    )
   }
-  for (let n = -1; n < 2; n++) {
-    const latitude = new T.Mesh(new T.TorusGeometry(Math.sqrt(1.9 ** 2 - n * n), 0.038, 8, 80), mat)
-    latitude.rotation.x = Math.PI / 2
-    latitude.position.y = n
-    globe.add(latitude)
-  }
+  globe.add(new T.Mesh(mergeGeometries(frame), mat))
+  frame.forEach((f) => f.dispose())
+  const gems = new T.InstancedMesh(new T.SphereGeometry(1, 16, 12), new T.MeshBasicMaterial(), 30)
+  bands.flat().forEach(({ x, y, color, radius }, i) => {
+    const r = scale * radius
+    gems.setMatrixAt(i, new T.Matrix4().makeScale(r, r, r).setPosition(scale * x, -scale * y, 0.04))
+    gems.setColorAt(i, new T.Color(color).multiplyScalar(1.35))
+  })
+  globe.add(gems)
   group.add(globe)
   return { group, mat, rings, globe }
 }

@@ -61,3 +61,37 @@ npm test
 ```
 
 Playwright starts the production app on port 3366. Set `CHROMIUM_PATH` to use an existing Chromium executable. The suite covers WebGL selection, closing a panel, wheel and keyboard travel, mobile swipes, reduced motion, the saved list, contact validation, directory results and checkout gating. External search results are simulated. Tests never transfer funds or publish a message.
+
+## Soul
+
+Open [Soul](http://localhost:3000/soul) or select **Soul** in the main navigation. Tap the sky emblem to rotate the vector version of HappyWorld’s multicolored logo. Its geometry also supplies the 3D finale and breathing guide. The landscape, pose illustrations and text are bundled locally.
+
+The course follows the order of [Illuminating Lives](https://www.illuminatinglives.com/dvd-of-ding-le-mei-original-breathwork/) and draws on [Edwin Dingle’s original lessons](https://iapsop.com/archive/materials/wing_lessons/1930__dingle___science_of_mentalphysics.pdf). HappyWorld uses original mantras and gentler seated movements, without breath holds or forced breathing. Try an individual technique, choose a numbered lesson or turn on continuous playback. Backgrounding the tab, scrolling away from the cues or opening the store pauses the timer. Only the date and completed lesson numbers are stored locally.
+
+[Practice content](src/practices.ts) also covers nine movement categories, including supported Yin poses, mobility, pelvic relaxation and clinician-guided pelvic floor exercise. Each guide includes precautions. Expand the source panels on the page for background, safety references and further reading. These are educational introductions. Arrange qualified clinical review before presenting any program as treatment.
+
+### Daily editions
+
+The reflection changes at midnight in America/New_York. The [store preview](http://localhost:3000/soul#store) shows the last completed day and can recreate past dates on demand. This calendar is a collection of design previews, not a ledger of issued tokens. The first set has 32 original reflections in rotation. Each date seeds distinct mountains, colors and stars. Preserve the original rotation and generator for past dates when adding new work.
+
+Open **Artwork and NFT draft** to download the self-contained SVG and a matching Studio upload JSON file. To generate the same pair on a private server, use Node 24. With no date, the command closes yesterday. It rejects the current day and future days.
+
+```sh
+npm run soul:close
+npm run soul:close -- 2026-12-24
+node --experimental-strip-types --test scripts/close-day.test.mjs
+```
+
+By default the command writes locally under `out/soul`. To retain daily exports, use a persistent absolute path in `SOUL_ARCHIVE_DIR` and schedule the command on one host at 00:01 America/New_York. The website preview works without a host job.
+
+### Optional private Studio upload
+
+No job, live project, mint, wallet or payment link is enabled by this repository. For future token preparation, verify the artwork, supply and metadata template in a dedicated [NMKR Studio](https://studio.nmkr.io/) project with selling turned off. Verify that the project's preview pipeline accepts SVG. Use a private job runner with a persistent archive and inject `SOUL_ARCHIVE_DIR`, `NMKR_SOUL_PROJECT_UID` and `NMKR_API_KEY` into its environment. Keep secrets out of browser code and source control. Only the explicit command below calls [UploadNft](https://docs.nmkr.io/nmkr-studio-api/api-examples/project/upload-file-and-metadata).
+
+```sh
+npm run soul:close -- --upload
+```
+
+A per-date attempt marker prevents duplicate submissions to Studio on the same archive. A successful response creates a receipt with the returned token UID. If a request fails or times out, reconcile the token in Studio before removing an attempt marker. Never retry blindly. The job does not sign or broadcast a Cardano transaction.
+
+When ready, configure minting, distribution and payout in Studio with the beneficiary. Only add a date to `releases` in [the Soul page](app/soul/page.tsx) once the specific edition is approved. The key is YYYY-MM-DD and the value requires `artist`, `beneficiary`, `proceeds` and the confirmed `payUrl` on pay.nmkr.io. Recheck the final token and recipient before opening a sale.

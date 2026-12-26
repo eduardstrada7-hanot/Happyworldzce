@@ -7,7 +7,8 @@
     "build": "next build --webpack",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "playwright test"
+    "test": "playwright test",
+    "soul:close": "node --experimental-strip-types scripts/close-day.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",
