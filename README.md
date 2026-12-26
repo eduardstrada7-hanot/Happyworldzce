@@ -1,6 +1,6 @@
 # HappyWorld
 
-HappyWorld connects digital art collectors with humanitarian and environmental causes. Follow the illuminated tree into nine artworks, open a cause to learn about the nonprofit, or search **All causes**. The featured organizations have public giving links. The original preview art is independent and no affiliation, approved sale, or donation percentage is implied.
+Follow the illuminated tree to nine causes. Each card opens a directory of ten organizations. Each of the 90 organizations has a page with a mission summary, official website and three HappyWorld art previews. No partnership, sale or allocation of proceeds is implied.
 
 ## Run locally
 
@@ -16,11 +16,17 @@ Open [localhost:3000](http://localhost:3000). Use a Next.js server or compatible
 ## Explore
 
 - Scroll, swipe or use arrow keys and Page Up or Page Down. Home and End jump to the opening and contact scenes.
-- Select a glowing branch marker, a panel or the name below it. Escape returns to the same position.
-- Use **All causes** to search the featured works and filter by topic. Hearts save cause IDs in this browser’s local storage.
+- Choose a branch, gallery panel or title to open a cause. Select an organization to see its collection. Swipe, use arrow keys or select a thumbnail to change works. Open the large image to see more detail. Escape steps back from the viewer, collection and cause to the same card.
+- Use **All causes** to search all 90 organizations and filter by topic. Hearts save organization IDs in this browser’s local storage. The original nine saved entries are still recognized.
 - Use the motion control to stop ambient movement. Reduced motion, data saver and devices without WebGL 2 start with a lightweight version. The same version is available at [/?lite=1](http://localhost:3000/?lite=1).
 
 The fixed canvas uses React Three Fiber. The tree uses a textured relief with orbiting geometry and thousands of separately animated leaves. ScrollTrigger and Lenis share a normalized scroll position with the camera, the shader particles and the helical gallery. The panels are individually raycast 3D meshes with a refractive edge shader. The renderer reduces pixel density and particle count and drops bloom on slower devices.
+
+## Organization pages and sources
+
+[src/roster.json](src/roster.json) contains the organization names, focus areas, collection titles, summaries and source URLs. Each profile links to its source through **Official website**. Mission summaries were researched using the organizations’ own public information on December 26, 2026. Inclusion is independent of endorsement or tax status.
+
+[src/catalog.ts](src/catalog.ts) maps these records to routes such as `/causes/water` and `/causes/water/water-org`. The Next.js build generates the nine cause pages and 90 individual storefronts. Keep each group aligned with [src/causes.ts](src/causes.ts). Keep the original organization first for compatibility with saved IDs. Preserve the order of entries because it determines the colors and compositions of the 270 concept previews in [src/Print.tsx](src/Print.tsx). Each collection combines a glass emblem, a landscape and a geometric drawing.
 
 ## Publish a fundraising edition
 
@@ -29,18 +35,19 @@ The gallery is curated through [src/causes.ts](src/causes.ts). The default check
 1. Get the organization’s authorization, the artist’s permission and a written allocation of proceeds. Confirm the official website and beneficiary.
 2. Create the project in [NMKR Studio](https://studio.nmkr.io/) with the nonprofit’s artist or HappyWorld. Configure the Cardano policy, artwork, metadata, supply, prices and payout destination there.
 3. Enable the intended sale and copy its [hosted NMKR Pay link](https://docs.nmkr.io/nmkr-studio/how-to-quick-start-tutorials/how-to-sell-tokens). Check that the project or specific token, payout, network and pricing are correct before publishing.
-4. Update the corresponding cause and use its authorized preview in `public/art/`. Image filenames use the zero-based array position, such as `0.webp` for the first entry. Set the optional `edition` fields on that entry.
+4. Add an approved WebP to `public/collections/`. In [src/catalog.ts](src/catalog.ts), add an entry to `releases` for that single work. Its key combines the organization ID, a hyphen and the zero-based work index (0, 1 or 2). For example, the first preview for Water.org would use this structure once approved.
 
 ```ts
-edition: {
+'water-org-0': {
+  image: '/collections/approved-work.webp',
   artist: 'Approved display name',
   proceeds: 'Insert the agreed allocation, fees and beneficiary here.',
   payUrl: 'Paste the approved HTTPS payment link here'
 }
 ```
 
-5. Rebuild and check the displayed terms and checkout destination. A valid link on `pay.nmkr.io` and nonempty artist and proceeds fields expose **Collect on NMKR**. Link checks cannot verify who controls the payout wallet. NMKR handles wallet connection, payment and minting. HappyWorld does not sign transactions or receive wallet credentials.
-6. To close an edition, disable it in Studio, remove the edition field and redeploy.
+5. Rebuild and check the image, terms and checkout destination. An image path, valid link on `pay.nmkr.io` and nonempty artist and proceeds fields expose **Collect on NMKR** for that work only. Link checks cannot verify who controls the payout wallet. NMKR handles wallet connection, payment and minting. HappyWorld does not sign transactions or receive wallet credentials.
+6. To close an edition, disable it in Studio, remove the release entry and redeploy.
 
 ## Directory and contact
 
@@ -60,7 +67,7 @@ npx playwright install chromium
 npm test
 ```
 
-Playwright starts the production app on port 3366. Set `CHROMIUM_PATH` to use an existing Chromium executable. The suite covers WebGL selection, closing a panel, wheel and keyboard travel, mobile swipes, reduced motion, the saved list, contact validation, directory results and checkout gating. External search results are simulated. Tests never transfer funds or publish a message.
+Playwright starts the production app on port 3366. Set `CHROMIUM_PATH` to use an existing Chromium executable. The suite covers WebGL selection, all 99 directory and storefront routes, artwork selection, wheel and keyboard travel, mobile swipes, reduced motion, the saved list, contact validation, directory results and checkout gating. External search results are simulated. Tests never transfer funds or publish a message.
 
 ## Soul
 
@@ -98,6 +105,6 @@ When ready, configure minting, distribution and payout in Studio with the benefi
 
 ## Single-file preview
 
-Run `npm run preview` to build the production site and export `out/HappyWorld-Preview.html`. Open that one file in a browser to start at the giving tree. Choose **Soul** for the full practice page and **Home** to return. The embedded pages share one document. Both work offline, including the illustrated exercises, gallery, and daily store previews. External websites still require internet. The standalone directory links to Every.org for wider searches.
+Run `npm run preview` to build the production site and export `out/HappyWorld-Preview.html`. Open that one file in a browser to start at the giving tree. Choose **Soul** for the full practice page and **Home** to return. The embedded pages share one document. All routes work offline, including the illustrated exercises, gallery, organization pages and daily store previews. The file uses addresses such as `#causes/water/water-org` so no server is needed. External websites still require internet. The standalone directory links to Every.org for wider searches.
 
 With Chromium installed, run `node scripts/check-preview.mjs` to test offline navigation, history, the gallery, and the Soul controls. The check also accepts an optional path to a downloaded copy.

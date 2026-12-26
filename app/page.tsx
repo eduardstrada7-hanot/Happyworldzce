@@ -15,7 +15,8 @@ import {
   Aperture,
 } from 'lucide-react'
 import { causes, first, last, lab, finale, end, number, stops, scenes, clamp } from '../src/causes'
-import { Contact, Detail, Dialog, Directory, type Overlay } from '../src/dialogs'
+import { Contact, Dialog, Directory, type Overlay } from '../src/dialogs'
+import { shopURL, roster } from '../src/catalog'
 import { useJourney } from '../src/useJourney'
 
 const Stage = dynamic(() => import('../src/Stage'), { ssr: false })
@@ -41,10 +42,10 @@ function Spark() {
 }
 export default function Home() {
   const [overlay, show] = useState<Overlay>(null)
-  const [fromIndex, from] = useState(false)
+  const [entering, enter] = useState<number | null>(null)
   const [saved, save] = useState<string[]>([])
   const { step, path, paused, simple, jump, toggle, fail, loaded, ready, rendered } = useJourney(
-    overlay !== null,
+    overlay !== null || entering !== null,
   )
   const gallery = step >= first && step <= last
   const current = clamp(step - first, 0, causes.length - 1)
@@ -55,25 +56,28 @@ export default function Home() {
       if (Array.isArray(ids)) save(ids)
     } catch {}
   }, [])
-  const open = useCallback(
-    (idx: number) => {
-      from(false)
-      path.selected = idx
-      show(idx)
-    },
-    [path],
-  )
-  const close = () => {
-    path.selected = -1
-    show(null)
-  }
-  const toggleSave = (id: string) => {
-    const value = saved.includes(id) ? saved.filter((v) => v !== id) : [...saved, id]
-    save(value)
-    try {
-      localStorage.setItem('hw-saved', JSON.stringify(value))
-    } catch {}
-  }
+  const open = useCallback((idx: number) => enter(idx), [])
+  useEffect(() => {
+    if (entering === null) return
+    path.selected = entering
+    const reset = () => {
+      path.selected = -1
+      enter(null)
+    }
+    const t = window.setTimeout(
+      () => {
+        if (gallery) history.replaceState(history.state, '', '#gallery/' + causes[current].id)
+        window.location.assign(shopURL(entering))
+      },
+      paused ? 0 : 240,
+    )
+    window.addEventListener('pageshow', reset)
+    return () => {
+      window.clearTimeout(t)
+      window.removeEventListener('pageshow', reset)
+      path.selected = -1
+    }
+  }, [entering, path, paused, current, gallery])
   return (
     <main id="journey" style={{ height: 'calc(100dvh + ' + end * 72 + 'svh)' }}>
       <div
@@ -110,7 +114,9 @@ export default function Home() {
                 {text}
               </button>
             ))}
-            <a className="soulLink" href="/soul">Soul</a>
+            <a className="soulLink" href="/soul">
+              Soul
+            </a>
           </nav>
         </header>
         <div className="home copy" inert={step > 1}>
@@ -193,7 +199,7 @@ export default function Home() {
                 {number(current + 1)} / {number(causes.length)}
               </span>
               <span>
-                {causes[current].org} <ArrowUpRight size={16} />
+                {roster[current].length} organizations <ArrowUpRight size={16} />
               </span>
             </button>
             <button
@@ -295,35 +301,11 @@ export default function Home() {
       {overlay !== null && (
         <Dialog
           key={overlay}
-          label={
-            typeof overlay === 'number'
-              ? causes[overlay].org
-              : overlay === 'index'
-                ? 'Cause directory'
-                : 'Contact HappyWorld'
-          }
-          close={close}
-          detail={typeof overlay === 'number'}
+          label={overlay === 'index' ? 'Cause directory' : 'Contact HappyWorld'}
+          close={() => show(null)}
+          detail={false}
         >
-          {overlay === 'index' ? (
-            <Directory
-              choose={(n) => {
-                from(true)
-                show(n)
-              }}
-              saved={saved}
-            />
-          ) : overlay === 'contact' ? (
-            <Contact />
-          ) : (
-            <Detail
-              idx={overlay}
-              fromIndex={fromIndex}
-              back={() => show('index')}
-              saved={saved.includes(causes[overlay].id)}
-              toggle={() => toggleSave(causes[overlay].id)}
-            />
-          )}
+          {overlay === 'index' ? <Directory saved={saved} /> : <Contact />}
         </Dialog>
       )}
     </main>

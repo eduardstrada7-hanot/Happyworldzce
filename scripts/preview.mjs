@@ -5,7 +5,7 @@ import { basename } from 'node:path'
 const data = (path, type) => 'data:' + type + ';base64,' + readFileSync(path).toString('base64')
 const icon = data('app/icon.svg', 'image/svg+xml')
 const images = {}
-for (const group of ['art', 'soul']) {
+for (const group of ['art', 'soul', 'collections']) {
   for (const name of readdirSync('public/' + group).filter((n) => n.endsWith('.webp'))) {
     const path = '/' + group + '/' + name
     images[path] = data('public' + path, 'image/webp')
@@ -49,7 +49,6 @@ const offline = {
           /'url\(\/art\/' \+ (current|idx) \+ '\.webp\)'/g,
           "'url('+__files['/art/'+$1+'.webp']+')'",
         )
-        .replace("'/art/' + c.i + '.webp'", "__files['/art/'+c.i+'.webp']")
         .replace("'/soul/stretch-' + index + '.webp'", "__files['/soul/stretch-'+index+'.webp']")
         // No server directory API exists in a downloaded file. Keep the public search link.
         .replace(

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowRight, ArrowUpRight, ChevronLeft, Search, X, ExternalLink, Heart } from 'lucide-react'
-import { causes, approvedPayLink, number } from './causes'
+import { ArrowRight, ArrowUpRight, Search, X, ExternalLink, Heart } from 'lucide-react'
+import { causes } from './causes'
+import { matches, organizations, shopURL, imagePath } from './catalog'
 
-export type Overlay = 'index' | 'contact' | number | null
+export type Overlay = 'index' | 'contact' | null
 const external = { target: '_blank', rel: 'noopener noreferrer' }
 export function Dialog({
   close,
@@ -128,24 +129,39 @@ function MoreResults({ term }: { term: string }) {
     </div>
   )
 }
-export function Directory({ choose, saved }: { choose: (n: number) => void; saved: string[] }) {
+export function Directory({ saved }: { saved: string[] }) {
   const [query, search] = useState('')
   const [category, filter] = useState('All')
-  const results = causes
-    .map((c, i) => ({ ...c, i }))
-    .filter(
-      (c) =>
-        (category === 'All' ||
-          c.category === category ||
-          (category === 'Saved' && saved.includes(c.id))) &&
-        [c.title, c.org, c.artwork, c.category]
-          .join(' ')
-          .toLowerCase()
-          .includes(query.toLowerCase().trim()),
-    )
+  const byOrg = !!query.trim() || category === 'Saved'
+  const results = byOrg
+    ? organizations
+        .filter(
+          (org) =>
+            (category === 'All' ||
+              causes[org.which].category === category ||
+              (category === 'Saved' &&
+                (saved.includes(org.id) ||
+                  (org.position === 0 && saved.includes(causes[org.which].id))))) &&
+            matches(org, query),
+        )
+        .map((org) => ({
+          name: org.name,
+          info: causes[org.which].title + ' · ' + org.focus,
+          i: org.which,
+          id: org.id,
+        }))
+    : causes
+        .map((c, i) => ({
+          name: c.title,
+          info: '10 organizations',
+          i,
+          id: undefined,
+          category: c.category,
+        }))
+        .filter((c) => category === 'All' || category === c.category)
   return (
     <section className="directory">
-      <p className="kicker">HappyWorld / Directory</p>
+      <p className="kicker">9 causes · 90 organizations</p>
       <h2>Explore causes</h2>
       <label className="query">
         <Search size={19} />
@@ -168,97 +184,26 @@ export function Directory({ choose, saved }: { choose: (n: number) => void; save
       </div>
       <div className="results" data-lenis-prevent>
         {results.map((c) => (
-          <button className="entry" key={c.id} onClick={() => choose(c.i)}>
-            <img src={'/art/' + c.i + '.webp'} alt="" width="74" height="48" />
+          <a className="entry" key={c.name} href={shopURL(c.i, c.id)}>
+            <img src={imagePath('/art/' + c.i + '.webp')} alt="" width="74" height="48" />
             <span className="flex-1">
-              {c.org}
-              <small>{c.title}</small>
+              {c.name}
+              <small>{c.info}</small>
             </span>
-            {saved.includes(c.id) && <Heart size={14} fill="currentColor" />}
+            {c.id && saved.includes(c.id) && <Heart size={14} fill="currentColor" />}
             <ArrowUpRight size={19} />
-          </button>
+          </a>
         ))}
         {!results.length && (
           <p role="status" className="py-5">
             {category === 'Saved' && !saved.length
-              ? 'Select the heart on a cause to save it on this device.'
+              ? 'Select the heart on an organization to save it on this device.'
               : 'No matching causes. Try another search or filter.'}
           </p>
         )}
         {category === 'All' && <MoreResults key={query} term={query.trim()} />}
       </div>
     </section>
-  )
-}
-
-export function Detail({
-  idx,
-  fromIndex,
-  back,
-  saved,
-  toggle,
-}: {
-  idx: number
-  fromIndex: boolean
-  back: () => void
-  saved: boolean
-  toggle: () => void
-}) {
-  const c = causes[idx],
-    link = approvedPayLink(c.edition)
-  return (
-    <article className="cause">
-      <div className="artwork" style={{ backgroundImage: 'url(/art/' + idx + '.webp)' }}>
-        {fromIndex && (
-          <button className="back" onClick={back}>
-            <ChevronLeft size={16} /> All causes
-          </button>
-        )}
-        <div>
-          <span className="kicker">
-            {link ? 'Cardano NFT' : 'Artwork preview'} / {number(idx + 1)}
-          </span>
-          <h2>{c.artwork}</h2>
-        </div>
-      </div>
-      <div className="details">
-        <div className="flex justify-between items-center gap-3">
-          <span className="kicker" style={{ color: c.hue }}>
-            {c.title}
-          </span>
-          <button
-            className="circle"
-            aria-label={saved ? 'Remove from saved' : 'Save cause'}
-            aria-pressed={saved}
-            onClick={toggle}
-          >
-            <Heart size={18} fill={saved ? 'currentColor' : 'none'} />
-          </button>
-        </div>
-        <h2>{c.org}</h2>
-        <p>{c.about}</p>
-        {link && c.edition ? (
-          <div className="edition">
-            <b>Art by {c.edition.artist}</b>
-            <p>{c.edition.proceeds}</p>
-            <a className="cta" {...external} href={link}>
-              Collect on NMKR <ArrowUpRight />
-            </a>
-          </div>
-        ) : (
-          <div className="edition">
-            <b>Independent art preview</b>
-            <p>
-              No NFT is for sale. This listing does not imply a partnership. Donations go through the
-              organization’s own site.
-            </p>
-          </div>
-        )}
-        <a className={link ? 'external' : 'cta'} {...external} href={c.donate}>
-          Donate directly <ArrowUpRight />
-        </a>
-      </div>
-    </article>
   )
 }
 

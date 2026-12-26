@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { type Journey, clamp, smooth, first, last, end, lab, finale } from './causes'
+import { causes, type Journey, clamp, smooth, first, last, end, lab, finale } from './causes'
 
 export function useJourney(blocked: boolean) {
   const [paused, pause] = useState(false)
@@ -49,6 +49,12 @@ export function useJourney(blocked: boolean) {
     load(true)
   }, [])
   useEffect(() => {
+    const restore = () => {
+      const idx = causes.findIndex((c) => location.hash === '#gallery/' + c.id)
+      if (idx >= 0) window.scrollTo({ top: (first + idx) * distance(), behavior: 'instant' })
+    }
+    restore()
+    window.addEventListener('hashchange', restore)
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const data = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
     graphics.current =
@@ -65,6 +71,7 @@ export function useJourney(blocked: boolean) {
     const timeout = setTimeout(() => load(true), 3800)
     return () => {
       clearTimeout(timeout)
+      window.removeEventListener('hashchange', restore)
       motion.removeEventListener('change', simpleMode)
     }
   }, [path])

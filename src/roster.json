@@ -1,0 +1,740 @@
+[
+  [
+    {
+      "id": "charity-water",
+      "name": "charity: water",
+      "focus": "Community water systems",
+      "series": "First Drop",
+      "mission": "Local partners build and maintain wells, taps and filters so families can collect safe drinking water closer to home.",
+      "website": "https://www.charitywater.org/"
+    },
+    {
+      "id": "water-org",
+      "name": "Water.org",
+      "focus": "Household financing",
+      "series": "Ripple Effect",
+      "mission": "Local lenders offer small loans that help families pay for their own water connection or toilet.",
+      "website": "https://water.org/"
+    },
+    {
+      "id": "wateraid",
+      "name": "WaterAid America",
+      "focus": "Sanitation and hygiene",
+      "series": "Source of Life",
+      "mission": "WaterAid works with communities and governments to bring clean water, toilets and handwashing facilities to homes, schools and health centers.",
+      "website": "https://www.wateraid.org/us/"
+    },
+    {
+      "id": "water-project",
+      "name": "The Water Project",
+      "focus": "Water in sub-Saharan Africa",
+      "series": "Deep Wells",
+      "mission": "Teams build and repair water points with local communities in sub-Saharan Africa, then check whether the water keeps flowing.",
+      "website": "https://thewaterproject.org/"
+    },
+    {
+      "id": "water-for-people",
+      "name": "Water For People",
+      "focus": "District water services",
+      "series": "Common Current",
+      "mission": "The organization works with local governments and service providers to keep water and sanitation available across entire districts.",
+      "website": "https://www.waterforpeople.org/"
+    },
+    {
+      "id": "water-for-good",
+      "name": "Water for Good",
+      "focus": "Long-term maintenance",
+      "series": "After the Rain",
+      "mission": "Local teams install and maintain drinking water systems and support sanitation and hygiene in African communities.",
+      "website": "https://www.waterforgood.org/"
+    },
+    {
+      "id": "water-mission",
+      "name": "Water Mission",
+      "focus": "Emergency water",
+      "series": "Clear Horizon",
+      "mission": "Engineers design safe water systems for communities, refugee settlements and places recovering from disaster.",
+      "website": "https://watermission.org/"
+    },
+    {
+      "id": "water4",
+      "name": "Water4",
+      "focus": "Local water enterprises",
+      "series": "Blue Economy",
+      "mission": "Water4 trains and supports local entrepreneurs who run water services in communities across Africa.",
+      "website": "https://www.water4.org/"
+    },
+    {
+      "id": "water-is-life",
+      "name": "WATERisLIFE Global",
+      "focus": "Safe drinking water",
+      "series": "Spring Tide",
+      "mission": "Community projects combine access to drinking water with hygiene education in Africa and Latin America.",
+      "website": "https://waterislife.org/"
+    },
+    {
+      "id": "water1st",
+      "name": "Water1st International",
+      "focus": "Piped water at home",
+      "series": "The Last Mile",
+      "mission": "Water1st supports locally run systems that bring piped drinking water to homes and reduce long trips to collect it.",
+      "website": "https://water1st.org/"
+    }
+  ],
+  [
+    {
+      "id": "msf",
+      "name": "Doctors Without Borders",
+      "focus": "Emergency medicine",
+      "series": "Pulse",
+      "mission": "Medical teams care for people facing conflict, disease outbreaks and disasters, including those cut off from routine treatment.",
+      "website": "https://www.doctorswithoutborders.org/"
+    },
+    {
+      "id": "direct-relief",
+      "name": "Direct Relief",
+      "focus": "Medicine and supplies",
+      "series": "Lifeline",
+      "mission": "Health centers and emergency responders receive medicines, protective equipment and medical supplies where resources are scarce.",
+      "website": "https://www.directrelief.org/"
+    },
+    {
+      "id": "americares",
+      "name": "Americares",
+      "focus": "Health in emergencies",
+      "series": "Steady Hands",
+      "mission": "Americares helps local clinics care for patients by supplying medicines, responding to emergencies and supporting recovery.",
+      "website": "https://www.americares.org/"
+    },
+    {
+      "id": "pih",
+      "name": "Partners In Health",
+      "focus": "Community health systems",
+      "series": "A Place to Heal",
+      "mission": "Teams work alongside public health services to train staff and expand access to care in underserved communities.",
+      "website": "https://www.pih.org/"
+    },
+    {
+      "id": "imc",
+      "name": "International Medical Corps",
+      "focus": "First responders",
+      "series": "Field Notes",
+      "mission": "Emergency teams deliver health services during crises and train local health workers to respond to future emergencies.",
+      "website": "https://internationalmedicalcorps.org/"
+    },
+    {
+      "id": "project-hope",
+      "name": "Project HOPE",
+      "focus": "Health worker training",
+      "series": "Vital Signs",
+      "mission": "Project HOPE supports frontline health workers with training and supplies, from disaster response to care for mothers and newborns.",
+      "website": "https://www.projecthope.org/"
+    },
+    {
+      "id": "mercy-ships",
+      "name": "Mercy Ships",
+      "focus": "Hospital ships",
+      "series": "The Healing Port",
+      "mission": "Volunteer medical teams provide surgery aboard hospital ships and share surgical skills with local health professionals.",
+      "website": "https://www.mercyships.org/"
+    },
+    {
+      "id": "operation-smile",
+      "name": "Operation Smile",
+      "focus": "Cleft care",
+      "series": "Bright Expressions",
+      "mission": "Surgical teams and local health professionals work together to provide care for people born with cleft conditions.",
+      "website": "https://www.operationsmile.org/"
+    },
+    {
+      "id": "fistula-foundation",
+      "name": "Fistula Foundation",
+      "focus": "Maternal health",
+      "series": "Quiet Strength",
+      "mission": "The foundation funds surgery and supports clinicians who care for women living with obstetric fistula after childbirth.",
+      "website": "https://fistulafoundation.org/"
+    },
+    {
+      "id": "orbis",
+      "name": "Orbis International",
+      "focus": "Eye care",
+      "series": "Spectrum of Sight",
+      "mission": "Orbis trains eye care professionals and works with hospitals to prevent avoidable vision loss and make treatment more accessible.",
+      "website": "https://www.orbis.org/en/"
+    }
+  ],
+  [
+    {
+      "id": "wwf",
+      "name": "World Wildlife Fund",
+      "focus": "Habitats and biodiversity",
+      "series": "Forest Guardian",
+      "mission": "WWF works with local communities to protect threatened species and the forests, rivers and oceans they depend on.",
+      "website": "https://www.worldwildlife.org/"
+    },
+    {
+      "id": "wcs",
+      "name": "Wildlife Conservation Society",
+      "focus": "Field conservation",
+      "series": "Living Territories",
+      "mission": "Scientists and conservation teams work with communities to safeguard wildlife and large areas of intact habitat on land and at sea.",
+      "website": "https://www.wcs.org/"
+    },
+    {
+      "id": "awf",
+      "name": "African Wildlife Foundation",
+      "focus": "African landscapes",
+      "series": "Savanna Light",
+      "mission": "African-led conservation programs protect wildlife corridors and help communities earn livelihoods that sustain the surrounding landscape.",
+      "website": "https://www.awf.org/"
+    },
+    {
+      "id": "panthera",
+      "name": "Panthera",
+      "focus": "Wild cats",
+      "series": "Eyes of the Night",
+      "mission": "Researchers track wild cats and work with communities to protect their habitats and reduce conflict with people.",
+      "website": "https://panthera.org/"
+    },
+    {
+      "id": "save-the-elephants",
+      "name": "Save the Elephants",
+      "focus": "Elephant research",
+      "series": "Memory Trails",
+      "mission": "The team follows elephant movements, studies behavior and helps communities find ways to share land with herds.",
+      "website": "https://www.savetheelephants.org/"
+    },
+    {
+      "id": "jane-goodall",
+      "name": "Jane Goodall Institute",
+      "focus": "Chimpanzees and forests",
+      "series": "Canopy Voices",
+      "mission": "Long-term research, community conservation and youth programs help protect chimpanzees and the forests where they live.",
+      "website": "https://janegoodall.org/"
+    },
+    {
+      "id": "defenders",
+      "name": "Defenders of Wildlife",
+      "focus": "North American species",
+      "series": "Wild Passage",
+      "mission": "Defenders works to recover imperiled wildlife through habitat protection, policy advocacy and projects that help people coexist with wildlife.",
+      "website": "https://defenders.org/"
+    },
+    {
+      "id": "ifaw",
+      "name": "International Fund for Animal Welfare",
+      "focus": "Rescue and rehabilitation",
+      "series": "A Second Wild",
+      "mission": "IFAW rescues animals in distress and protects habitats so recovering animals have places to return to.",
+      "website": "https://www.ifaw.org/"
+    },
+    {
+      "id": "wildnet",
+      "name": "Wildlife Conservation Network",
+      "focus": "Local conservationists",
+      "series": "Connected Lands",
+      "mission": "The network connects field conservationists with funding and practical support to protect threatened species alongside local communities.",
+      "website": "https://wildnet.org/"
+    },
+    {
+      "id": "fossey",
+      "name": "Dian Fossey Gorilla Fund",
+      "focus": "Gorillas and great apes",
+      "series": "Mist Keepers",
+      "mission": "Field teams monitor and protect gorillas, study forest ecosystems and support education near gorilla habitats.",
+      "website": "https://gorillafund.org/"
+    }
+  ],
+  [
+    {
+      "id": "unicef",
+      "name": "UNICEF USA",
+      "focus": "Child health and safety",
+      "series": "Star Chaser",
+      "mission": "UNICEF USA raises funds and advocates for programs that help children get vaccines, nutrition, safe water and education in emergencies.",
+      "website": "https://www.unicefusa.org/"
+    },
+    {
+      "id": "save-the-children",
+      "name": "Save the Children",
+      "focus": "Early learning and relief",
+      "series": "Tomorrow’s Sky",
+      "mission": "The organization runs health, education and protection programs for children in the United States and around the world.",
+      "website": "https://www.savethechildren.org/"
+    },
+    {
+      "id": "childfund",
+      "name": "ChildFund International",
+      "focus": "Child protection",
+      "series": "Growing Together",
+      "mission": "ChildFund works with local organizations to help children stay safe, keep learning and build skills as they grow.",
+      "website": "https://www.childfund.org/"
+    },
+    {
+      "id": "sos",
+      "name": "SOS Children’s Villages USA",
+      "focus": "Family care",
+      "series": "Circles of Care",
+      "mission": "SOS supports families at risk of separation and helps provide care for children who cannot live with their parents.",
+      "website": "https://www.sos-usa.org/"
+    },
+    {
+      "id": "make-a-wish",
+      "name": "Make-A-Wish America",
+      "focus": "Children’s wishes",
+      "series": "One Bright Wish",
+      "mission": "Volunteers, families and local chapters work together to grant personal wishes for children with critical illnesses.",
+      "website": "https://wish.org/"
+    },
+    {
+      "id": "cdf",
+      "name": "Children’s Defense Fund",
+      "focus": "Children’s rights",
+      "series": "A Louder Voice",
+      "mission": "The fund advocates for policies that protect children and supports learning and youth leadership through community programs.",
+      "website": "https://www.childrensdefense.org/"
+    },
+    {
+      "id": "bbbs",
+      "name": "Big Brothers Big Sisters of America",
+      "focus": "Youth mentoring",
+      "series": "Side by Side",
+      "mission": "Local agencies match young people with adult mentors and support those relationships over time.",
+      "website": "https://www.bbbs.org/"
+    },
+    {
+      "id": "plan",
+      "name": "Plan International USA",
+      "focus": "Girls and young people",
+      "series": "Equal Stars",
+      "mission": "Plan supports girls and young people as they challenge barriers to education, safety and opportunities in their communities.",
+      "website": "https://www.planusa.org/"
+    },
+    {
+      "id": "world-vision",
+      "name": "World Vision",
+      "focus": "Family well-being",
+      "series": "Small Wonders",
+      "mission": "World Vision works with communities on health, nutrition, water and family livelihoods and supports children during emergencies.",
+      "website": "https://www.worldvision.org/"
+    },
+    {
+      "id": "covenant-house",
+      "name": "Covenant House",
+      "focus": "Youth homelessness",
+      "series": "Night Shelter",
+      "mission": "Young people experiencing homelessness can find a safe place to stay, meals and support with education, health and employment.",
+      "website": "https://www.covenanthouse.org/"
+    }
+  ],
+  [
+    {
+      "id": "irc",
+      "name": "International Rescue Committee",
+      "focus": "Crisis response and resettlement",
+      "series": "The Crossing",
+      "mission": "The IRC helps people displaced by conflict or disaster find safety, access health services and rebuild their lives.",
+      "website": "https://www.rescue.org/"
+    },
+    {
+      "id": "asap",
+      "name": "Asylum Seeker Advocacy Project",
+      "focus": "Asylum information",
+      "series": "Finding North",
+      "mission": "A network of people seeking asylum in the United States shares legal information, practical resources and advocacy tools.",
+      "website": "https://asaptogether.org/en/"
+    },
+    {
+      "id": "hias",
+      "name": "HIAS",
+      "focus": "Refugee legal services",
+      "series": "New Coordinates",
+      "mission": "HIAS works with displaced people on legal protection, mental health support and economic inclusion.",
+      "website": "https://hias.org/"
+    },
+    {
+      "id": "refugees-international",
+      "name": "Refugees International",
+      "focus": "Displacement policy",
+      "series": "Open Roads",
+      "mission": "Field researchers document displacement and press governments and aid agencies for stronger protection and assistance.",
+      "website": "https://www.refugeesinternational.org/"
+    },
+    {
+      "id": "nrc",
+      "name": "Norwegian Refugee Council",
+      "focus": "Emergency assistance",
+      "series": "Safe Ground",
+      "mission": "NRC helps people forced to leave home with shelter, education, legal information, water and other essentials.",
+      "website": "https://www.nrc.no/"
+    },
+    {
+      "id": "drc",
+      "name": "Danish Refugee Council",
+      "focus": "Displacement and recovery",
+      "series": "Homeward Compass",
+      "mission": "Teams support displaced people and host communities with emergency relief, protection and ways to earn a living.",
+      "website": "https://drc.ngo/"
+    },
+    {
+      "id": "wrc",
+      "name": "Women’s Refugee Commission",
+      "focus": "Women and girls in crisis",
+      "series": "Unbroken Thread",
+      "mission": "Researchers work with displaced women and girls to improve access to safety, health services and economic opportunities.",
+      "website": "https://www.womensrefugeecommission.org/"
+    },
+    {
+      "id": "global-refuge",
+      "name": "Global Refuge",
+      "focus": "Welcoming newcomers",
+      "series": "First Welcome",
+      "mission": "Local partners help refugees and immigrants settle into new communities and connect with housing, employment and family services.",
+      "website": "https://www.globalrefuge.org/"
+    },
+    {
+      "id": "refugepoint",
+      "name": "RefugePoint",
+      "focus": "Lasting solutions",
+      "series": "A New Latitude",
+      "mission": "RefugePoint helps refugees pursue resettlement and build independent lives in the communities where they live.",
+      "website": "https://www.refugepoint.org/"
+    },
+    {
+      "id": "uscri",
+      "name": "U.S. Committee for Refugees and Immigrants",
+      "focus": "Newcomer services",
+      "series": "Distant Shores",
+      "mission": "USCRI connects refugees and immigrants with resettlement services, legal help and support for children and families.",
+      "website": "https://refugees.org/"
+    }
+  ],
+  [
+    {
+      "id": "wck",
+      "name": "World Central Kitchen",
+      "focus": "Meals in emergencies",
+      "series": "Harvest Light",
+      "mission": "Local cooks and volunteer teams prepare fresh meals for people facing disasters, displacement and other emergencies.",
+      "website": "https://wck.org/"
+    },
+    {
+      "id": "feeding-america",
+      "name": "Feeding America",
+      "focus": "Food banks and pantries",
+      "series": "Shared Table",
+      "mission": "A nationwide network of food banks and local partners moves food to people facing hunger in the United States.",
+      "website": "https://www.feedingamerica.org/our-work/"
+    },
+    {
+      "id": "action-against-hunger",
+      "name": "Action Against Hunger",
+      "focus": "Malnutrition",
+      "series": "Seeds of Recovery",
+      "mission": "Teams help children access treatment for malnutrition and support families with food, safe water and ways to grow crops.",
+      "website": "https://www.actionagainsthunger.org/"
+    },
+    {
+      "id": "wfp-usa",
+      "name": "World Food Program USA",
+      "focus": "Emergency food assistance",
+      "series": "Grain by Grain",
+      "mission": "This US nonprofit raises support for the UN World Food Programme’s emergency assistance, school meals and work with farming communities.",
+      "website": "https://www.wfpusa.org/"
+    },
+    {
+      "id": "hunger-project",
+      "name": "The Hunger Project",
+      "focus": "Community food security",
+      "series": "Roots of Change",
+      "mission": "Community leaders organize local solutions to hunger through farming, nutrition, education and women’s leadership.",
+      "website": "https://thp.org/"
+    },
+    {
+      "id": "rise-against-hunger",
+      "name": "Rise Against Hunger",
+      "focus": "Meals and agriculture",
+      "series": "Fields of Plenty",
+      "mission": "Volunteers pack meals for distribution through local partners, while agricultural projects help families produce food closer to home.",
+      "website": "https://www.riseagainsthunger.org/"
+    },
+    {
+      "id": "gfng",
+      "name": "The Global FoodBanking Network",
+      "focus": "Food rescue",
+      "series": "Second Harvest",
+      "mission": "The network helps food banks recover surplus food and distribute it through local organizations around the world.",
+      "website": "https://www.foodbanking.org/"
+    },
+    {
+      "id": "meals-on-wheels",
+      "name": "Meals on Wheels America",
+      "focus": "Nutrition for older adults",
+      "series": "At Your Door",
+      "mission": "The organization supports local programs that bring meals and personal contact to older adults at home.",
+      "website": "https://www.mealsonwheelsamerica.org/"
+    },
+    {
+      "id": "fmsc",
+      "name": "Feed My Starving Children",
+      "focus": "Volunteer meal packing",
+      "series": "Hands to Harvest",
+      "mission": "Volunteers pack specially formulated meals that partner organizations distribute to children and communities facing hunger.",
+      "website": "https://www.fmsc.org/"
+    },
+    {
+      "id": "marys-meals",
+      "name": "Mary’s Meals USA",
+      "focus": "School meals",
+      "series": "Morning Bell",
+      "mission": "School feeding programs help children get a regular meal in a place where they can learn.",
+      "website": "https://www.marysmealsusa.org/"
+    }
+  ],
+  [
+    {
+      "id": "room-to-read",
+      "name": "Room to Read",
+      "focus": "Literacy and girls’ education",
+      "series": "Flight of Words",
+      "mission": "Room to Read helps children learn to read in their own language and supports girls through secondary school.",
+      "website": "https://www.roomtoread.org/"
+    },
+    {
+      "id": "pencils-of-promise",
+      "name": "Pencils of Promise",
+      "focus": "Learning spaces",
+      "series": "First Lines",
+      "mission": "Schools receive classrooms, teacher support and water and sanitation facilities to help students learn in healthier spaces.",
+      "website": "https://pencilsofpromise.org/"
+    },
+    {
+      "id": "donorschoose",
+      "name": "DonorsChoose",
+      "focus": "Classroom projects",
+      "series": "Wish List",
+      "mission": "Public school teachers post classroom projects so donors can help supply books, materials and learning experiences.",
+      "website": "https://www.donorschoose.org/"
+    },
+    {
+      "id": "malala",
+      "name": "Malala Fund",
+      "focus": "Girls’ secondary education",
+      "series": "The Next Chapter",
+      "mission": "Malala Fund supports local education advocates and campaigns for girls to have access to secondary school.",
+      "website": "https://malala.org/"
+    },
+    {
+      "id": "khan",
+      "name": "Khan Academy",
+      "focus": "Free online learning",
+      "series": "Infinite Questions",
+      "mission": "Khan Academy offers free lessons, practice exercises and tools that help students study at their own pace.",
+      "website": "https://www.khanacademy.org/"
+    },
+    {
+      "id": "pratham",
+      "name": "Pratham USA",
+      "focus": "Foundational learning",
+      "series": "Building Blocks",
+      "mission": "Pratham USA supports programs in India that help children build reading and math skills and young people prepare for work.",
+      "website": "https://prathamusa.org/"
+    },
+    {
+      "id": "tfa",
+      "name": "Teach For America",
+      "focus": "Teaching and tutoring",
+      "series": "Guiding Light",
+      "mission": "Educators and tutors work with schools in underserved communities and build connections with other education leaders.",
+      "website": "https://www.teachforamerica.org/"
+    },
+    {
+      "id": "worldreader",
+      "name": "Worldreader",
+      "focus": "Digital reading",
+      "series": "Pocket Library",
+      "mission": "Worldreader helps families discover children’s books and develop reading habits using digital tools such as BookSmart.",
+      "website": "https://www.worldreader.org/"
+    },
+    {
+      "id": "first-book",
+      "name": "First Book",
+      "focus": "Books and supplies",
+      "series": "Turning Pages",
+      "mission": "First Book helps educators serving children in low-income communities access books, classroom supplies and learning materials.",
+      "website": "https://firstbook.org/"
+    },
+    {
+      "id": "camfed",
+      "name": "CAMFED",
+      "focus": "Education in Africa",
+      "series": "Beyond the Bell",
+      "mission": "CAMFED works with communities to help girls in rural Africa stay in school and supports graduates who mentor younger students.",
+      "website": "https://camfed.org/"
+    }
+  ],
+  [
+    {
+      "id": "habitat",
+      "name": "Habitat for Humanity",
+      "focus": "Homebuilding and repair",
+      "series": "Coming Home",
+      "mission": "Families work alongside volunteers to build and repair homes and help make safe, affordable housing more widely available.",
+      "website": "https://www.habitat.org/"
+    },
+    {
+      "id": "shelterbox",
+      "name": "ShelterBox USA",
+      "focus": "Emergency shelter",
+      "series": "Under One Sky",
+      "mission": "Families displaced by disasters and conflict receive emergency shelter materials and equipment for daily life.",
+      "website": "https://www.shelterboxusa.org/"
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise Community Partners",
+      "focus": "Affordable housing finance",
+      "series": "Foundations",
+      "mission": "Enterprise connects community development organizations with financing, policy support and expertise to expand affordable housing.",
+      "website": "https://www.enterprisecommunity.org/"
+    },
+    {
+      "id": "rebuilding",
+      "name": "Rebuilding Together",
+      "focus": "Home repairs",
+      "series": "Renewed Rooms",
+      "mission": "Local affiliates coordinate volunteers and skilled repairs to make homes safer and more accessible for people with limited resources.",
+      "website": "https://rebuildingtogether.org/"
+    },
+    {
+      "id": "csh",
+      "name": "Corporation for Supportive Housing",
+      "focus": "Supportive housing",
+      "series": "Room to Grow",
+      "mission": "CSH helps communities finance and develop housing that pairs a permanent home with access to support services.",
+      "website": "https://www.csh.org/"
+    },
+    {
+      "id": "community-solutions",
+      "name": "Community Solutions",
+      "focus": "Ending homelessness",
+      "series": "Street by Street",
+      "mission": "Local teams use shared information and coordinated outreach to help people move from homelessness into permanent homes.",
+      "website": "https://community.solutions/"
+    },
+    {
+      "id": "nlihc",
+      "name": "National Low Income Housing Coalition",
+      "focus": "Housing policy",
+      "series": "A Fair Address",
+      "mission": "Researchers and advocates work to make affordable housing available to people with the lowest incomes.",
+      "website": "https://nlihc.org/"
+    },
+    {
+      "id": "mercy-housing",
+      "name": "Mercy Housing",
+      "focus": "Resident services",
+      "series": "Windows of Light",
+      "mission": "Mercy Housing develops and manages affordable homes and connects residents with programs that support daily life.",
+      "website": "https://www.mercyhousing.org/"
+    },
+    {
+      "id": "family-promise",
+      "name": "Family Promise",
+      "focus": "Family homelessness",
+      "series": "A Door Opens",
+      "mission": "A network of local programs helps families with children avoid losing their homes, find shelter and secure stable housing.",
+      "website": "https://familypromise.org/"
+    },
+    {
+      "id": "new-story",
+      "name": "New Story",
+      "focus": "Land and home ownership",
+      "series": "Solid Ground",
+      "mission": "New Story works with local partners to make land and a path to home ownership accessible to families with low incomes.",
+      "website": "https://www.newstoryhomes.org/"
+    }
+  ],
+  [
+    {
+      "id": "oceana",
+      "name": "Oceana",
+      "focus": "Marine policy",
+      "series": "Song of the Deep",
+      "mission": "Oceana uses science and advocacy to protect ocean habitats, prevent overfishing and reduce plastic pollution.",
+      "website": "https://oceana.org/"
+    },
+    {
+      "id": "ocean-conservancy",
+      "name": "Ocean Conservancy",
+      "focus": "Marine debris",
+      "series": "A Cleaner Tide",
+      "mission": "Ocean Conservancy brings researchers, volunteers and policymakers together to tackle ocean pollution and protect marine ecosystems.",
+      "website": "https://oceanconservancy.org/"
+    },
+    {
+      "id": "surfrider",
+      "name": "Surfrider Foundation",
+      "focus": "Beaches and coasts",
+      "series": "Breaking Waves",
+      "mission": "Local chapters monitor water quality, protect coastal habitats and work to keep beaches accessible.",
+      "website": "https://www.surfrider.org/"
+    },
+    {
+      "id": "coral",
+      "name": "Coral Reef Alliance",
+      "focus": "Coral restoration",
+      "series": "Living Reef",
+      "mission": "CORAL works with coastal communities to reduce pollution and other pressures that make it harder for reefs to survive.",
+      "website": "https://coral.org/"
+    },
+    {
+      "id": "ocean-cleanup",
+      "name": "The Ocean Cleanup",
+      "focus": "Removing plastic",
+      "series": "Clear Blue",
+      "mission": "Teams develop systems to intercept plastic in rivers and remove accumulated plastic from the ocean.",
+      "website": "https://theoceancleanup.com/"
+    },
+    {
+      "id": "see-turtles",
+      "name": "SEE Turtles",
+      "focus": "Sea turtle protection",
+      "series": "Return to Shore",
+      "mission": "The organization supports local nesting beach projects and works to reduce threats from plastic and the wildlife trade.",
+      "website": "https://www.seeturtles.org/"
+    },
+    {
+      "id": "mcs",
+      "name": "Marine Conservation Society",
+      "focus": "UK marine habitats",
+      "series": "Island Waters",
+      "mission": "The society mobilizes volunteers, collects data on beach litter and campaigns for better protection of UK seas.",
+      "website": "https://www.mcsuk.org/"
+    },
+    {
+      "id": "marine-mammals",
+      "name": "The Marine Mammal Center",
+      "focus": "Rescue and veterinary care",
+      "series": "Back to the Sea",
+      "mission": "Veterinarians and volunteers rescue and rehabilitate sick and injured marine mammals and study threats to their health.",
+      "website": "https://www.marinemammalcenter.org/"
+    },
+    {
+      "id": "oceanic-society",
+      "name": "Oceanic Society",
+      "focus": "Marine wildlife",
+      "series": "Blue Encounters",
+      "mission": "Oceanic Society connects people with marine life through field research, conservation travel and projects to reduce plastic waste.",
+      "website": "https://www.oceanicsociety.org/"
+    },
+    {
+      "id": "reef",
+      "name": "Reef Environmental Education Foundation",
+      "focus": "Citizen science",
+      "series": "Below the Surface",
+      "mission": "REEF equips divers and snorkelers to record sightings of marine species and contribute to research and conservation.",
+      "website": "https://www.reef.org/"
+    }
+  ]
+]

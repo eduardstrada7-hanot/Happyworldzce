@@ -59,8 +59,25 @@ try {
       .locator('.entry img')
       .first()
       .evaluate(async (i) => i.decode())
+    await p.locator('.entry').first().click()
+    await p.locator('.orgLine').first().waitFor()
+    assert.equal(p.url(), url + '#causes/water')
+    assert.equal(await p.locator('.orgLine').count(), 10)
+    await p.getByRole('searchbox').fill('Water.org')
+    await p.locator('.orgLine').click()
+    await p.locator('.largePrint').waitFor()
+    assert.equal(p.url(), url + '#causes/water/water-org')
+    assert.equal(await p.locator('h1').textContent(), 'Water.org')
+    assert.equal(await p.locator('.workStrip canvas').count(), 3)
+    await p.getByLabel('Show The Source').click()
+    await p.locator('.largePrint').click()
+    await p.getByRole('dialog').waitFor()
     await p.keyboard.press('Escape')
     await p.waitForSelector('dialog', { state: 'detached' })
+    await p.goBack()
+    await p.locator('.orgLine').first().waitFor()
+    await p.goBack()
+    await atHome()
     await p.locator('nav .soulLink').click()
     await p.locator('.sHero').waitFor()
     await p.goBack()
@@ -73,7 +90,7 @@ try {
     assert.deepEqual(errors, [])
     console.log(
       mobile ? 'Phone' : 'Desktop',
-      'passed offline navigation, exercises, store, gallery, history and return to home',
+      'passed offline navigation, exercises, store, gallery, collections, history and return to home',
     )
     await p.close()
   }

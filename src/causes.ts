@@ -12,7 +12,6 @@ export type Cause = {
   hue: string
   artwork: string
   category: string
-  edition?: Edition
 }
 
 // Listing an organization does not open a sale. Add an edition only after

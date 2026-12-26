@@ -1,0 +1,648 @@
+.shop {
+  --ink: #040615;
+  --dim: #bbc2d9;
+  --rule: #c5d3ff2b;
+  --margin: max(6.5vw, calc((100vw - 1480px) / 2));
+  --accentBg: color-mix(in srgb, var(--accent) 14%, transparent);
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  color: white;
+  overflow: clip;
+  background: radial-gradient(ellipse at 21% 20%, #0b1230, transparent 60%), var(--ink);
+}
+.shop:before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.38;
+  background-image:
+    radial-gradient(1px at 14% 32%, #e3f3ff, transparent),
+    radial-gradient(1.3px at 57% 63%, #c1e4ff, transparent),
+    radial-gradient(1px at 70% 91%, #c0a9ff, transparent);
+  background-size:
+    133px 187px,
+    257px 279px,
+    195px 142px;
+}
+.shop h1,
+.shop h2 {
+  font-family: var(--title);
+  font-weight: 510;
+  line-height: 1.12;
+  letter-spacing: -0.049em;
+  text-wrap: balance;
+}
+.shelfTop,
+.shelfBack,
+.shelfSwitcher,
+.shelfLabel,
+.listBar,
+.listBar label,
+.orgLine,
+.storeActions,
+.siteBtn,
+.orgDonate,
+.workStrip,
+.artControls,
+.storeFoot,
+.storeFoot a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.shelfTop,
+.listBar,
+.storeFoot,
+.artControls {
+  justify-content: space-between;
+}
+.shelfTop {
+  padding: clamp(22px, 4.4vh, 54px) var(--edge) 0;
+  position: relative;
+  z-index: 2;
+}
+.shelfBack,
+.shelfCircle,
+.listBar label {
+  border-radius: 50px;
+  border: 1px solid #ffffff45;
+  backdrop-filter: blur(15px);
+  background: #070c2182;
+}
+.shelfBack,
+.siteBtn,
+.orgDonate,
+.storeFoot a {
+  font-size: 14px;
+  font-weight: 675;
+}
+.shelfBack {
+  padding: 12px 20px;
+}
+.shelfBack:hover,
+.shelfCircle:hover,
+.shelfCircle[aria-pressed='true'] {
+  background: var(--accentBg);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.shelfCircle {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.shelfCircle svg {
+  width: 19px;
+}
+.shelfLabel,
+.shopList sup,
+.artControls span,
+.orgView {
+  font: 400 11px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.shelfLabel {
+  width: fit-content;
+}
+.shelfLabel i {
+  height: 6px;
+  width: 6px;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent);
+  border-radius: 100%;
+}
+.causeHead {
+  position: relative;
+  padding: clamp(70px, 10vh, 160px) var(--margin) clamp(65px, 9vh, 120px);
+}
+.headArt {
+  position: absolute;
+  z-index: -1;
+  top: -150px;
+  bottom: -45px;
+  right: 0;
+  width: 76vw;
+  background-size: cover;
+  background-position: 50% 50%;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 66%);
+  animation: emerge 0.65s ease-out;
+}
+.headArt:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #030612bb 1%, transparent 50%, #04061533 63%, #040615 95%);
+}
+.causeHead h1 {
+  font-size: clamp(46px, 6.1vw, 112px);
+  margin: 20px 0;
+  letter-spacing: -0.063em;
+}
+.causeHead p,
+.storeIntro p {
+  color: #d2d8e9;
+  max-width: 44ch;
+  line-height: 1.62;
+  letter-spacing: 0.002em;
+  font-size: clamp(16px, 1.25vw, 23px);
+  text-wrap: pretty;
+}
+.causeHead p {
+  max-width: min(40vw, 42ch);
+}
+.shelfSwitcher {
+  position: absolute;
+  bottom: 15%;
+  right: var(--margin);
+}
+.shopList {
+  padding: 0 var(--margin) 48px;
+}
+.listBar {
+  margin-bottom: 24px;
+}
+.listBar h2,
+.storeShelf h2 {
+  font-size: clamp(22px, 1.8vw, 34px);
+}
+.listBar h2 sup {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.listBar label {
+  padding: 11px 19px;
+  color: var(--dim);
+  min-width: 255px;
+  border-color: var(--rule);
+  font-size: 14px;
+}
+.listBar label:focus-within {
+  border-color: var(--accent);
+}
+.listBar input {
+  width: 100%;
+  outline: none;
+  color: white;
+  min-width: 0;
+}
+.listBar input::placeholder {
+  color: #adb7d0;
+}
+.orgList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 5%;
+}
+.orgLine {
+  gap: 17px;
+  border-top: 1px solid var(--rule);
+  padding: 18px 5px 18px 0;
+  position: relative;
+  transition: background 0.35s;
+}
+.orgLine:nth-last-child(-n + 2) {
+  border-bottom: 1px solid var(--rule);
+}
+.orgLine:hover {
+  background: linear-gradient(90deg, transparent, var(--accentBg) 55%, transparent);
+  color: var(--accent);
+}
+.orgLine > svg {
+  color: #aab6d0;
+  transition: transform 0.3s;
+  flex: none;
+}
+.orgLine:hover > svg {
+  transform: translate(3px, -3px);
+  color: var(--accent);
+}
+.orgThumb {
+  width: clamp(60px, 5vw, 86px);
+  flex: none;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 15px;
+  border: 1px solid var(--rule);
+}
+.orgThumb canvas {
+  transition: transform 0.6s;
+}
+.orgLine:hover canvas {
+  transform: scale(1.13);
+}
+.orgMeta {
+  flex: 1;
+  min-width: 0;
+}
+.orgMeta strong {
+  font-size: clamp(16px, 1.2vw, 22px);
+  font-weight: 680;
+  line-height: 1.35;
+  letter-spacing: -0.023em;
+  display: block;
+}
+.orgMeta span {
+  color: var(--dim);
+  font-size: clamp(13px, 1vw, 16px);
+  margin-top: 5px;
+  display: block;
+}
+.orgView {
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: none;
+}
+@media (min-width: 1540px) {
+  .orgView {
+    display: block;
+  }
+  .orgLine:hover .orgView,
+  .orgLine:focus-visible .orgView {
+    opacity: 1;
+  }
+}
+.shelfNote {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #a3afcc;
+  max-width: 62ch;
+  margin-top: 18px;
+  text-wrap: pretty;
+}
+.shopList .shelfNote {
+  margin: 40px auto 0;
+  text-align: center;
+  max-width: 90ch;
+}
+.noResults {
+  padding: 56px 0;
+  border-block: 1px solid var(--rule);
+}
+.noResults button {
+  color: var(--accent);
+  margin-top: 12px;
+}
+.storefront {
+  background:
+    radial-gradient(ellipse at 78% 42%, var(--accentBg), transparent 54%),
+    linear-gradient(125deg, #030614 8%, #080c20 100%);
+}
+.orgStore {
+  padding: clamp(46px, 6.6vh, 105px) var(--margin) clamp(32px, 5vh, 85px);
+  display: grid;
+  grid-template-columns: 1fr 1.02fr;
+  grid-template-rows: auto auto;
+  gap: 30px 7%;
+  align-content: center;
+  min-height: calc(100svh - 174px);
+}
+.storeIntro {
+  align-self: end;
+}
+.storeIntro h1 {
+  font-size: clamp(35px, 4.3vw, 84px);
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+}
+.storeIntro h1.longTitle {
+  font-size: clamp(30px, 3.15vw, 60px);
+}
+.storeActions {
+  margin: 25px 0 0;
+  flex-wrap: wrap;
+}
+.siteBtn {
+  padding: 13px 22px;
+  border-radius: 40px;
+  background: var(--accent);
+  color: #030615;
+}
+.siteBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 30px var(--accentBg);
+}
+.orgDonate {
+  padding: 10px;
+  gap: 6px;
+}
+.orgDonate:hover,
+.storeFoot a:hover {
+  color: var(--accent);
+}
+.storeShelf {
+  grid-row: 2;
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+}
+.storeShelf h2 {
+  margin: 10px 0 19px;
+}
+.workStrip button {
+  width: clamp(72px, 6.3vw, 115px);
+  aspect-ratio: 1;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 17px;
+  overflow: hidden;
+}
+.workStrip button[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 14px var(--accentBg);
+}
+.workStrip button:hover {
+  transform: translateY(-3px);
+}
+.workStrip :is(canvas, img) {
+  border-radius: 13px;
+}
+.shop :is(canvas, img) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.artMain {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 100%;
+  max-width: min(690px, 68vh);
+  align-self: center;
+  justify-self: center;
+  min-width: 0;
+}
+.largePrint {
+  width: 100%;
+  display: block;
+  border-radius: 6%;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1;
+  transition: transform 0.38s ease-out;
+  box-shadow:
+    0 40px 80px #0006,
+    0 0 130px var(--accentBg);
+  cursor: zoom-in;
+}
+.largePrint:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px #f5f2ff40,
+    inset 0 0 15px #fff1;
+  background: linear-gradient(124deg, transparent 28%, #fff2 50%, transparent 64%) var(--shine, 0%)
+    center/240% 240%;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.largePrint:hover:after {
+  opacity: 0.75;
+}
+.largePrint > span {
+  position: absolute;
+  right: 4%;
+  bottom: 4%;
+  border-radius: 50%;
+  border: 1px solid #ffffff40;
+  padding: 13px;
+  background: #03071880;
+  backdrop-filter: blur(14px);
+}
+.artFace {
+  overflow: hidden;
+  border-radius: inherit;
+  background: #030718;
+  animation: emerge 0.42s ease;
+}
+.artControls {
+  padding-top: 22px;
+  position: relative;
+}
+.artControls > div {
+  display: grid;
+  text-align: center;
+  gap: 2px;
+}
+.artControls strong {
+  font-weight: 640;
+  font-size: 17px;
+}
+.artControls span {
+  font-size: 11px;
+}
+.storeFoot {
+  border-top: 1px solid var(--rule);
+  margin: 0 var(--margin);
+  padding: 26px 0 35px;
+  color: #ccd6eb;
+}
+.shop:has(dialog[open]) dialog {
+  width: min(85vh, 94vw);
+  max-height: 97svh;
+  overflow: auto;
+  border: none;
+  padding: 12px;
+}
+html:has(.shop dialog[open]) {
+  overflow: hidden;
+}
+.artViewer canvas,
+.artViewer img {
+  border-radius: 18px;
+}
+.artViewer .artControls {
+  margin: 0 10px 5px;
+  padding-top: 12px;
+}
+@keyframes emerge {
+  from {
+    opacity: 0.25;
+    translate: 0 6px;
+  }
+}
+@media (max-width: 980px) {
+  .shop {
+    --margin: 5vw;
+  }
+  .orgStore {
+    gap: 26px 5%;
+  }
+  .orgLine {
+    gap: 12px;
+  }
+  .orgThumb {
+    width: 54px;
+  }
+  .storeActions {
+    gap: 8px;
+  }
+  .storeActions a {
+    font-size: 13px;
+  }
+  .orgDonate {
+    padding: 7px 0;
+  }
+  .storeIntro p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 760px) {
+  .shop {
+    --margin: 6vw;
+  }
+  .shelfTop {
+    padding: 22px var(--margin) 0;
+  }
+  .shelfBack {
+    padding: 10px 13px;
+    font-size: 12px;
+    gap: 7px;
+  }
+  .headArt {
+    inset: -105px 0 25% 0;
+    width: auto;
+    mask-image: linear-gradient(#000, transparent);
+    background-position: 60% center;
+  }
+  .headArt:after {
+    background: linear-gradient(#03061aa8, transparent 44%, #030514 98%);
+  }
+  .causeHead {
+    padding: 188px var(--margin) 36px;
+  }
+  .causeHead h1 {
+    font-size: clamp(32px, 8.45vw, 65px);
+    margin: 12px 0;
+  }
+  .causeHead p {
+    font-size: 15px;
+    max-width: 43ch;
+  }
+  .shelfSwitcher {
+    right: var(--margin);
+    top: 150px;
+    bottom: auto;
+    gap: 8px;
+  }
+  .shelfCircle {
+    width: 40px;
+    height: 40px;
+  }
+  .shelfLabel {
+    font-size: 10px;
+  }
+  .orgList {
+    grid-template-columns: 1fr;
+  }
+  .orgLine {
+    padding: 14px 3px 14px 0;
+  }
+  .orgLine:nth-last-child(2) {
+    border-bottom: 0;
+  }
+  .orgMeta strong {
+    font-size: 16px;
+  }
+  .orgMeta span {
+    font-size: 13px;
+    line-height: 1.34;
+  }
+  .listBar {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 16px;
+    gap: 16px;
+  }
+  .listBar label {
+    width: 100%;
+  }
+  .listBar input {
+    font-size: 16px;
+  }
+  .orgStore {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 24px;
+    min-height: 0;
+    padding-top: 44px;
+  }
+  .artMain {
+    grid-row: 2;
+    grid-column: 1;
+    max-width: min(92vw, 470px);
+  }
+  .storeShelf {
+    grid-row: 3;
+  }
+  .storeIntro h1,
+  .storeIntro h1.longTitle {
+    font-size: clamp(28px, 7.4vw, 48px);
+    margin: 14px 0;
+  }
+  .storeActions {
+    margin: 16px 0 0;
+    gap: 12px;
+  }
+  .siteBtn {
+    padding: 12px 16px;
+  }
+  .artControls {
+    padding-top: 14px;
+  }
+  .workStrip button {
+    width: min(25vw, 100px);
+  }
+  .storeFoot a {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .storeFoot a:last-child {
+    text-align: right;
+  }
+  .storeFoot svg {
+    flex: none;
+  }
+  .storeActions .orgDonate {
+    font-size: 12px;
+  }
+  .storeActions {
+    gap: 8px;
+  }
+  .shelfNote {
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .shelfBack {
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+  .siteBtn {
+    padding: 12px 14px;
+  }
+  .storeActions .orgDonate {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shop *,
+  .shop *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .largePrint {
+    transform: none !important;
+  }
+}
