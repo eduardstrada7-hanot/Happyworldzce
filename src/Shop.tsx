@@ -18,6 +18,7 @@ import { Dialog } from './dialogs'
 import { causes, number, approvedPayLink } from './causes'
 import {
   artURL,
+  findURL,
   artKey,
   coverWork,
   pageOptions,
@@ -65,6 +66,10 @@ function Patrons({ which }: { which: number }) {
         </div>
         <h1>{cause.title}</h1>
         <p>{intros[which]}</p>
+        <a className="findEntry" href={findURL + '?cause=' + cause.id}>
+          <Search size={16} />
+          Compare organizations <ArrowRight size={16} />
+        </a>
         <div className="shelfSwitcher">
           {[-1, 1].map((step) => (
             <a

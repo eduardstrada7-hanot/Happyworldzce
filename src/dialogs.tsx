@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowRight, ArrowUpRight, Search, X, ExternalLink, Heart } from 'lucide-react'
 import { causes } from './causes'
-import { matches, organizations, shopURL, imagePath } from './catalog'
+import { findURL, matches, organizations, shopURL, imagePath } from './catalog'
 
 export type Overlay = 'index' | 'contact' | null
 const external = { target: '_blank', rel: 'noopener noreferrer' }
@@ -163,6 +163,10 @@ export function Directory({ saved }: { saved: string[] }) {
     <section className="directory">
       <p className="kicker">9 causes · 90 organizations</p>
       <h2>Explore causes</h2>
+      <a href={findURL} className="findEntry">
+        <Search size={16} />
+        Find and compare charities <ArrowRight size={16} />
+      </a>
       <label className="query">
         <Search size={19} />
         <input

@@ -101,11 +101,33 @@ try {
       await p.getByLabel('HappyWorld home').click()
       await atHome()
     }
+    await p.getByRole('link', { name: 'Find a charity' }).click()
+    await p.locator('.finder').waitFor()
+    assert.equal(p.url(), url + '#find')
+    await p.getByText('Wells in Africa', { exact: true }).click()
+    await p.getByLabel('Compare The Water Project', { exact: true }).click()
+    await p.getByLabel('Compare Water for Good', { exact: true }).click()
+    await p.getByText('Compare 2', { exact: true }).click()
+    await p.getByRole('dialog').waitFor()
+    assert.equal(await p.getByRole('columnheader').count(), 2)
+    await p.keyboard.press('Escape')
+    await p.waitForSelector('dialog', { state: 'detached' })
+    await p.locator('.fTray').getByText('Clear', { exact: true }).click()
+    await p.getByRole('searchbox').fill('water loans')
+    await p.getByRole('heading', { name: 'Water.org', exact: true }).waitFor()
+    assert.equal(await p.getByText('View collection').getAttribute('href'), '#causes/water/water-org')
+    await p.getByText('Track search', { exact: true }).click()
+    await p.getByRole('dialog').waitFor()
+    await p.getByLabel('Delete search water loans').click()
+    await p.keyboard.press('Escape')
+    await p.waitForSelector('dialog', { state: 'detached' })
+    await p.locator('.fTop .brand').click()
+    await atHome()
     assert.equal(await p.evaluate(() => window.savedDocument === document), true)
     assert.deepEqual(errors, [])
     console.log(
       mobile ? 'Phone' : 'Desktop',
-      'passed offline navigation, exercises, store, gallery, collections, history and return to home',
+      'passed offline navigation, exercises, store, gallery, collections, finder, tracking, history and return to home',
     )
     await p.close()
   }

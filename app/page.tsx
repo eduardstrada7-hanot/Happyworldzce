@@ -15,10 +15,11 @@ import {
   Play,
   LayoutGrid,
   Aperture,
+  Search,
 } from 'lucide-react'
 import { causes, first, last, lab, finale, end, number, stops, scenes, clamp } from '../src/causes'
 import { Contact, Dialog, Directory, type Overlay } from '../src/dialogs'
-import { artURL, shopURL, roster, imagePath } from '../src/catalog'
+import { findURL, artURL, shopURL, roster, imagePath } from '../src/catalog'
 import { useJourney } from '../src/useJourney'
 
 const Stage = dynamic(() => import('../src/Stage'), { ssr: false })
@@ -118,6 +119,10 @@ export default function Home() {
             ))}
             <a className="soulLink" href="/soul">
               Soul
+            </a>
+            <a href={findURL} className="openFind" aria-label="Find a charity">
+              <Search size={15} />
+              <span>Find a charity</span>
             </a>
           </nav>
         </header>

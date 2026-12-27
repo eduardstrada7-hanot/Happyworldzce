@@ -90,6 +90,7 @@ export const titles = [
   ['Deep Blue', 'High Tide', 'Ocean Current'],
 ]
 
+export const findURL = offline ? '#find' : '/find'
 export const homeURL = offline ? '#home' : '/'
 export const artURL = (offline ? '#' : '/') + 'art-room'
 export const coverWork = (org: Organization) => (org.position === 1 ? 0 : org.position % 3)

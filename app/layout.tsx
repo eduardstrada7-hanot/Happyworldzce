@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import './shops.css'
 import './exhibit.css'
+import './finder.css'
 
 export const metadata: Metadata = {
   title: 'HappyWorld — Art for Humanity',

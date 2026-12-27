@@ -22,6 +22,16 @@ Open [localhost:3000](http://localhost:3000). Use a Next.js server or compatible
 
 The fixed canvas uses React Three Fiber. The tree uses a textured relief with orbiting geometry and thousands of separately animated leaves. ScrollTrigger and Lenis share a normalized scroll position with the camera, the shader particles and the helical gallery. The panels are individually raycast 3D meshes with a refractive edge shader. The renderer reduces pixel density and particle count and drops bloom on slower devices.
 
+## Charity finder
+
+Open **Find a charity** at [/find](http://localhost:3000/find), or **Compare organizations** inside any cause. The downloaded preview uses `#find`. To see why two programs differ, try “emergency water” and “household water loans”. Compare up to three organizations, even across searches. Collection and source links open in new tabs so your comparison stays in place.
+
+[Program tags](src/programs.ts) describe featured work, based on the [organization websites](src/roster.json) and the additional program links where listed. Add a matching ID with each new listing. Check the program and location against those sources before changing tags. Never infer where an organization works solely from its office address. Keep broad service categories separate from specific activities such as making loans.
+
+[Search](src/match.ts) runs in the browser against the curated directory. An exact organization name takes precedence. Otherwise a name or all meaningful search concepts must match. Filters require an overlap in every selected group. The number of matching preferences is the primary sort key. For each distinct concept, the strongest field contributes once, from cause (1), audience or general approach (2), mission (3), program tags (4), focus (5), to name or ID (6). A name match receives an additional boost. Ties follow position within cause, then cause order. These are relevance criteria, with no financial or effectiveness rating.
+
+**Track search** saves the words, filters, date and matching profile summaries locally under `hw-tracked-v1`. **My list** compares them with the current directory when the page loads and lets users review changes, rerun a search or delete it. The tracker does not poll external sites, record payments or send search terms to a server. A standalone file must be updated at the same location to see new data, and file storage varies by browser. Organization hearts share `hw-saved` with the storefronts. Browser storage can be read by others with access to the same profile.
+
 ## Art Room
 
 Choose **Art Room** beside **Explore causes** to open the exhibition. The first nine images are new glass worlds. Each represents a different cause. The filmstrip, position slider, arrow keys, wheel and swipes move through all 270 works. Filter by cause, shuffle or play a 6.5-second slideshow. **View collection** takes the selected print to its organization’s page. Both pages preserve the current artwork in the address for reloading and browser history.
