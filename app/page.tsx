@@ -20,6 +20,7 @@ import {
 import { causes, first, last, lab, finale, end, number, stops, scenes, clamp } from '../src/causes'
 import { Contact, Dialog, Directory, type Overlay } from '../src/dialogs'
 import { findURL, artURL, shopURL, roster, imagePath } from '../src/catalog'
+import { studioURL } from '../src/submissions'
 import { useJourney } from '../src/useJourney'
 
 const Stage = dynamic(() => import('../src/Stage'), { ssr: false })
@@ -263,10 +264,10 @@ export default function Home() {
             .
           </p>
           <p>
-            Collectors use NMKR Pay to receive art in a Cardano wallet. Each live edition explains how
-            the proceeds support the cause.
+            Artists can nominate a charity by website. After approval, a purchase will trigger minting
+            on Cardano.
           </p>
-          <button className="cta" onClick={() => show('contact')}>
+          <button className="cta" onClick={() => window.location.assign(studioURL)}>
             Start a collection <ArrowUpRight />
           </button>
         </section>

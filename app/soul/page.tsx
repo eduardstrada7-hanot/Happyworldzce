@@ -36,7 +36,10 @@ function Constellation() {
           '--tiltX',
           ((e.clientY - b.top) / b.height - 0.5) * -34 + 'deg',
         )
-        e.currentTarget.style.setProperty('--tiltY', ((e.clientX - b.left) / b.width - 0.5) * 34 + 'deg')
+        e.currentTarget.style.setProperty(
+          '--tiltY',
+          ((e.clientX - b.left) / b.width - 0.5) * 34 + 'deg',
+        )
       }}
       onPointerLeave={(e) => {
         e.currentTarget.style.removeProperty('--tiltX')
@@ -199,14 +202,17 @@ export default function Soul() {
         </header>
         <div className="sHeadline">
           <div className="sLabel">
-            <Sparkle fill="currentColor" size={15} /> A daily practice
+            <Sparkle fill="currentColor" size={15} /> The school of the soul
           </div>
           <h1>
-            Care for
+            Journey
             <br />
-            <em>your soul.</em>
+            <em>within.</em>
           </h1>
-          <p>Find your breath, move gently, and take a moment to reflect.</p>
+          <p>
+            Explore Edwin John Dingle’s Mentalphysics through breath, mantra and the stillness of Yin
+            yoga.
+          </p>
           <a className="sBtn" href="#breathe">
             Begin practice <ArrowDown size={17} />
           </a>
@@ -215,7 +221,7 @@ export default function Soul() {
           {['Breathe', 'Stretch', 'Reflect'].map((name, i) => (
             <a key={name} href={'#' + name.toLowerCase()}>
               <span>0{i + 1}</span>
-              {name}
+              {['Breathwork', 'Yin yoga', 'Reflect'][i]}
             </a>
           ))}
           <a className="sScroll" href="#breathe" aria-label="Scroll to breathing practice">

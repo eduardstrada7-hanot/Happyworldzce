@@ -11,9 +11,10 @@ import {
   Wind,
   Flower2,
 } from 'lucide-react'
-import { breaths, movements, warmups } from '../../src/practices'
+import { breaths, movements, warmups, paths } from '../../src/practices'
 import { number } from '../../src/causes'
-import { Logo } from '../../src/Logo'
+import { study, harmonicFilm, original } from '../../src/mentalphysics'
+import { Mandala } from './Mandala'
 
 const links = { target: '_blank', rel: 'noopener noreferrer' }
 
@@ -81,7 +82,7 @@ function SessionControls({
         onClick={() => {
           if (done) timer.reset()
           if (!timer.running && innerWidth <= 760 && timer.anchor.current?.closest('.breathRoom'))
-            timer.anchor.current?.closest('.sGrid')?.scrollIntoView({ block: 'start' })
+            timer.anchor.current?.closest('.sGuide')?.scrollIntoView({ block: 'start' })
           timer.run(!timer.running)
         }}
       >
@@ -101,6 +102,8 @@ function SessionControls({
 const types = ['Eight key breaths', 'Harmonic', 'Belly']
 const seconds = 36
 export function Breathe({ today, blocked }: { today: string; blocked: boolean }) {
+  const [voice, chooseVoice] = useState('Dingle')
+  const [personal, write] = useState<Record<number, string>>({})
   const [continuous, follow] = useState(false)
   const [mode, choose] = useState(0)
   const [index, select] = useState(0)
@@ -108,6 +111,10 @@ export function Breathe({ today, blocked }: { today: string; blocked: boolean })
   const timer = useTimer(blocked)
   const { elapsed, running, run } = timer
   const lesson = mode ? warmups[mode - 1] : breaths[index]
+  const key = study[index]
+  const own = voice === 'My words' && !!personal[index]?.trim()
+  const message =
+    mode || voice === 'HappyWorld' ? lesson.mantra : own ? personal[index].trim() : key.words
   const done = elapsed >= seconds
   const preparing = elapsed < 0
   const phase = elapsed % 12
@@ -128,9 +135,9 @@ export function Breathe({ today, blocked }: { today: string; blocked: boolean })
               : 'Exhale'
   const round = Math.max(1, Math.min(3, 1 + Math.floor(elapsed / 12)))
   const action = done
-    ? 'Take a moment to notice how you feel.'
+    ? 'Stay still for one natural breath. What has changed?'
     : start
-      ? 'Three easy rounds, with a mantra between breaths.'
+      ? 'Three rounds. After each exhale, breathe naturally and repeat the words below.'
       : !running
         ? 'Rest and breathe naturally.'
         : preparing
@@ -170,7 +177,7 @@ export function Breathe({ today, blocked }: { today: string; blocked: boolean })
     <section className="chapter breathRoom" id="breathe">
       <div className="sLabel">
         <Wind />
-        01 &nbsp; / &nbsp; Breathwork
+        01 &nbsp; / &nbsp; Mentalphysics
       </div>
       <div className="sHeading">
         <h2>The eight key breaths</h2>
@@ -190,32 +197,88 @@ export function Breathe({ today, blocked }: { today: string; blocked: boolean })
         </div>
       </div>
       <p className="sBlurb">
-        A gentle adaptation of Edwin Dingle’s practice. Sit somewhere supported. Skip any movement and
-        follow your own rhythm. Never hold or force a breath. Stop if dizzy or short of breath.
+        Edwin John Dingle taught as Ding Le Mei. In his spiritual practice, breath leads to stillness,
+        then an affirmation gives the mind a place to rest. Start with one key. Return to it tomorrow
+        before moving on.
+      </p>
+      <p className="sSafety">
+        The timer guides a seated adaptation. Let the pace be optional. Never hold or force the breath.
+        Stop if dizzy, uncomfortable or short of breath.
       </p>
       <div className="sGrid">
-        <div className="orbStage">
-          <div
-            className="breathOrb"
-            key={mode + '-' + index + '-' + Number(start)}
-            style={{ animationPlayState: running && !preparing ? 'running' : 'paused' }}
-          >
-            <Logo />
+        <div className="sStudy">
+          <div className="orbStage">
+            <div
+              className="breathOrb"
+              key={mode + '-' + index + '-' + Number(start)}
+              style={{ animationPlayState: running && !preparing ? 'running' : 'paused' }}
+            >
+              <Mandala index={mode ? 1 : index} />
+            </div>
+            <svg className="orbTrack" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+              <circle
+                cx="100"
+                cy="100"
+                r="97"
+                stroke="#c6c0ff59"
+                strokeWidth=".4"
+                strokeDasharray="1 2"
+              />
+              <circle
+                cx="100"
+                cy="100"
+                r="97"
+                pathLength="36"
+                stroke="#ffccaa"
+                strokeLinecap="round"
+                strokeWidth="1"
+                strokeDasharray={Math.max(0, elapsed) + ' 36'}
+                transform="rotate(-90 100 100)"
+              />
+            </svg>
           </div>
-          <svg className="orbTrack" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-            <circle cx="100" cy="100" r="97" stroke="#c6c0ff59" strokeWidth=".4" strokeDasharray="1 2" />
-            <circle
-              cx="100"
-              cy="100"
-              r="97"
-              pathLength="36"
-              stroke="#ffccaa"
-              strokeLinecap="round"
-              strokeWidth="1"
-              strokeDasharray={Math.max(0, elapsed) + ' 36'}
-              transform="rotate(-90 100 100)"
-            />
-          </svg>
+          <div className="sTeaching" key={mode + '-' + index}>
+            <div className="sLabel">{mode ? 'Preparation' : number(index + 1) + ' / ' + key.theme}</div>
+            <p>
+              {mode === 0
+                ? key.lineage
+                : mode === 1
+                  ? 'Dingle’s Harmonic Breath alternates nostrils. This preparation keeps both nostrils open and uses the quality of evenness without retention.'
+                  : 'Feel the easy rise and fall beneath your hand. Let a natural breath be enough before you try a movement.'}
+            </p>
+            <div className="sSources">
+              {mode !== 2 && (
+                <a
+                  {...links}
+                  onClick={() => {
+                    if (running) run(false)
+                  }}
+                  href={mode === 1 ? harmonicFilm : key.film}
+                >
+                  <Play size={13} />
+                  Watch the lesson
+                </a>
+              )}
+              <a
+                {...links}
+                onClick={() => {
+                  if (running) run(false)
+                }}
+                href={
+                  mode === 1
+                    ? original + 13
+                    : mode === 2
+                      ? 'https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/'
+                      : key.reading
+                }
+              >
+                {mode === 2
+                  ? 'NHS guide'
+                  : 'Read Dingle · p. ' + (mode === 1 ? 13 : key.source ? 178 : key.page)}{' '}
+                ↗
+              </a>
+            </div>
+          </div>
         </div>
         <div className="sGuide">
           {mode === 0 ? (
@@ -244,7 +307,36 @@ export function Breathe({ today, blocked }: { today: string; blocked: boolean })
               </div>
               <span>{preparing ? -elapsed + ' s' : number(round) + ' / 03'}</span>
             </div>
-            <blockquote className={rest && running ? 'isRest' : ''}>“{lesson.mantra}”</blockquote>
+            <div className="sMantra">
+              <div className="sLabel">
+                {mode || voice === 'HappyWorld'
+                  ? 'HappyWorld reflection'
+                  : own
+                    ? 'Your mantra'
+                    : 'Dingle · affirmation excerpt'}
+              </div>
+              <blockquote dir="auto" className={rest && running ? 'isRest' : ''} aria-live="polite">
+                “{message}”
+              </blockquote>
+              {!mode && (
+                <div className="sWords" role="group" aria-label="Mantra source">
+                  {['Dingle', 'HappyWorld', 'My words'].map((v) => (
+                    <button key={v} aria-pressed={voice === v} onClick={() => chooseVoice(v)}>
+                      {v}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {!mode && voice === 'My words' && (
+                <input
+                  aria-label="Your mantra for this breath"
+                  placeholder="Write a mantra for this key"
+                  maxLength={96}
+                  value={personal[index] || ''}
+                  onChange={(e) => write({ ...personal, [index]: e.target.value })}
+                />
+              )}
+            </div>
           </div>
           <div className="sActions">
             <SessionControls timer={timer} done={done} label="Start breathing" />
@@ -282,8 +374,15 @@ export function Breathe({ today, blocked }: { today: string; blocked: boolean })
           </details>
         </div>
       </div>
+      {!mode && (
+        <div className="sContemplate" key={index}>
+          <div className="sLabel">After the breath · {key.theme}</div>
+          <p>{key.prompt}</p>
+          <span>{completed.length} of 8 keys practiced today</span>
+        </div>
+      )}
       <details className="notes">
-        <summary>About Edwin Dingle and this practice</summary>
+        <summary>Edwin John Dingle, the mantras and the source lessons</summary>
         <p>
           Edwin John Dingle, also known as Ding Le Mei, was an English journalist who founded the
           Institute of Mentalphysics. His teaching paired movement and breathing with spiritual
@@ -291,12 +390,18 @@ export function Breathe({ today, blocked }: { today: string; blocked: boolean })
           and make no promise of a health benefit.
         </p>
         <p>
-          Our seated version uses smaller movements and omits forceful breathing and breath retention.
-          Try one lesson after waking, then work toward all eight at your own pace. Each round offers
-          three seconds in, three seconds out and six seconds of natural breathing with an original
-          HappyWorld mantra. With automatic progression, take twelve seconds between lessons to breathe
-          normally and read the next instructions. Pause anytime. Check marks last until midnight Eastern
-          on this device.
+          The study notes summarize the original gestures. The video links open the corresponding
+          Illuminating Lives lessons online. The videos and historical book describe more strenuous
+          practices. View them for study and seek a qualified teacher before trying the historical
+          methods. Our seated version uses smaller movements and omits forceful breathing and breath
+          retention. Try one lesson after waking, then work toward all eight at your own pace. Each
+          round offers three seconds in, three seconds out and six seconds of natural breathing. During
+          this interval repeat a short excerpt from the relaxation passage, a HappyWorld reflection or
+          your own phrase. Dingle’s full affirmations are longer. Key four cites his 1948 Preceptor
+          Course, the others his Science of Mentalphysics. Personal words last until you leave this
+          page. With automatic progression, take twelve seconds between lessons to breathe normally and
+          read the next instructions. Pause anytime. Check marks last until midnight Eastern on this
+          device.
         </p>
         <div>
           <a {...links} href="https://en.wikipedia.org/wiki/Edwin_Dingle">
@@ -308,7 +413,10 @@ export function Breathe({ today, blocked }: { today: string; blocked: boolean })
           >
             Dingle’s original lessons (PDF)
           </a>
-          <a {...links} href="https://www.illuminatinglives.com/dvd-of-ding-le-mei-original-breathwork/">
+          <a
+            {...links}
+            href="https://www.illuminatinglives.com/dvd-of-ding-le-mei-original-breathwork/"
+          >
             Illuminating Lives course
           </a>
           <a
@@ -328,6 +436,9 @@ export function Breathe({ today, blocked }: { today: string; blocked: boolean })
 
 export function Stretch({ blocked }: { blocked: boolean }) {
   const [index, select] = useState(0)
+  const [path, setPath] = useState(0)
+  const sequence = paths[path]
+  const place = sequence.poses.indexOf(index)
   const [other, swap] = useState(false)
   const timer = useTimer(blocked)
   const { elapsed, running, run } = timer
@@ -345,22 +456,40 @@ export function Stretch({ blocked }: { blocked: boolean }) {
     <section id="stretch" className="chapter movement">
       <div className="sLabel">
         <Flower2 />
-        02 &nbsp; / &nbsp; Movement
+        02 &nbsp; / &nbsp; The body
       </div>
       <div className="sHeading">
         <h2>Yin yoga &amp; mobility</h2>
       </div>
       <p className="sBlurb">
-        Choose an area. Move slowly and breathe freely. Times are optional. Come out of a pose before it
-        hurts. If pregnant, recovering from surgery or managing an injury or condition, get individual
-        advice first.
+        In Yin, settle at the first gentle sensation. Let the muscles soften. Leave the pose slowly,
+        then pause to feel its echo. Stop for pain, tingling or numbness. If pregnant, recovering from
+        surgery or managing an injury or condition, get individual advice first.
       </p>
-      <div className="sOptions areas">
-        {movements.map((m, i) => (
-          <button aria-pressed={index === i} key={m.area} onClick={() => go(i)}>
-            {m.area}
+      <div className="sPaths" role="group" aria-label="Choose a movement practice">
+        {paths.map((p, i) => (
+          <button
+            key={p.name}
+            aria-pressed={i === path}
+            onClick={() => {
+              setPath(i)
+              go(p.poses[0])
+            }}
+          >
+            {p.name}
           </button>
         ))}
+      </div>
+      <p className="sPathNote">{sequence.description}</p>
+      <div className="sOptions areas">
+        {sequence.poses.map((i) => {
+          const m = movements[i]
+          return (
+            <button aria-pressed={index === i} key={m.area} onClick={() => go(i)}>
+              {path ? m.name : m.area}
+            </button>
+          )
+        })}
       </div>
       <div className="sGrid">
         <div className="posePanel">
@@ -374,13 +503,21 @@ export function Stretch({ blocked }: { blocked: boolean }) {
           <div className="sControls">
             <button
               className="sRound"
-              onClick={() => go((index + 8) % 9)}
+              onClick={() =>
+                go(sequence.poses[(place + sequence.poses.length - 1) % sequence.poses.length])
+              }
               aria-label="Previous exercise"
             >
               <ChevronLeft />
             </button>
-            <span>{number(index + 1)} &nbsp; / &nbsp; 09</span>
-            <button className="sRound" aria-label="Next exercise" onClick={() => go((index + 1) % 9)}>
+            <span>
+              {number(place + 1)} &nbsp; / &nbsp; {number(sequence.poses.length)}
+            </span>
+            <button
+              className="sRound"
+              aria-label="Next exercise"
+              onClick={() => go(sequence.poses[(place + 1) % sequence.poses.length])}
+            >
               <ChevronRight />
             </button>
           </div>
@@ -391,6 +528,9 @@ export function Stretch({ blocked }: { blocked: boolean }) {
             {pose.seconds > 0 && ' • ' + pose.seconds + ' sec' + (pose.swap ? ' each side' : '')}
           </div>
           <h3>{pose.name}</h3>
+          <p className="sBenefit">
+            <strong>Benefit</strong> {pose.benefit}
+          </p>
           <ol>
             {pose.steps.map((t) => (
               <li key={t}>{t}</li>
@@ -425,9 +565,31 @@ export function Stretch({ blocked }: { blocked: boolean }) {
                   ) : (
                     <SessionControls timer={timer} done={done} label="Start timer" />
                   )}
-                  <span className="sClock">{number(pose.seconds - elapsed)} s</span>
+                  <span className="sClock">{number(Math.max(0, pose.seconds - elapsed))} s</span>
                 </div>
               </>
+            )}
+            {path > 0 && (!pose.seconds || (done && (!pose.swap || other))) && (
+              <div className="sRelease">
+                {place + 1 < sequence.poses.length ? (
+                  <button className="sText" onClick={() => go(sequence.poses[place + 1])}>
+                    When ready · {movements[sequence.poses[place + 1]].name} <ArrowRight />
+                  </button>
+                ) : (
+                  <a className="sText" href="#reflect">
+                    Close with reflection <ArrowDown />
+                  </a>
+                )}
+              </div>
+            )}
+            {pose.reference && (
+              <a
+                {...links}
+                className="sAsana"
+                href={'https://yinyoga.com/yinsights/' + pose.reference + '/'}
+              >
+                Yin Yoga pose guide ↗
+              </a>
             )}
           </div>
         </div>
@@ -437,14 +599,14 @@ export function Stretch({ blocked }: { blocked: boolean }) {
         <p>
           These short introductions mix supported Yin shapes with gentle mobility. The pelvic section
           covers relaxation and muscle support for women and men. These exercises do not strengthen
-          reproductive organs or treat fertility problems. Tight pelvic muscles may need relaxation. Seek
-          advice before trying lifts, especially if you have pelvic symptoms.
+          reproductive organs or treat fertility problems. Tight pelvic muscles may need relaxation.
+          Seek advice before trying lifts, especially if you have pelvic symptoms.
         </p>
         <div>
           <a {...links} href="https://yinyoga.com/yinsights/yin-yoga-asanas/">
             Yin Yoga pose library
           </a>
-          <a {...links} href="https://www.nccih.nih.gov/health/yoga-what-you-need-to-know">
+          <a {...links} href="https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety/">
             NIH yoga safety
           </a>
           <a

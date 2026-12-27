@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
     "soul:close": "node --experimental-strip-types scripts/close-day.mjs",
+    "studio:review": "node scripts/review-art.mjs",
     "preview": "npm run build && node scripts/preview.mjs"
   },
   "dependencies": {
@@ -25,6 +26,7 @@
     "postprocessing": "^6.39.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "sharp": "0.35.6",
     "three": "^0.183.2"
   },
   "devDependencies": {

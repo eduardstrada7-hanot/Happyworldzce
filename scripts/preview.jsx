@@ -1,6 +1,7 @@
 // Hash navigation keeps all pages in this document, even over file://.
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
+import Studio from '../src/Community'
 import Finder from '../src/Finder'
 import ArtRoom from '../src/ArtRoom'
 import Shop from '../src/Shop'
@@ -16,25 +17,31 @@ function showPage() {
   const soul = practice.has(location.hash)
   // Normal in-page anchors within Soul must not interrupt a lesson.
   const hash = location.hash.split('?')[0]
+  const studio = hash === '#studio'
   const find = hash === '#find'
   const art = hash === '#art-room'
   const entry = hash.startsWith('#causes/') ? getShop(hash.slice(8).split('/')) : null
-  const route = find ? location.hash : art ? 'art-room' : entry ? location.hash : soul ? 'soul' : 'home'
+  const route =
+    studio || find ? location.hash : art ? 'art-room' : entry ? location.hash : soul ? 'soul' : 'home'
   if (current === route) return
   current = route
-  document.title = find
-    ? 'Find a charity — HappyWorld'
-    : art
-      ? 'Art Room — HappyWorld'
-      : entry
-        ? (entry.org?.name || causes[entry.which].title) + ' — HappyWorld'
-        : soul
-          ? 'Soul — HappyWorld'
-          : 'HappyWorld — Art for Humanity'
+  document.title = studio
+    ? 'Artist Studio — HappyWorld'
+    : find
+      ? 'Find a charity — HappyWorld'
+      : art
+        ? 'Art Room — HappyWorld'
+        : entry
+          ? (entry.org?.name || causes[entry.which].title) + ' — HappyWorld'
+          : soul
+            ? 'Soul — HappyWorld'
+            : 'HappyWorld — Art for Humanity'
   window.scrollTo({ top: 0, behavior: 'instant' })
   flushSync(() =>
     root.render(
-      find ? (
+      studio ? (
+        <Studio key={route} />
+      ) : find ? (
         <Finder key={route} />
       ) : art ? (
         <ArtRoom />

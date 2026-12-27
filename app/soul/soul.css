@@ -1026,3 +1026,241 @@ html:has(.soul dialog[open]) {
     gap: 18px;
   }
 }
+.sSafety {
+  color: #b9b9d9;
+  font-size: 13px;
+  margin-top: 12px;
+  max-width: 95ch;
+}
+.sStudy {
+  min-width: 0;
+}
+.sStudy .orbStage {
+  margin: auto;
+  width: min(86%, 47vh, 460px);
+}
+.sStudy .breathOrb {
+  width: 92%;
+}
+.sMandala {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+.sWheel {
+  animation: petals 120s linear infinite;
+  transform-origin: 0 0;
+}
+.sWheel.inner {
+  animation-duration: 82s;
+  animation-direction: reverse;
+}
+@keyframes petals {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sTeaching {
+  max-width: 495px;
+  margin: 26px auto 0;
+  text-align: center;
+  animation: soulIn 0.45s ease-out;
+}
+.sTeaching .sLabel,
+.sContemplate .sLabel {
+  justify-content: center;
+}
+.sTeaching p,
+.sPathNote {
+  color: var(--mist);
+  font-size: 15px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.sTeaching p {
+  margin: 10px auto;
+}
+.sSources,
+.sSources a,
+.sWords,
+.sPaths,
+.sMantra .sLabel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sSources {
+  justify-content: center;
+  gap: 8px 24px;
+}
+.sSources a,
+.sAsana {
+  font-size: 14px;
+  color: #dbcbff;
+  font-weight: 700;
+  line-height: 1.7;
+}
+.sSources a:hover,
+.sAsana:hover {
+  color: white;
+  text-decoration: underline;
+}
+.sAsana {
+  display: inline-block;
+  margin-top: 14px;
+}
+.sMantra .sLabel {
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  margin-bottom: 8px;
+  color: #c9b7fc;
+}
+.sMantra blockquote {
+  font-size: clamp(22px, 2vw, 32px);
+  overflow-wrap: anywhere;
+  min-height: 1.5em;
+}
+.sWords {
+  margin-top: 12px;
+  gap: 8px;
+}
+.sWords button {
+  font-size: 12px;
+  font-weight: 670;
+  color: #b6bdd6;
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: 12px;
+  border: 1px solid #bdafff25;
+}
+.sWords button[aria-pressed='true'] {
+  background: #bdafff22;
+  color: #f7edff;
+  border-color: #c4b7ff4d;
+}
+.sMantra input {
+  width: 100%;
+  margin-top: 14px;
+  border: 1px solid #bdafff55;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #090c1d;
+}
+.sContemplate {
+  text-align: center;
+  margin: 20px auto 42px;
+  padding: 34px 5%;
+  background: radial-gradient(ellipse at top, #af86fc15, transparent 75%);
+  border-top: 1px solid var(--glass);
+}
+.sContemplate p {
+  font: italic clamp(23px, 2.1vw, 35px)/1.3 var(--serif);
+  color: #f1e9ff;
+  margin: 14px auto 18px;
+  max-width: 44ch;
+  text-wrap: balance;
+}
+.sContemplate span {
+  font: 12px var(--mono);
+  color: var(--lilac);
+}
+.sPaths {
+  margin-top: 26px;
+  border-bottom: 1px solid var(--glass);
+  gap: 6px 24px;
+}
+.sPaths button {
+  padding: 10px 0 12px;
+  color: #b4b7d5;
+  position: relative;
+  font-size: 15px;
+  font-weight: 700;
+}
+.sPaths button[aria-pressed='true'] {
+  color: #ffcfb4;
+}
+.sPaths button[aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: #ffd7bb;
+  box-shadow: 0 0 10px #ffbd97aa;
+}
+.sPathNote {
+  margin-top: 18px;
+}
+.movement .areas {
+  margin-top: 18px;
+}
+.sGuide .sBenefit {
+  font-size: 15px;
+  margin-bottom: 17px;
+  color: #dbd7ef;
+}
+.sBenefit strong {
+  color: var(--peach);
+  margin-right: 6px;
+}
+.sRelease {
+  margin-top: 16px;
+  color: var(--peach);
+}
+.soul .sHeading h2 {
+  font-size: clamp(29px, 3vw, 51px);
+}
+@media (max-width: 760px) {
+  .sStudy .orbStage {
+    width: min(62vw, 28svh);
+  }
+  .sStudy .sTeaching {
+    margin-top: 20px;
+  }
+  .sTeaching p,
+  .sPathNote {
+    font-size: 14px;
+  }
+  .sSources {
+    gap: 6px 15px;
+  }
+  .sSources a,
+  .sAsana {
+    font-size: 13px;
+  }
+  .breathRoom .sGuide {
+    scroll-margin-top: 24px;
+  }
+  .sPaths {
+    gap: 4px 14px;
+    margin-top: 19px;
+  }
+  .sPaths button {
+    font-size: 13px;
+  }
+  .sWords {
+    gap: 5px;
+  }
+  .sWords button {
+    padding-inline: 8px;
+  }
+  .sGuide .sTiming {
+    min-height: 116px;
+  }
+  .sHeadline .sLabel {
+    letter-spacing: 0.18em;
+  }
+  .sMantra blockquote {
+    min-height: 1.5em;
+  }
+  .sRead .sTiming {
+    margin-block: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sWheel,
+  .sTeaching {
+    animation: none;
+  }
+}

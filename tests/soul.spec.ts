@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
-import { breaths, movements } from '../src/practices'
+import { study } from '../src/mentalphysics'
+import { breaths, movements, paths } from '../src/practices'
 import { easternDay, edition, shiftDay, printSvg, studioDraft } from '../src/daily'
 
 test('New York calendar rolls over at local midnight in both time offsets', () => {
@@ -39,9 +40,9 @@ test('home enters Soul, logo responds and all illustrated instructions are acces
   await logo.click()
   await expect(logo).toHaveAttribute('style', /120deg/)
   await page.getByText('Begin practice').click()
-  for (const x of breaths) {
+  for (const [i, x] of breaths.entries()) {
     await page.getByRole('button', { name: x.name, exact: true }).click()
-    await expect(page.locator('.sRead')).toContainText(x.mantra)
+    await expect(page.locator('.sRead')).toContainText(study[i].words)
   }
   await page.getByText('Harmonic', { exact: true }).click()
   await expect(page.locator('.sGuide h3').first()).toHaveText('Harmonic warm-up')
@@ -55,6 +56,7 @@ test('home enters Soul, logo responds and all illustrated instructions are acces
     await expect.poll(() => image.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(512)
     await expect(page.locator('.movement .sGuide')).toContainText(m.care)
   }
+  await page.getByRole('button', { name: 'Pelvic strength', exact: true }).click()
   await expect(page.getByText('Start timer')).toHaveCount(0)
   await page.getByText('Today’s reflection', { exact: true }).click()
   await page.getByText('Explore the store').click()
@@ -88,7 +90,7 @@ test('timings, automatic progression, pause on leaving, local progress and side 
   await expect(cue).toHaveText('Exhale')
   await page.clock.runFor(3000)
   await expect(cue).toHaveText('Breathe freely')
-  await expect(page.locator('.isRest')).toContainText(breaths[0].mantra)
+  await expect(page.locator('.isRest')).toContainText(study[0].words)
   await page.clock.runFor(30000)
   await expect(cue).toHaveText('Settle in')
   await expect(page.locator('.sRead h3')).toHaveText(breaths[1].name)
@@ -112,4 +114,24 @@ test('open store switches to the newly closed date at midnight Eastern', async (
   await page.clock.fastForward(32000)
   await expect(day).toHaveValue('2026-12-25')
   await expect(page.locator('dialog blockquote')).toContainText(edition('2026-12-25').description)
+})
+
+test('mantra attribution and guided sequences reflect the selected practice', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/soul')
+  await page.getByText('Begin practice').click()
+  const mantra = page.locator('.sMantra')
+  await mantra.getByText('HappyWorld', { exact: true }).click()
+  await expect(mantra).toContainText(breaths[0].mantra)
+  await mantra.getByText('My words', { exact: true }).click()
+  await page.getByLabel('Your mantra for this breath').fill('A thought of my own')
+  await expect(mantra.locator('blockquote')).toContainText('A thought of my own')
+  await mantra.getByText('Dingle', { exact: true }).click()
+  await expect(mantra).toContainText(study[0].words)
+  await page.getByText('Continue to movement').click()
+  for (const path of paths.slice(1)) {
+    await page.locator('.sPaths').getByText(path.name, { exact: true }).click()
+    await expect(page.locator('.areas button')).toHaveText(path.poses.map((i) => movements[i].name))
+    await expect(page.locator('.movement .sGuide')).toContainText(movements[path.poses[0]].benefit)
+  }
 })

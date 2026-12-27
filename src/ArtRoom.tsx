@@ -13,6 +13,7 @@ import {
   Sparkle,
   X,
 } from 'lucide-react'
+import { gallery, studioURL } from './submissions'
 import { Logo } from './Logo'
 import { causes, number } from './causes'
 import { artURL, exhibition, homeURL, pageOptions, replaceOptions, shopURL, titles } from './catalog'
@@ -220,8 +221,16 @@ export default function ArtRoom() {
           <Logo small />
           <span>HappyWorld</span>
         </a>
-        <div className="roomBrand">
-          <Sparkle size={16} fill="currentColor" /> Art Room
+        <div className="roomCommunity">
+          <div className="roomBrand">
+            <Sparkle size={16} fill="currentColor" />
+            Art Room
+          </div>
+          <a href={gallery('artists')}>Artists</a>
+          <a href={gallery('new')}>New charities</a>
+          <a href={studioURL}>
+            Drop art <ArrowUpRight size={14} />
+          </a>
         </div>
         <div className="roomTools">
           <button

@@ -3,6 +3,7 @@ import './globals.css'
 import './shops.css'
 import './exhibit.css'
 import './finder.css'
+import './studio.css'
 
 export const metadata: Metadata = {
   title: 'HappyWorld — Art for Humanity',

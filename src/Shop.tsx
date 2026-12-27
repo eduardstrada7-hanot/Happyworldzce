@@ -13,6 +13,7 @@ import {
   Search,
   Layers3,
 } from 'lucide-react'
+import { CommunityShelf } from './Community'
 import { Logo } from './Logo'
 import { Dialog } from './dialogs'
 import { causes, number, approvedPayLink } from './causes'
@@ -120,6 +121,7 @@ function Patrons({ which }: { which: number }) {
             <button onClick={() => search('')}>Show all ten organizations</button>
           </div>
         )}
+        <CommunityShelf category id={cause.id} />
         <p className="shelfNote">
           These independent listings feature HappyWorld concept art. No partnership or NFT sale is
           implied.
@@ -329,6 +331,7 @@ function Storefront({ org, roomLink }: { org: Organization; roomLink: (url: stri
           )}
         </div>
       </section>
+      <CommunityShelf id={org.id} />
       <div className="storeFoot">
         <a href={shopURL(which)}>
           <ArrowLeft size={16} /> All {cause.title} organizations

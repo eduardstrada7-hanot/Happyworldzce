@@ -4,7 +4,7 @@ Follow the illuminated tree to nine causes. Each card opens a directory of ten o
 
 ## Run locally
 
-Use Node.js 22 or 24 with npm.
+Use Node.js 24 with npm. The hosted Artist Studio uses Node’s built-in SQLite module.
 
 ```sh
 npm ci
@@ -39,6 +39,39 @@ Choose **Art Room** beside **Explore causes** to open the exhibition. The first 
 A bookmark saves a print under **Saved** in the Art Room. The heart still saves an organization under **All causes**. Both are private to the current browser and require local storage. Downloaded HTML files and hosted websites can have separate storage. No account or wallet is required.
 
 The hosted page is at `/art-room` and the single-file equivalent is `#art-room`. Both render the same components. The URL options `piece`, `cause` and `saved` describe the view. For example, `/art-room?piece=water-org-0&cause=water` opens the first Water.org print in the water selection. The saved list itself stays on the device.
+
+### Artist Studio
+
+Choose **Art Room → Drop art**. An artist picks a handle, uploads a finished PNG, JPEG or WebP, writes a story, selects a beneficiary and proposes an ADA price and the charity’s percentage of net proceeds. The artist confirms rights before publishing. The artwork appears immediately as a proposal under **Artists**, the cause and the selected charity. A website matching an existing hostname uses its existing page. A new hostname creates an unverified page under **New charities**. Repeated submissions to that hostname share the first listing. We discard URL queries and fragments, never fetch nominated sites and display their addresses as text. Nominations confer no endorsement. A proposed page disappears with its last submission.
+
+The single HTML file uses browser storage (IndexedDB). Switching profiles is for demonstrations only. Anyone using the same browser can access them. Moving the file, changing browsers or clearing storage can make local artwork inaccessible. Local previews are never uploaded, including when server features are enabled later.
+
+#### Hosted pilot
+
+On one persistent Node server, set both server-only environment variables before starting the app. The parent directory must already exist, be private to the service account and sit outside the repository and web root.
+
+```sh
+export STUDIO_ORIGIN=http://localhost:3000
+export STUDIO_DB_PATH=/absolute/private/directory/studio.sqlite
+npm start
+```
+
+Use the exact site origin without a trailing slash and HTTPS on a remote host. If either variable is absent the site uses local profiles. The [server route](app/api/studio/route.ts) stores salted passphrase verifiers, hashes of 24-hour session tokens, metadata and original image bytes. It serves re-encoded WebP previews and public proposal fields. The artist can sign in again and remove their own work. The pilot limits uploads to 30 per artist, 4 MB and 24 megapixels each. Use private backups. A static host or ephemeral disk cannot persist shared submissions.
+
+Keep the pilot access-controlled until moderation, abuse reporting, account recovery, request limits, deletion procedures and storage capacity have been addressed. Submitted descriptions and websites are untrusted. Verify an artist’s identity, license to mint, organization authorization, campaign terms, agreed split, fees and payout address independently before opening a sale. No verification service, payment handler or live mint endpoint runs in this pilot.
+
+#### Review for minting on demand
+
+Run these on the host, with the same absolute database path exported. The first command lists proposals. The second creates a private JSON file in an existing directory outside the site. It refuses overwrites.
+
+```sh
+npm run studio:review
+npm run studio:review -- SUBMISSION_ID /absolute/private/reviews
+```
+
+The [read-only tool](scripts/review-art.mjs) checks the original checksum and includes the proposal alongside a draft NMKR payload with an orientation-corrected, metadata-stripped WebP. Review image size, attribution, wording and token name with the artist before sending anything. A draft creates no token and confers no permission to sell.
+
+For a future launch, stage the approved artwork in a beneficiary-specific [NMKR Studio project](https://studio.nmkr.io/) using the [server API](https://docs.nmkr.io/nmkr-studio-api/introduction-nmkr-studio-api) and test purchases on preproduction first. Keep credentials on the server. Associate each approved work with its project, token and sale terms. Enable a specific-token NMKR Pay checkout only after approval. Use mint-on-demand so the buyer’s confirmed purchase triggers delivery. Reconcile orders with provider status and transaction IDs on the server. Process each order once, including on retries. Never issue a second manual mint or rely on a browser redirect as proof of payment. Show delivery and beneficiary settlement separately. Community submissions currently have no checkout.
 
 ## Organization pages and sources
 
@@ -85,15 +118,17 @@ npx playwright install chromium
 npm test
 ```
 
-Playwright starts the production app on port 3366. Set `CHROMIUM_PATH` to use an existing Chromium executable. The suite covers WebGL selection, all 99 directory and storefront routes, artwork selection, wheel and keyboard travel, mobile swipes, reduced motion, the saved list, contact validation, directory results and checkout gating. External search results are simulated. Tests never transfer funds or publish a message.
+Playwright starts the production app on port 3366. Set `CHROMIUM_PATH` to use an existing Chromium executable. The suite covers WebGL selection, all 99 directory and storefront routes, artwork selection, wheel and keyboard travel, mobile swipes, reduced motion, the saved list, contact validation, directory results and checkout gating. The studio tests use a separate in-memory server database and a temporary private export fixture. External search results are simulated. Tests never transfer funds or publish a message.
 
 ## Soul
 
 Open [Soul](http://localhost:3000/soul) or select **Soul** in the main navigation. Tap the sky emblem to rotate the vector version of HappyWorld’s multicolored logo. Its geometry also supplies the 3D finale and breathing guide. The landscape, pose illustrations and text are bundled locally.
 
-The course follows the order of [Illuminating Lives](https://www.illuminatinglives.com/dvd-of-ding-le-mei-original-breathwork/) and draws on [Edwin Dingle’s original lessons](https://iapsop.com/archive/materials/wing_lessons/1930__dingle___science_of_mentalphysics.pdf). HappyWorld uses original mantras and gentler seated movements, without breath holds or forced breathing. Try an individual technique, choose a numbered lesson or turn on continuous playback. Backgrounding the tab, scrolling away from the cues or opening the store pauses the timer. Only the date and completed lesson numbers are stored locally.
+The eight keys follow the order of [Illuminating Lives](https://www.illuminatinglives.com/dvd-of-ding-le-mei-original-breathwork/). Each [lesson](src/mentalphysics.ts) links to a video, gives the historical context, presents a short excerpt for the rest interval and ends with a HappyWorld contemplation. The excerpts refer to scans of [Edwin John Dingle’s Science of Mentalphysics](https://iapsop.com/archive/materials/wing_lessons/1930__dingle___science_of_mentalphysics.pdf) and, for key four, his [Preceptor Course](https://iapsop.com/archive/materials/wing_lessons/1948__dingle___mentalphysics_preceptor_course_1.pdf#page=178). The default phrases are excerpts from longer relaxation passages. Visitors can switch to a labeled HappyWorld reflection or enter personal words, which last for this page visit only.
 
-[Practice content](src/practices.ts) also covers nine movement categories, including supported Yin poses, mobility, pelvic relaxation and clinician-guided pelvic floor exercise. Each guide includes precautions. Expand the source panels on the page for background, safety references and further reading. These are educational introductions. Arrange qualified clinical review before presenting any program as treatment.
+The timer is a gentle seated adaptation with no forced breathing or retention. A mandala follows the phases. Choose one key or continuous playback. Backgrounding the tab, scrolling away from the cues or opening the store pauses the timer. The practice saves only the date and completed lesson numbers locally.
+
+[Practice content](src/practices.ts) covers 13 illustrated movements. Choose Quiet Yin, Spine & stillness, Restorative, Seated mobility or Pelvic awareness, or browse all by body area. Each guide includes a benefit, entry and exit instructions and precautions. The page links to safety references. These are educational introductions. Arrange qualified clinical review before presenting any program as treatment.
 
 ### Daily editions
 

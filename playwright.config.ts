@@ -23,5 +23,6 @@ export default defineConfig({
     command: 'npm run start -- -H 127.0.0.1 -p 3366',
     url: 'http://127.0.0.1:3366',
     reuseExistingServer: false,
+    env: { STUDIO_DB_PATH: ':memory:', STUDIO_ORIGIN: 'http://127.0.0.1:3366' },
   },
 })
