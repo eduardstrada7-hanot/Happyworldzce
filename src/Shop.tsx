@@ -8,6 +8,8 @@ import {
   ChevronRight,
   Maximize2,
   Heart,
+  Bookmark,
+  Images,
   Search,
   Layers3,
 } from 'lucide-react'
@@ -15,6 +17,11 @@ import { Logo } from './Logo'
 import { Dialog } from './dialogs'
 import { causes, number, approvedPayLink } from './causes'
 import {
+  artURL,
+  artKey,
+  coverWork,
+  pageOptions,
+  replaceOptions,
   backURL,
   imagePath,
   intros,
@@ -26,7 +33,8 @@ import {
   releases,
   type Organization,
 } from './catalog'
-import { Print } from './Print'
+import { Art } from './Print'
+import { useBookmarks } from './useBookmarks'
 
 const external = { target: '_blank', rel: 'noopener noreferrer' }
 function home() {
@@ -90,7 +98,7 @@ function Patrons({ which }: { which: number }) {
           {results.map((org) => (
             <a key={org.id} className="orgLine" href={shopURL(which, org.id)}>
               <div className="orgThumb">
-                <Print org={org} work={org.position % 3} size={124} />
+                <Art org={org} work={coverWork(org)} size={124} />
               </div>
               <div className="orgMeta">
                 <strong>{org.name}</strong>
@@ -115,9 +123,32 @@ function Patrons({ which }: { which: number }) {
     </>
   )
 }
-function Storefront({ org }: { org: Organization }) {
+function Storefront({ org, roomLink }: { org: Organization; roomLink: (url: string) => void }) {
   const [saved, save] = useState(false)
-  const [work, set] = useState(org.position % 3)
+  const [work, set] = useState(coverWork(org))
+  const { keys, toggle, notice } = useBookmarks()
+  const id = artKey(org, work)
+  const marked = keys.includes(id)
+  const [source, setSource] = useState<string | null>(null)
+  useEffect(() => {
+    const params = pageOptions()
+    const n = params.get('art')
+    if (n !== null && /^[012]$/.test(n)) set(Number(n))
+    setSource(params.toString())
+  }, [org])
+  useEffect(() => {
+    if (source === null) return
+    const opts = new URLSearchParams(source)
+    if (work === coverWork(org) && !opts.has('from')) opts.delete('art')
+    else opts.set('art', String(work))
+    replaceOptions(shopURL(org.which, org.id), opts)
+    const room = new URLSearchParams({ piece: id })
+    if (opts.get('from') === 'room') {
+      if (opts.get('saved') === '1' && marked) room.set('saved', '1')
+      if (opts.get('cause') === causes[org.which].id) room.set('cause', causes[org.which].id)
+    } else room.set('from', id)
+    roomLink(artURL + '?' + room)
+  }, [source, work, org, roomLink, id, marked])
   const [view, expand] = useState(false)
   const { which, position } = org
   const cause = causes[which]
@@ -170,14 +201,17 @@ function Storefront({ org }: { org: Organization }) {
       touch.current = null
     },
   }
-  function art(n: number, size: number) {
-    const edition = releases[org.id + '-' + n]
-    return edition?.image ? (
-      <img alt={titles[which][n]} src={imagePath(edition.image)} />
-    ) : (
-      <Print org={org} work={n} size={size} />
-    )
-  }
+  const pin = (
+    <button
+      className="savePrint"
+      title={marked ? 'Remove saved artwork' : 'Save artwork'}
+      aria-label={marked ? 'Remove saved artwork' : 'Save artwork'}
+      aria-pressed={marked}
+      onClick={() => toggle(id)}
+    >
+      <Bookmark size={18} fill={marked ? 'currentColor' : 'none'} />
+    </button>
+  )
   const controls = (
     <div className="artControls">
       <button className="shelfCircle" aria-label="Previous artwork" onClick={() => turn(-1)}>
@@ -244,12 +278,16 @@ function Storefront({ org }: { org: Organization }) {
             }}
           >
             <div key={work} className="artFace">
-              {art(work, 940)}
+              <Art org={org} work={work} size={940} />
             </div>
             <span>
               <Maximize2 size={18} />
             </span>
           </button>
+          {pin}
+          <span role="status" className="artNotice">
+            {notice}
+          </span>
           {controls}
         </div>
         <div className="storeShelf">
@@ -266,7 +304,7 @@ function Storefront({ org }: { org: Organization }) {
                 onClick={() => set(n)}
                 aria-label={'Show ' + name}
               >
-                {art(n, 180)}
+                <Art org={org} work={n} size={180} />
               </button>
             ))}
           </div>
@@ -297,7 +335,11 @@ function Storefront({ org }: { org: Organization }) {
       {view && (
         <Dialog label={org.series} close={() => expand(false)} detail={false}>
           <div className="artViewer" {...gestures}>
-            {art(work, 1200)}
+            <Art org={org} work={work} size={1200} />
+            {pin}
+            <span role="status" className="artNotice">
+              {notice}
+            </span>
             {controls}
           </div>
         </Dialog>
@@ -308,6 +350,8 @@ function Storefront({ org }: { org: Organization }) {
 export default function Shop({ which, org }: { which: number; org?: Organization }) {
   const cause = causes[which]
   const back = org ? shopURL(which) : backURL(which)
+  const [room, setRoom] = useState('')
+  const categoryArt = artURL + '?cause=' + cause.id + '&from=' + cause.id
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (
@@ -331,12 +375,16 @@ export default function Shop({ which, org }: { which: number; org?: Organization
           <Logo small />
           HappyWorld
         </a>
+        <a className="toRoom" href={org ? room || artURL : categoryArt} aria-label="Art Room">
+          <Images size={17} />
+          <span>Art Room</span>
+        </a>
         <a className="shelfBack" href={back}>
           <ArrowLeft size={17} />
           {org ? cause.title : 'Back to gallery'}
         </a>
       </div>
-      {org ? <Storefront org={org} /> : <Patrons which={which} />}
+      {org ? <Storefront org={org} roomLink={setRoom} /> : <Patrons which={which} />}
     </main>
   )
 }

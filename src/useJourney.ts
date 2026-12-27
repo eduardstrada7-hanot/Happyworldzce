@@ -24,18 +24,23 @@ export function useJourney(blocked: boolean) {
   }).current
   const smoothScroll = useRef<Lenis | null>(null)
   const lock = useRef(false)
+  const movingUntil = useRef(0)
   const distance = () => Math.max(1, (document.documentElement.scrollHeight - innerHeight) / end)
   const jump = useCallback(
     (n: number) => {
       const y = clamp(n, 0, end) * distance()
       const lenis = smoothScroll.current
       if (!lenis || path.paused) window.scrollTo(0, y)
-      else
+      else {
+        const duration = clamp(0.58 + Math.abs(n - path.p) * 0.095, 0.58, 1.65)
+        // A slow frame mid-transition isn't a request to snap to the previous card.
+        movingUntil.current = performance.now() + duration * 1000
         lenis.scrollTo(y, {
-          duration: clamp(0.58 + Math.abs(n - path.p) * 0.095, 0.58, 1.65),
+          duration,
           easing: (t) => 1 - Math.pow(1 - t, 3),
           force: true,
         })
+      }
     },
     [path],
   )
@@ -85,16 +90,18 @@ export function useJourney(blocked: boolean) {
       ? null
       : new Lenis({ lerp: 0.115, smoothWheel: true, autoRaf: false, overscroll: false })
     smoothScroll.current = lenis
-    const tick = (t: number) => lenis?.raf(t * 1000)
+    const tick = () => lenis?.raf(performance.now())
     lenis?.on('scroll', ScrollTrigger.update)
     if (lenis) gsap.ticker.add(tick)
     let idle = 0,
       active = -1,
       prev = path.p
     let gesture: number | undefined
+    let drag: { start: number; pos: number; moved: boolean; pointer: number } | null = null
     // Remember the panel at the start of a wheel gesture. A single mouse
     // notch must not repeatedly snap the visitor back to the same panel.
     const wheel = () => {
+      movingUntil.current = 0
       if (!lock.current && gesture === undefined) gesture = path.p
     }
     window.addEventListener('wheel', wheel, { passive: true })
@@ -114,7 +121,10 @@ export function useJourney(blocked: boolean) {
       v.setProperty('--grow', String(1 + 0.34 * smooth(0, 1, p)))
       v.setProperty('--intro', String(1 - smooth(0.1, 0.57, p)))
       v.setProperty('--mission', String(smooth(0.46, 0.88, p)))
-      v.setProperty('--gallery', String(smooth(1.38, 1.9, p) * (1 - smooth(last + 0.12, lab - 0.22, p))))
+      v.setProperty(
+        '--gallery',
+        String(smooth(1.38, 1.9, p) * (1 - smooth(last + 0.12, lab - 0.22, p))),
+      )
       v.setProperty(
         '--lab',
         String(smooth(lab - 0.64, lab - 0.14, p) * (1 - smooth(lab + 0.15, lab + 0.7, p))),
@@ -132,7 +142,8 @@ export function useJourney(blocked: boolean) {
           idle = window.setTimeout(() => {
             const start = gesture
             gesture = undefined
-            if (lock.current || n < first || n > last || Math.abs(p - n) < 0.008) return
+            if (performance.now() < movingUntil.current) return
+            if (lock.current || drag || n < first || n > last || Math.abs(p - n) < 0.008) return
             if (start !== undefined && Math.abs(start - n) < 0.025 && Math.abs(p - start) > 0.1) {
               jump(n + Math.sign(p - start))
             } else if (p >= first && p <= last && Math.abs(p - n) < 0.36) {
@@ -155,7 +166,39 @@ export function useJourney(blocked: boolean) {
     })
     window.addEventListener('resize', layout)
     const cursor = document.getElementById('cursor')!
+    const down = (e: PointerEvent) => {
+      if (
+        e.pointerType !== 'mouse' ||
+        e.button !== 0 ||
+        lock.current ||
+        path.p < first - 0.1 ||
+        path.p > last + 0.1
+      )
+        return
+      if (!(e.target instanceof HTMLCanvasElement)) return
+      drag = { start: e.clientX, pos: path.p, moved: false, pointer: e.pointerId }
+    }
+    const release = (e: PointerEvent) => {
+      if (!drag || e.pointerId !== drag.pointer) return
+      const dragStart = drag
+      drag = null
+      if (!dragStart.moved) return
+      const dx = dragStart.start - e.clientX
+      const shift = Math.abs(dx) > 42 && Math.abs(path.p - dragStart.pos) < 0.5 ? Math.sign(dx) : 0
+      jump(clamp(Math.round(shift ? dragStart.pos : path.p) + shift, first, last))
+    }
     const move = (e: PointerEvent) => {
+      if (drag && drag.pointer === e.pointerId) {
+        const dx = drag.start - e.clientX
+        if (Math.abs(dx) > 9) drag.moved = true
+        if (drag.moved) {
+          gesture = undefined
+          const y = distance() * clamp(drag.pos + dx / (innerWidth * 0.44), first, last)
+          if (lenis) lenis.scrollTo(y, { immediate: true })
+          else window.scrollTo(0, y)
+          sync()
+        }
+      }
       if (e.pointerType === 'touch' || path.paused) return
       path.mx = (e.clientX / innerWidth) * 2 - 1
       path.my = 1 - (e.clientY / innerHeight) * 2
@@ -190,6 +233,7 @@ export function useJourney(blocked: boolean) {
     let startX = 0,
       startY = 0
     const start = (e: TouchEvent) => {
+      movingUntil.current = 0
       startX = e.touches[0].clientX
       startY = e.touches[0].clientY
     }
@@ -199,6 +243,9 @@ export function useJourney(blocked: boolean) {
       if (Math.abs(dx) > 44 && Math.abs(dx) > 1.5 * Math.abs(startY - e.changedTouches[0].clientY))
         jump(Math.round(path.p) + Math.sign(dx))
     }
+    window.addEventListener('pointerdown', down)
+    window.addEventListener('pointerup', release)
+    window.addEventListener('pointercancel', release)
     window.addEventListener('pointermove', move)
     document.addEventListener('pointerleave', leave)
     window.addEventListener('keydown', keydown)
@@ -208,6 +255,9 @@ export function useJourney(blocked: boolean) {
       clearTimeout(idle)
       window.removeEventListener('resize', layout)
       window.removeEventListener('wheel', wheel)
+      window.removeEventListener('pointerdown', down)
+      window.removeEventListener('pointerup', release)
+      window.removeEventListener('pointercancel', release)
       window.removeEventListener('pointermove', move)
       document.removeEventListener('pointerleave', leave)
       window.removeEventListener('keydown', keydown)

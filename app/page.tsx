@@ -8,7 +8,9 @@ import {
   ArrowRight,
   ArrowDown,
   ArrowUp,
-  Plus,
+  Droplet,
+  PawPrint,
+  BookOpen,
   Pause,
   Play,
   LayoutGrid,
@@ -16,7 +18,7 @@ import {
 } from 'lucide-react'
 import { causes, first, last, lab, finale, end, number, stops, scenes, clamp } from '../src/causes'
 import { Contact, Dialog, Directory, type Overlay } from '../src/dialogs'
-import { shopURL, roster } from '../src/catalog'
+import { artURL, shopURL, roster, imagePath } from '../src/catalog'
 import { useJourney } from '../src/useJourney'
 
 const Stage = dynamic(() => import('../src/Stage'), { ssr: false })
@@ -131,10 +133,30 @@ export default function Home() {
             <span>the world.</span>
           </h1>
           <div className="intro" inert={step !== 0}>
-            <p>Discover digital art on Cardano and support humanitarian causes around the world.</p>
-            <button className="cta" onClick={() => jump(first)}>
-              Explore causes <ArrowUpRight />
-            </button>
+            <p>
+              Meet 90 organizations across nine causes and explore the digital art inspired by their
+              work.
+            </p>
+            <div className="homeActions">
+              <button className="cta" onClick={() => jump(first)}>
+                Explore causes <ArrowUpRight />
+              </button>
+              <a href={artURL} className="browseRoom">
+                <span
+                  aria-hidden="true"
+                  style={
+                    {
+                      '--orbs': 'url(' + imagePath('/collections/worlds.webp') + ')',
+                    } as React.CSSProperties
+                  }
+                >
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                Art Room
+              </a>
+            </div>
           </div>
         </div>
         <div className="mission" inert={step !== 1}>
@@ -153,7 +175,7 @@ export default function Home() {
         </div>
         {simple === false && (
           <Boundary fail={fail}>
-            <Stage path={path} open={open} loaded={loaded} fail={fail} />
+            <Stage obscured={overlay !== null} path={path} open={open} loaded={loaded} fail={fail} />
           </Boundary>
         )}
         <div className="treeTargets" inert={step !== 0}>
@@ -169,8 +191,10 @@ export default function Home() {
               aria-label={'Explore ' + causes[n].title}
               className="node"
             >
-              <Plus size={15} />
-              <span>{causes[n].title}</span>
+              {n === 0 ? <Droplet /> : n === 2 ? <PawPrint /> : <BookOpen />}
+              <span>
+                {causes[n].title} <ArrowUpRight size={13} />
+              </span>
             </button>
           ))}
         </div>
@@ -194,12 +218,17 @@ export default function Home() {
             >
               <ArrowLeft size={20} />
             </button>
-            <button className="galleryDetail" onClick={() => open(current)} aria-live="polite">
+            <button
+              className="galleryDetail"
+              aria-label={'View ' + causes[current].title + ' organizations'}
+              onClick={() => open(current)}
+              aria-live="polite"
+            >
               <span className="kicker">
                 {number(current + 1)} / {number(causes.length)}
               </span>
               <span>
-                {roster[current].length} organizations <ArrowUpRight size={16} />
+                View {roster[current].length} organizations <ArrowUpRight size={16} />
               </span>
             </button>
             <button
@@ -284,7 +313,11 @@ export default function Home() {
           >
             <span>{paused ? 'Motion off' : 'Motion on'}</span>
             <span className="circle">
-              {paused ? <Play size={13} fill="currentColor" /> : <Pause fill="currentColor" size={13} />}
+              {paused ? (
+                <Play size={13} fill="currentColor" />
+              ) : (
+                <Pause fill="currentColor" size={13} />
+              )}
             </span>
           </button>
         </footer>

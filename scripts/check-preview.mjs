@@ -86,6 +86,21 @@ try {
     await p.locator('.sHero').waitFor()
     await p.locator('nav a[href="#home"]').click()
     await atHome()
+    if (mobile) {
+      await p.locator('.browseRoom').click()
+      await p.locator('.roomWork').waitFor()
+      await p.getByLabel('Filter artworks by cause').selectOption('health')
+      await p.getByLabel('Save artwork', { exact: true }).click()
+      await p.getByRole('link', { name: 'View collection' }).click()
+      await p.locator('.orgStore').waitFor()
+      assert.equal(await p.locator('h1').innerText(), 'Direct Relief')
+      await p.locator('.toRoom').click()
+      await p.getByLabel('Saved artworks').click()
+      await p.getByLabel('Remove saved artwork', { exact: true }).click()
+      await p.locator('.emptyRoom').waitFor()
+      await p.getByLabel('HappyWorld home').click()
+      await atHome()
+    }
     assert.equal(await p.evaluate(() => window.savedDocument === document), true)
     assert.deepEqual(errors, [])
     console.log(

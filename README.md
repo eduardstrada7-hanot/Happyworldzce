@@ -15,18 +15,26 @@ Open [localhost:3000](http://localhost:3000). Use a Next.js server or compatible
 
 ## Explore
 
-- Scroll, swipe or use arrow keys and Page Up or Page Down. Home and End jump to the opening and contact scenes.
+- Scroll, swipe, drag a card on desktop or use arrow keys and Page Up or Page Down. Home and End jump to the opening and contact scenes.
 - Choose a branch, gallery panel or title to open a cause. Select an organization to see its collection. Swipe, use arrow keys or select a thumbnail to change works. Open the large image to see more detail. Escape steps back from the viewer, collection and cause to the same card.
 - Use **All causes** to search all 90 organizations and filter by topic. Hearts save organization IDs in this browser’s local storage. The original nine saved entries are still recognized.
 - Use the motion control to stop ambient movement. Reduced motion, data saver and devices without WebGL 2 start with a lightweight version. The same version is available at [/?lite=1](http://localhost:3000/?lite=1).
 
 The fixed canvas uses React Three Fiber. The tree uses a textured relief with orbiting geometry and thousands of separately animated leaves. ScrollTrigger and Lenis share a normalized scroll position with the camera, the shader particles and the helical gallery. The panels are individually raycast 3D meshes with a refractive edge shader. The renderer reduces pixel density and particle count and drops bloom on slower devices.
 
+## Art Room
+
+Choose **Art Room** beside **Explore causes** to open the exhibition. The first nine images are new glass worlds. Each represents a different cause. The filmstrip, position slider, arrow keys, wheel and swipes move through all 270 works. Filter by cause, shuffle or play a 6.5-second slideshow. **View collection** takes the selected print to its organization’s page. Both pages preserve the current artwork in the address for reloading and browser history.
+
+A bookmark saves a print under **Saved** in the Art Room. The heart still saves an organization under **All causes**. Both are private to the current browser and require local storage. Downloaded HTML files and hosted websites can have separate storage. No account or wallet is required.
+
+The hosted page is at `/art-room` and the single-file equivalent is `#art-room`. Both render the same components. The URL options `piece`, `cause` and `saved` describe the view. For example, `/art-room?piece=water-org-0&cause=water` opens the first Water.org print in the water selection. The saved list itself stays on the device.
+
 ## Organization pages and sources
 
 [src/roster.json](src/roster.json) contains the organization names, focus areas, collection titles, summaries and source URLs. Each profile links to its source through **Official website**. Mission summaries were researched using the organizations’ own public information on December 26, 2026. Inclusion is independent of endorsement or tax status.
 
-[src/catalog.ts](src/catalog.ts) maps these records to routes such as `/causes/water` and `/causes/water/water-org`. The Next.js build generates the nine cause pages and 90 individual storefronts. Keep each group aligned with [src/causes.ts](src/causes.ts). Keep the original organization first for compatibility with saved IDs. Preserve the order of entries because it determines the colors and compositions of the 270 concept previews in [src/Print.tsx](src/Print.tsx). Each collection combines a glass emblem, a landscape and a geometric drawing.
+[src/catalog.ts](src/catalog.ts) maps these records to routes such as `/causes/water` and `/causes/water/water-org`. The Next.js build generates the nine cause pages and 90 individual storefronts. Keep each group aligned with [src/causes.ts](src/causes.ts). Keep the original organization first for compatibility with saved IDs. Preserve the order of entries because it determines the colors and compositions of the 270 concept previews in [src/Print.tsx](src/Print.tsx). Each collection combines a glass emblem or terrarium, a landscape and a geometric drawing. The two sheets in `public/collections/` each contain nine square subjects in cause order. The exhibition and storefronts share the same artwork renderer.
 
 ## Publish a fundraising edition
 

@@ -29,11 +29,42 @@ export const intros = [
 export const shopURL = (which: number, id?: string) =>
   (offline ? '#' : '/') + 'causes/' + causes[which].id + (id ? '/' + id : '')
 export const backURL = (which: number) => (offline ? '' : '/') + '#gallery/' + causes[which].id
-export const matches = (org: Organization, search: string) =>
-  [org.name, org.focus, org.series, causes[org.which].title, org.id]
-    .join(' ')
+const normalize = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
-    .includes(search.trim().toLowerCase())
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+const aliases = [
+  'drinking sanitation',
+  'medical healthcare',
+  'wildlife animals',
+  'children kids',
+  'refugees asylum',
+  'hunger food',
+  'education schools',
+  'housing homes homelessness',
+  'oceans sea marine',
+]
+const orgNames = new Set(organizations.map((org) => normalize(org.name)))
+export function matches(org: Organization, search: string) {
+  const value = normalize(search)
+  if (!value) return !search.trim()
+  if (orgNames.has(value)) return normalize(org.name) === value
+  const terms = normalize(
+    [
+      org.name,
+      org.focus,
+      org.series,
+      causes[org.which].title,
+      org.id,
+      org.mission,
+      aliases[org.which],
+    ].join(' '),
+  )
+  return value.split(' ').every((word) => terms.includes(word))
+}
 export const routeList = roster.flatMap((rows, i) => {
   const id = causes[i].id
   return [[id], ...rows.map((org) => [id, org.id])]
@@ -58,3 +89,29 @@ export const titles = [
   ['Hearth', 'The Clearing', 'Blueprint'],
   ['Deep Blue', 'High Tide', 'Ocean Current'],
 ]
+
+export const homeURL = offline ? '#home' : '/'
+export const artURL = (offline ? '#' : '/') + 'art-room'
+export const coverWork = (org: Organization) => (org.position === 1 ? 0 : org.position % 3)
+export const artKey = (org: Organization, work: number) => org.id + '-' + work
+export function pageOptions() {
+  return new URLSearchParams(offline ? location.hash.split('?')[1] : location.search)
+}
+export function replaceOptions(url: string, options: URLSearchParams) {
+  const target = url + (options.size ? '?' + options.toString() : '')
+  if (target !== (offline ? location.hash : location.pathname + location.search)) {
+    history.replaceState(history.state, '', target)
+  }
+}
+
+// The first pass visits all nine featured worlds. Subsequent passes alternate
+// media and causes so each collection appears three times, once per print.
+const sequence = [3, ...Array.from({ length: 30 }, (_, i) => i).filter((i) => i !== 3)]
+export const exhibition = sequence.flatMap((n) =>
+  roster.map((group) => {
+    const index = Math.floor(n / 3)
+    const org = group[index]
+    const work = ((n % 3) + coverWork(org)) % 3
+    return { org, work, key: artKey(org, work) }
+  }),
+)

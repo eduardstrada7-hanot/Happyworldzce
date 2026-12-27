@@ -1,6 +1,7 @@
 // Hash navigation keeps all pages in this document, even over file://.
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
+import ArtRoom from '../src/ArtRoom'
 import Shop from '../src/Shop'
 import { getShop } from '../src/catalog'
 import { causes } from '../src/causes'
@@ -13,17 +14,25 @@ let current
 function showPage() {
   const soul = practice.has(location.hash)
   // Normal in-page anchors within Soul must not interrupt a lesson.
-  const entry = location.hash.startsWith('#causes/') ? getShop(location.hash.slice(8).split('/')) : null
-  const route = entry ? location.hash : soul ? 'soul' : 'home'
+  const hash = location.hash.split('?')[0]
+  const art = hash === '#art-room'
+  const entry = hash.startsWith('#causes/') ? getShop(hash.slice(8).split('/')) : null
+  const route = art ? 'art-room' : entry ? location.hash : soul ? 'soul' : 'home'
   if (current === route) return
   current = route
-  document.title = entry
-    ? (entry.org?.name || causes[entry.which].title) + ' — HappyWorld'
-    : soul
-      ? 'Soul — HappyWorld'
-      : 'HappyWorld — Art for Humanity'
+  document.title = art
+    ? 'Art Room — HappyWorld'
+    : entry
+      ? (entry.org?.name || causes[entry.which].title) + ' — HappyWorld'
+      : soul
+        ? 'Soul — HappyWorld'
+        : 'HappyWorld — Art for Humanity'
   window.scrollTo({ top: 0, behavior: 'instant' })
-  flushSync(() => root.render(entry ? <Shop key={route} {...entry} /> : soul ? <Soul /> : <Home />))
+  flushSync(() =>
+    root.render(
+      art ? <ArtRoom /> : entry ? <Shop key={route} {...entry} /> : soul ? <Soul /> : <Home />,
+    ),
+  )
   document.documentElement.classList.toggle('still', !soul && !!document.querySelector('.world.lite'))
   const section = soul && document.getElementById(location.hash.slice(1))
   if (!location.hash.startsWith('#gallery/'))

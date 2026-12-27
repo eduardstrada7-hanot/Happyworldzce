@@ -1,16 +1,19 @@
 import { useEffect, useRef } from 'react'
-import { imagePath, titles, type Organization } from './catalog'
+import { artKey, imagePath, releases, titles, type Organization } from './catalog'
 
 // One seed per organization and print keeps the composition stable across sessions.
 const tau = Math.PI * 2
 const hues = [195, 352, 155, 326, 268, 39, 224, 335, 181]
-let jewels: HTMLImageElement | undefined
-function crystalSheet() {
-  if (!jewels) {
-    jewels = new Image()
-    jewels.src = imagePath('/collections/crystals.webp')
+const sheets = new Map<string, HTMLImageElement>()
+function crystalSheet(position: number) {
+  const path = position === 1 ? '/collections/worlds.webp' : '/collections/crystals.webp'
+  let sheet = sheets.get(path)
+  if (!sheet) {
+    sheet = new Image()
+    sheet.src = imagePath(path)
+    sheets.set(path, sheet)
   }
-  return jewels
+  return sheet
 }
 function paint(canvas: HTMLCanvasElement, org: Organization, work: number, size: number) {
   const c = canvas.getContext('2d', { alpha: false, willReadFrequently: true })
@@ -59,6 +62,23 @@ function paint(canvas: HTMLCanvasElement, org: Organization, work: number, size:
   ctx.globalCompositeOperation = 'screen'
   halo(350 + random() * 380, 250 + random() * 300, 650, h, 36, 0.46)
   halo(random() * 1010, random() * 930, 590, secondary, 30, 0.45)
+  if (work === 0 && position === 1) {
+    const image = crystalSheet(position)
+    const side = image.naturalWidth / 3
+    ctx.globalCompositeOperation = 'source-over'
+    ctx.drawImage(
+      image,
+      (which % 3) * side + 1,
+      Math.floor(which / 3) * side + 1,
+      side - 2,
+      side - 2,
+      0,
+      0,
+      1000,
+      1000,
+    )
+    return
+  }
   if (work === 0) {
     stars(1250)
     const petals = 6 + position
@@ -100,7 +120,7 @@ function paint(canvas: HTMLCanvasElement, org: Organization, work: number, size:
         r = random() * 310
       dot(Math.cos(a) * r, Math.sin(a) * r, random() * 1.5, tone(h, 94, random()))
     }
-    const sheet = crystalSheet()
+    const sheet = crystalSheet(position)
     const side = sheet.naturalWidth / 3
     const dimension = which === 2 ? 510 : 554
     ctx.drawImage(
@@ -249,33 +269,65 @@ function paint(canvas: HTMLCanvasElement, org: Organization, work: number, size:
   }
 }
 
-export function Print({ org, work, size = 820 }: { org: Organization; work: number; size?: number }) {
+type ArtProps = { org: Organization; work: number; size: number; crossfade?: boolean }
+
+function Print({ org, work, size, crossfade }: ArtProps) {
   const ref = useRef<HTMLCanvasElement>(null)
+  const previous = useRef<HTMLCanvasElement>(null)
+  const painted = useRef(false)
   useEffect(() => {
     const canvas = ref.current!
+    const copy = previous.current
     let live = true
-    function draw() {
-      if (live) paint(canvas, org, work, size)
+    let fade: Animation | undefined
+
+    function draw(which = work) {
+      if (!live) return
+      // Keep the old painting until the atlas has decoded. Only the main
+      // exhibit needs a temporary second layer, and never in reduced motion.
+      const blend = copy && painted.current && !matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (blend) copy.getContext('2d')?.drawImage(canvas, 0, 0, copy.width, copy.height)
+      paint(canvas, org, which, size)
+      painted.current = true
+      if (blend)
+        fade = copy.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, easing: 'ease-out' })
     }
-    if (work === 0)
-      crystalSheet()
-        .decode()
-        .then(draw)
-        .catch(() => {
-          if (live) paint(canvas, org, 1, size)
-        })
-    else draw()
+    if (work === 0) {
+      const atlas = crystalSheet(org.position)
+      if (atlas.complete && atlas.naturalWidth) draw()
+      else
+        atlas.decode().then(
+          () => draw(),
+          () => draw(1),
+        )
+    } else draw()
     return () => {
       live = false
+      fade?.cancel()
     }
   }, [org, work, size])
   return (
-    <canvas
-      width={size}
-      height={size}
-      role="img"
-      ref={ref}
-      aria-label={org.series + ' — ' + titles[org.which][work]}
-    />
+    <>
+      <canvas
+        width={size}
+        height={size}
+        role="img"
+        ref={ref}
+        aria-label={org.series + ' — ' + titles[org.which][work]}
+      />
+      {crossfade && (
+        <canvas aria-hidden="true" width={640} height={640} className="lastPrint" ref={previous} />
+      )}
+    </>
+  )
+}
+
+export function Art(props: ArtProps) {
+  const { org, work } = props
+  const release = releases[artKey(org, work)]
+  return release?.image ? (
+    <img alt={titles[org.which][work]} src={imagePath(release.image)} />
+  ) : (
+    <Print {...props} />
   )
 }

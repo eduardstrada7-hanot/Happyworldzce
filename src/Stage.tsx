@@ -8,7 +8,13 @@ import { cardMaterial, labelTexture } from './materials'
 import { makeParticles, makeTree } from './particles'
 import { labSpace, portal, sculpture, orbits } from './sculptures'
 
-type Props = { path: Journey; open: (n: number) => void; loaded: () => void; fail: () => void }
+type Props = {
+  obscured: boolean
+  path: Journey
+  open: (n: number) => void
+  loaded: () => void
+  fail: () => void
+}
 const maps = ['/art/tree.webp', ...causes.map((_, i) => '/art/' + i + '.webp')]
 const tints = causes.map((c) => new T.Color(c.hue))
 function build(textures: T.Texture[], low: boolean) {
@@ -81,7 +87,9 @@ function placeCards(
   spine.material.uniforms.opacity.value = 0.76 * amount
   spine.material.uniforms.uTime.value = time
   cards.forEach((card, i) => {
-    const d = i - index
+    // The nearest turn of the helix keeps both neighbors visible at each end.
+    const offsetIndex = i - index
+    const d = offsetIndex - cards.length * Math.round(offsetIndex / cards.length)
     const angle = d * 0.925 + intro * 0.48 - outro * 0.48
     const focus = 1 - smooth(0, 1.9, Math.abs(d))
     const zoom = (card.userData.zoom =
@@ -239,23 +247,26 @@ function animate(
 function Universe({ path, open, loaded, fail }: Props) {
   const textures = useTexture(maps)
   const gl = useThree((s) => s.gl)
-  const low = useMemo(() => {
+  const software = useMemo(() => {
     const ctx = gl.getContext()
     const debug = ctx.getExtension('WEBGL_debug_renderer_info')
     const gpu = debug ? ctx.getParameter(debug.UNMASKED_RENDERER_WEBGL) : ''
-    return (
-      innerWidth < 760 ||
-      navigator.hardwareConcurrency <= 4 ||
-      /swiftshader|llvmpipe|software/i.test(gpu)
-    )
+    return /swiftshader|llvmpipe|software/i.test(gpu)
   }, [gl])
+  const low = software || innerWidth < 760 || navigator.hardwareConcurrency <= 4
   const [eco, reduce] = useState(low)
   const world = useMemo(() => build(textures, low), [textures, low])
   const clock = useRef({ time: 0, frames: 0, slow: 0, started: 0 })
   const setDpr = useThree((s) => s.setDpr)
   useEffect(() => {
-    setDpr(eco ? Math.min(1.14, devicePixelRatio) : Math.min(1.65, devicePixelRatio))
-  }, [eco, setDpr])
+    setDpr(
+      software
+        ? Math.min(1, 1050 / innerWidth)
+        : eco
+          ? Math.min(1.14, devicePixelRatio)
+          : Math.min(1.65, devicePixelRatio),
+    )
+  }, [eco, setDpr, software])
   useEffect(() => {
     const canvas = gl.domElement
     canvas.addEventListener('webglcontextlost', fail)
@@ -353,6 +364,7 @@ export default function Stage(props: Props) {
         gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
         camera={{ fov: 45.23973, position: [0, 0, 12], near: 0.1, far: 100 }}
         flat
+        frameloop={props.obscured ? 'never' : 'always'}
         dpr={[1, 1.65]}
       >
         <Suspense fallback={null}>

@@ -1,0 +1,909 @@
+/* The room uses the selected image itself as the source of the ambient light. */
+.artRoom {
+  --rim: #e4f3ff38;
+  --spark: color-mix(in srgb, var(--glow), white 43%);
+  --panel: rgba(7, 13, 31, 0.5);
+  min-height: 100svh;
+  min-height: 100dvh;
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(20px, 4.3dvh, 64px) var(--edge);
+  gap: 4vh;
+  background: #030612;
+  overflow: clip;
+}
+.roomLight,
+.artRoom:before,
+.artRoom:after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+.artRoom:before {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #030615eb, transparent 65%),
+    linear-gradient(0deg, #030412d9, transparent 29%, transparent 72%, #030514aa);
+}
+.artRoom:after {
+  z-index: -1;
+  opacity: 0.37;
+  background:
+    radial-gradient(1px at 20% 7%, white, transparent) 0 0/214px 133px,
+    radial-gradient(1.2px at 65% 49%, #cff, transparent) 0 0/309px 169px,
+    radial-gradient(1.5px at 33% 53%, #abb8d8, transparent) 0 0/237px 209px;
+}
+.roomLight {
+  background: radial-gradient(
+    ellipse at 62% 46%,
+    color-mix(in srgb, var(--glow) 28%, #060818),
+    transparent 72%
+  );
+}
+.roomLight :is(canvas, img) {
+  position: absolute;
+  top: 50%;
+  left: 58%;
+  width: 112%;
+  height: 120%;
+  transform: translate(-50%, -50%);
+  opacity: 0.37;
+  filter: blur(9vmin) saturate(1.8);
+}
+.roomTop,
+.roomBrand,
+.roomTools,
+.roomBtn,
+.roomOverline,
+.visitSeries,
+.roomSide,
+.roomLine,
+.roomBottom,
+.film,
+.filmArt,
+.roomSelect,
+.savePrint,
+.toRoom,
+.fullArt > div {
+  display: flex;
+  align-items: center;
+}
+.roomTop,
+.roomLine,
+.roomBottom {
+  justify-content: space-between;
+}
+.roomBrand,
+.roomOverline,
+.roomLine,
+.browseRoom,
+.toRoom {
+  font: 400 11px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.roomBrand {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 12px;
+  letter-spacing: 0.26em;
+}
+.roomBrand svg,
+.roomOverline {
+  color: var(--spark);
+}
+.roomTools {
+  gap: 14px;
+}
+.roomBtn,
+.roomSelect,
+.savePrint,
+.toRoom {
+  border: 1px solid var(--rim, #d6e1ff45);
+  background: var(--panel, #050a1d66);
+  border-radius: 50px;
+  backdrop-filter: blur(14px);
+  white-space: nowrap;
+  justify-content: center;
+  gap: 9px;
+}
+.roomBtn,
+.savePrint {
+  flex: none;
+  width: 46px;
+  height: 46px;
+}
+.roomBtn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.65;
+}
+.roomSaved,
+.roomSelect {
+  padding: 0 19px;
+  height: 45px;
+  width: auto;
+  font-size: 14px;
+  font-weight: 620;
+}
+.roomBtn:hover,
+.roomBtn[aria-pressed='true'],
+.roomSelect:hover,
+.roomSelect:focus-within,
+.savePrint:hover,
+.savePrint[aria-pressed='true'],
+.toRoom:hover {
+  color: var(--spark);
+  background: color-mix(in srgb, var(--spark) 12%, #050a1f);
+  border-color: var(--spark);
+}
+.roomSelect:focus-within {
+  outline: 2px solid var(--spark);
+  outline-offset: 3px;
+}
+.roomStage {
+  display: grid;
+  grid-template-columns: 36% 54% 10%;
+  align-items: center;
+  position: relative;
+}
+.roomStory {
+  min-width: 0;
+  padding-left: 3vw;
+  z-index: 1;
+  animation: artIn 0.5s ease-out;
+}
+.roomOverline {
+  gap: 12px;
+  letter-spacing: 0.2em;
+}
+.roomOverline i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--spark);
+  box-shadow: 0 0 14px 2px var(--glow);
+}
+.roomStory h1,
+.emptyRoom h1 {
+  font: 530 min(4.8vw, 8dvh)/1.06 var(--title);
+  letter-spacing: -0.058em;
+  margin: 24px 0 16px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.roomStory h1.wide {
+  font-size: min(3.7vw, 7dvh);
+}
+.roomStory p,
+.emptyRoom p {
+  font-size: clamp(16px, 1.32vw, 26px);
+  color: #c5d2e3;
+  max-width: 31ch;
+  text-wrap: balance;
+}
+.visitSeries {
+  width: fit-content;
+  background: #f4f8ff;
+  color: #060919;
+  font-size: 15px;
+  font-weight: 780;
+  gap: 22px;
+  padding: 15px 24px;
+  border-radius: 35px;
+  margin-top: 4.2dvh;
+}
+.visitSeries:hover {
+  transform: translateY(-2px);
+  background: var(--spark);
+}
+.roomFrame {
+  width: min(46vw, 60dvh, 900px);
+  justify-self: center;
+  position: relative;
+  min-width: 0;
+}
+.roomFrame:before,
+.roomFrame:after {
+  position: absolute;
+  content: '';
+  width: 142%;
+  aspect-ratio: 1;
+  left: 50%;
+  top: 48%;
+  border-radius: 100%;
+  transform: translate(-50%, -50%);
+  border: 1px solid #e0fdff18;
+  box-shadow:
+    0 0 0 24px #718ff805,
+    0 0 0 25px #c6d8fb0d;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, black 27%, black 70%, transparent);
+}
+.roomFrame:after {
+  width: 123%;
+  height: 47%;
+  transform: translate(-50%, -50%) rotate(-27deg);
+  background: radial-gradient(6px circle at 3% 33%, #ffeea1, transparent);
+}
+.roomWork,
+.roomWork :is(canvas, img),
+.filmArt :is(canvas, img),
+.fullArt :is(canvas, img) {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  display: block;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.roomWork {
+  position: relative;
+  z-index: 1;
+  border-radius: 6%;
+  background: #030818;
+  cursor: zoom-in;
+  transition: transform 0.4s;
+  box-shadow:
+    0 29px 70px #0007,
+    0 0 70px color-mix(in srgb, var(--glow) 12%, transparent);
+}
+.roomWork:after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  border-radius: inherit;
+  box-shadow:
+    0 0 0 1px #fff4,
+    inset 0 0 20px #ffffff12;
+}
+.roomWork span {
+  position: absolute;
+  right: 4%;
+  bottom: 4%;
+  padding: 12px;
+  border: 1px solid #fff4;
+  border-radius: 50%;
+  background: #05091988;
+  backdrop-filter: blur(10px);
+}
+.roomWork:hover {
+  transform: translateY(-4px);
+}
+.roomWork .lastPrint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+@keyframes artIn {
+  from {
+    opacity: 0.6;
+    translate: 0 5px;
+  }
+}
+.roomLine {
+  margin-top: 10px;
+  gap: 16px;
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  color: #eff6ff;
+  text-shadow: 0 1px 4px #02061a;
+}
+.roomLine em {
+  font-style: normal;
+  color: #bac5da;
+}
+.roomSide {
+  flex-direction: column;
+  justify-self: end;
+  gap: 16px;
+}
+.roomBottom {
+  position: relative;
+  z-index: 1;
+  gap: 18px;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, auto) 1fr;
+}
+.roomSelect {
+  position: relative;
+  justify-self: start;
+  gap: 14px;
+  grid-column: 1;
+  grid-row: 1;
+}
+.roomSelect select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+.film {
+  gap: 1.4vw;
+  min-width: 0;
+  justify-self: center;
+  grid-column: 2;
+  grid-row: 1;
+  max-width: 100%;
+}
+.filmArt {
+  position: relative;
+  gap: 6px;
+  padding: 6px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+  max-width: 44vw;
+}
+.filmArt button {
+  flex: 0 0 clamp(42px, 4.28vw, 74px);
+  border: 1px solid #fff3;
+  opacity: 0.67;
+  border-radius: 18%;
+  transition:
+    opacity 0.25s,
+    transform 0.3s;
+}
+.filmArt button:hover,
+.filmArt button[aria-current] {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+.filmArt button[aria-current] {
+  outline: 1.5px solid var(--spark);
+  outline-offset: 2px;
+}
+.roomCredit {
+  color: #bcc2d6;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: right;
+  grid-column: 3;
+  grid-row: 1;
+}
+.emptyRoom {
+  display: grid;
+  justify-items: center;
+  place-content: center;
+  text-align: center;
+}
+.emptyRoom > svg {
+  color: var(--spark);
+}
+.artNotice:not(:empty) {
+  border-radius: 30px;
+  position: fixed;
+  left: 50%;
+  bottom: 16dvh;
+  transform: translateX(-50%);
+  padding: 11px 19px;
+  max-width: 90vw;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  background: #ebfcff;
+  color: #06081a;
+  z-index: 10;
+  box-shadow: 0 0 30px #04072180;
+  pointer-events: none;
+}
+.artRoom dialog.detail {
+  width: min(94vw, calc(98dvh - 85px));
+  max-height: 99dvh;
+  border-radius: 22px;
+  overflow: auto;
+}
+.fullArt :is(canvas, img) {
+  border-radius: 18px;
+}
+.fullArt > div {
+  padding: 12px;
+  gap: 10px;
+}
+.fullArt strong {
+  margin-right: auto;
+  line-height: 1.2;
+  font-size: 14px;
+}
+.artRoom .dismiss {
+  background: #040912ae;
+}
+.shop {
+  --spark: color-mix(in srgb, var(--accent), white 38%);
+}
+.artMain,
+.artViewer {
+  position: relative;
+}
+.savePrint {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 1;
+  background: #030714a6;
+}
+.toRoom {
+  margin-left: auto;
+  height: 46px;
+  padding: 0 19px;
+  font-size: 11px;
+}
+@media (max-width: 1050px) {
+  .roomStory {
+    padding-left: 1vw;
+  }
+  .roomCredit {
+    font-size: 10.5px;
+  }
+  .roomBtn {
+    width: 41px;
+    height: 41px;
+  }
+  .roomSaved,
+  .roomSelect {
+    width: auto;
+    font-size: 13px;
+    padding: 0 13px;
+    height: 41px;
+  }
+}
+@media (max-aspect-ratio: 9/10), (max-width: 760px) and (min-height: 550px) {
+  .artRoom {
+    padding: 20px 6vw max(19px, env(safe-area-inset-bottom));
+    gap: 18px;
+  }
+  .roomTop .brand span,
+  .roomSaved span {
+    display: none;
+  }
+  .roomTop .brand svg {
+    width: 36px;
+  }
+  .roomBrand {
+    position: static;
+    transform: none;
+    margin-right: auto;
+    margin-left: 12px;
+    gap: 7px;
+    letter-spacing: 0.14em;
+    font-size: 12px;
+  }
+  .roomBrand svg {
+    display: none;
+  }
+  .roomTools {
+    gap: 8px;
+  }
+  .roomStage {
+    grid-template-columns: 1fr auto;
+    gap: 2.4dvh 12px;
+    align-content: center;
+  }
+  .roomFrame {
+    grid-column: 1/-1;
+    grid-row: 1;
+    width: min(86vw, 44dvh);
+  }
+  .roomLine {
+    margin-top: 6px;
+    font-size: 10px;
+    gap: 12px;
+  }
+  .roomStory {
+    padding: 0;
+  }
+  .roomStory h1,
+  .roomStory h1.wide,
+  .emptyRoom h1 {
+    font-size: min(7vw, 4.1dvh);
+    margin: 9px 0 4px;
+  }
+  .roomStory p,
+  .emptyRoom p {
+    font-size: 14px;
+    line-height: 1.35;
+    max-width: 31ch;
+  }
+  .roomOverline {
+    font-size: 10px;
+    gap: 8px;
+  }
+  .visitSeries {
+    margin-top: 15px;
+    padding: 11px 17px;
+    gap: 15px;
+    font-size: 13px;
+  }
+  .roomSide {
+    gap: 9px;
+  }
+  .roomBottom {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 4px;
+  }
+  .roomSelect {
+    grid-row: 2;
+    font-size: 12px;
+    height: 36px;
+  }
+  .roomCredit {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 10px;
+    text-wrap: balance;
+  }
+  .film {
+    grid-column: 1/-1;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+  .filmArt {
+    max-width: none;
+    gap: 7px;
+  }
+  .filmArt button {
+    flex-basis: min(12vw, 6.4dvh);
+  }
+}
+@media (max-width: 760px) {
+  .toRoom {
+    padding: 0;
+    width: 40px;
+    height: 40px;
+  }
+  .toRoom span {
+    display: none;
+  }
+  .shelfTop {
+    gap: 8px;
+  }
+}
+@media (max-width: 510px) {
+  .shelfTop .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .shelfTop .brand svg {
+    width: 36px;
+  }
+}
+@media (max-height: 550px) and (min-aspect-ratio: 9/10) {
+  .artRoom {
+    padding: 10px 3vw;
+    gap: 7px;
+  }
+  .roomFrame {
+    width: min(45vw, 53dvh);
+  }
+  .roomBtn {
+    width: 36px;
+    height: 36px;
+  }
+  .roomSaved,
+  .roomSelect {
+    width: auto;
+    height: 36px;
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  .roomBrand,
+  .roomCredit {
+    display: none;
+  }
+  .roomBottom {
+    grid-template-columns: auto 1fr;
+  }
+  .roomStory h1,
+  .roomStory h1.wide {
+    font-size: 4.7vw;
+    margin: 8px 0;
+  }
+  .roomStory p {
+    font-size: 13px;
+  }
+  .visitSeries {
+    padding: 8px 13px;
+    font-size: 12px;
+    gap: 8px;
+    margin-top: 13px;
+  }
+  .filmArt button {
+    flex-basis: 36px;
+  }
+  .filmArt {
+    max-width: 52vw;
+  }
+  .roomLine {
+    font-size: 9px;
+    margin-top: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .artRoom * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .roomWork:hover {
+    transform: none;
+  }
+}
+.homeActions {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 2.3vw, 46px);
+  margin-top: clamp(24px, 4.15vh, 60px);
+}
+.homeActions .cta {
+  margin: 0;
+}
+.browseRoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: 0;
+  font:
+    700 clamp(14px, 1.04vw, 19px)/1.25 'Manrope Variable',
+    sans-serif;
+  text-transform: none;
+  min-height: 44px;
+}
+.browseRoom span {
+  display: flex;
+  align-items: center;
+}
+.browseRoom i {
+  width: clamp(29px, 2.45vw, 42px);
+  aspect-ratio: 1;
+  border: 1px solid #e7edffab;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #080c1e;
+  background-image: var(--orbs);
+  background-size: 310% auto;
+  transition: transform 0.32s;
+}
+.browseRoom i + i {
+  margin-left: -12px;
+  background-position: 50% 50%;
+}
+.browseRoom i:last-child {
+  background-position: 100% 100%;
+}
+.browseRoom:hover {
+  color: var(--cyan);
+}
+.browseRoom:hover i:first-child {
+  transform: translateX(-6px) rotate(-10deg);
+}
+.browseRoom:hover i:nth-child(2) {
+  transform: translateY(-6px);
+}
+.browseRoom:hover i:last-child {
+  transform: translateX(6px) rotate(10deg);
+}
+.world .node {
+  width: clamp(36px, 3vw, 56px);
+  height: auto;
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, #24365acc, #04051dbb);
+  border-color: #d8edffbd;
+  box-shadow:
+    0 0 0 5px #bce2ff22,
+    0 0 28px #58abffc2;
+}
+.node > svg {
+  width: 46%;
+  height: 46%;
+  stroke-width: 1.6;
+}
+.world .node:is(:hover, :focus-visible) {
+  background: #effbff;
+}
+.node > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  pointer-events: none;
+}
+.world .node:after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+}
+.world .node:nth-child(2):before {
+  animation-delay: -1s;
+}
+.world .node:nth-child(3):before {
+  animation-delay: -2s;
+}
+.lite .panelFallback {
+  background-color: #15192833;
+  text-shadow:
+    0 2px 18px #02051b,
+    0 1px 5px #0008;
+  background-blend-mode: multiply;
+}
+@media (max-aspect-ratio: 4/5) {
+  .world h1 {
+    font-size: min(8.8vw, 4.7dvh);
+    line-height: 1.04;
+  }
+  .homeActions {
+    justify-content: center;
+    gap: 5vw;
+    margin-top: 2.5dvh;
+  }
+  .world .homeActions .cta {
+    padding: 0 20px;
+    gap: 13px;
+    margin: 0;
+  }
+  .world .home p {
+    max-width: min(89vw, 25em);
+  }
+  .browseRoom {
+    font-size: 14px;
+    gap: 9px;
+  }
+  .world .node {
+    width: 33px;
+  }
+  .world .node:nth-child(2) span {
+    right: 0;
+  }
+}
+@media (max-height: 590px) and (min-aspect-ratio: 4/5) {
+  .homeActions {
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .world .homeActions .cta {
+    margin: 0;
+    padding: 0 16px;
+    gap: 12px;
+  }
+  .browseRoom {
+    font-size: 12px;
+  }
+  .browseRoom i {
+    width: 24px;
+  }
+  .world .node {
+    width: 30px;
+  }
+}
+@media (max-width: 620px) and (min-aspect-ratio: 4/5) {
+  .browseRoom span {
+    display: none;
+  }
+  .homeActions {
+    gap: 10px;
+  }
+  .world .homeActions .cta {
+    font-size: 11px;
+    padding: 0 12px;
+    gap: 4px;
+  }
+}
+@media (max-width: 359px) {
+  .world .homeActions .cta {
+    padding: 0 14px;
+    font-size: 13px;
+    gap: 8px;
+  }
+  .browseRoom {
+    font-size: 13px;
+  }
+  .browseRoom i {
+    width: 24px;
+  }
+}
+.roomLine input {
+  flex: 1;
+  min-width: 30px;
+  height: 24px;
+  cursor: pointer;
+  margin: 0;
+  color: var(--spark);
+  background: linear-gradient(90deg, currentColor var(--percent), #f0f8ff4a var(--percent)) no-repeat
+    center / 100% 2px;
+  appearance: none;
+}
+.roomLine input::-webkit-slider-thumb {
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--spark);
+  box-shadow: 0 0 12px var(--glow);
+}
+.roomLine input::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--spark);
+  box-shadow: 0 0 12px var(--glow);
+  border: 0;
+}
+@media (max-aspect-ratio: 9/10) and (max-height: 750px) {
+  .artRoom {
+    gap: 10px;
+    padding-block: 13px;
+  }
+  .roomStage {
+    row-gap: 12px;
+  }
+  .roomFrame {
+    width: min(84vw, 39dvh);
+  }
+  .roomBottom {
+    row-gap: 8px;
+  }
+  .roomSide {
+    gap: 6px;
+  }
+  .roomSelect {
+    height: 34px;
+  }
+  .roomStory h1,
+  .roomStory h1.wide {
+    font-size: min(6.5vw, 3.6dvh);
+    margin: 5px 0;
+  }
+  .roomStory p {
+    font-size: 13px;
+  }
+  .visitSeries {
+    padding-block: 10px;
+    margin-top: 10px;
+  }
+  .roomBtn:not(.roomSaved) {
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (max-aspect-ratio: 9/10) and (max-height: 615px) {
+  .roomFrame {
+    width: 34dvh;
+  }
+  .roomLine {
+    font-size: 9px;
+    gap: 6px;
+    margin: 0;
+  }
+  .roomCredit {
+    font-size: 9px;
+  }
+  .roomBottom {
+    row-gap: 4px;
+  }
+  .artRoom {
+    gap: 6px;
+  }
+  .world .intro p {
+    font-size: 12px;
+    max-width: 90vw;
+  }
+  .world .homeActions {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 760px) and (min-aspect-ratio: 9/10) and (max-height: 550px) {
+  .roomLine {
+    gap: 4px;
+  }
+  .roomLine span:last-child {
+    display: none;
+  }
+}
