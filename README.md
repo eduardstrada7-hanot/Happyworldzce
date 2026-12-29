@@ -22,6 +22,8 @@ Open [localhost:3000](http://localhost:3000). Use a Next.js server or compatible
 
 The fixed canvas uses React Three Fiber. The tree uses a textured relief with orbiting geometry and thousands of separately animated leaves. ScrollTrigger and Lenis share a normalized scroll position with the camera, the shader particles and the helical gallery. The panels are individually raycast 3D meshes with a refractive edge shader. The renderer reduces pixel density and particle count and drops bloom on slower devices.
 
+The cause gallery turns around a [procedural tree vine](src/vine.ts). Its winding trunk, forked roots and folded leaves share an indexed mesh. Leaf movement and the light traveling along the bark follow the scene clock, including pause. To update the illustration for reduced motion and devices without WebGL after changing this mesh, run `node scripts/render-vine.mjs` with Playwright Chromium installed before running the build.
+
 ## Charity finder
 
 Open **Find a charity** at [/find](http://localhost:3000/find), or **Compare organizations** inside any cause. The downloaded preview uses `#find`. To see why two programs differ, try “emergency water” and “household water loans”. Compare up to three organizations, even across searches. Collection and source links open in new tabs so your comparison stays in place.

@@ -6,7 +6,8 @@ import * as T from 'three'
 import { type Journey, causes, clamp, smooth, first, last, lab, finale, end } from './causes'
 import { cardMaterial, labelTexture } from './materials'
 import { makeParticles, makeTree } from './particles'
-import { labSpace, portal, sculpture, orbits } from './sculptures'
+import { labSpace, portal, orbits } from './sculptures'
+import { makeVine } from './vine'
 
 type Props = {
   obscured: boolean
@@ -25,7 +26,7 @@ function build(textures: T.Texture[], low: boolean) {
   const tree = makeTree(textures[0], low),
     dust = makeParticles(low),
     orbit = orbits()
-  const spine = sculpture(),
+  const vine = makeVine(low),
     gate = portal(),
     room = labSpace()
   const plane = new T.PlaneGeometry(1, 1)
@@ -39,7 +40,7 @@ function build(textures: T.Texture[], low: boolean) {
     root.add(mesh)
     return mesh
   })
-  root.add(tree.tree, dust, orbit.group, spine, gate.group, room.chamber)
+  root.add(tree.tree, dust, orbit.group, vine, gate.group, room.chamber)
   // Only the canopy and panels are selectable. Skip expensive intersection
   // checks against the point clouds and the glass geometry on pointer moves.
   root.traverse((obj) => {
@@ -58,7 +59,7 @@ function build(textures: T.Texture[], low: boolean) {
     })
     cards.forEach((c) => c.material.uniforms.caption.value.dispose())
   }
-  return { root, tree, dust, orbit, spine, gate, room, cards, dispose }
+  return { root, tree, dust, orbit, vine, gate, room, cards, dispose }
 }
 type State = ReturnType<typeof build>
 const mix = T.MathUtils.lerp
@@ -71,8 +72,8 @@ function placeCards(
   path: Journey,
   world: State,
 ) {
-  const { spine, cards } = world
-  spine.visible = amount > 0.001
+  const { vine, cards } = world
+  vine.visible = amount > 0.001
   const intro = 1 - smooth(first - 0.92, first, p),
     outro = smooth(last, lab - 0.1, p)
   const index = clamp(p - first, 0, cards.length - 1)
@@ -80,12 +81,22 @@ function placeCards(
   const height = compact ? width * 0.79 : Math.min(5.57, width * 0.63)
   const radius = compact ? w * 0.9 : Math.max(width * 1.18, w * 0.51)
   const offset = (outro - intro) * 10.2
-  const scale = Math.min(1.08, w / 15)
-  spine.position.set(0, offset * 1.5, -radius * 0.72)
-  spine.scale.set(scale, 1.2, scale)
-  spine.rotation.set(0.04, time * 0.27 + index * 1.04, 0.06 * Math.sin(index * 0.65))
-  spine.material.uniforms.opacity.value = 0.76 * amount
-  spine.material.uniforms.uTime.value = time
+  if (vine.visible) {
+    // Keep the root fan just outside the front card on both phones and wide screens.
+    const depth = 0.72 * radius
+    const size = (12 + depth) / 19.2
+    const spread = Math.min(w / 12, 1.12)
+    vine.position.set(0, offset * 0.83 + 0.14 * Math.sin(index * 1.5), -depth)
+    vine.scale.set(spread, size * (compact ? 0.87 : 1), spread)
+    vine.rotation.set(
+      0.025,
+      0.13 * Math.sin(time * 0.41) + index * 0.51,
+      0.034 * Math.sin(index + time * 0.18),
+    )
+    vine.material.uniforms.opacity.value = amount
+    vine.material.uniforms.uTime.value = time
+    vine.material.uniforms.accent.value.copy(world.dust.material.uniforms.accent.value)
+  }
   cards.forEach((card, i) => {
     // The nearest turn of the helix keeps both neighbors visible at each end.
     const offsetIndex = i - index
@@ -94,7 +105,7 @@ function placeCards(
     const focus = 1 - smooth(0, 1.9, Math.abs(d))
     const zoom = (card.userData.zoom =
       path.selected === i ? path.zoom : Math.min(card.userData.zoom || 0, path.zoom))
-    const alpha = amount * (1 - smooth(2.7, 4.4, Math.abs(d))) * (1 - 0.54 * (path.zoom - zoom))
+    const alpha = amount * (1 - smooth(1.16, 2.36, Math.abs(d))) * (1 - 0.54 * (path.zoom - zoom))
     card.visible = alpha > 0.01
     if (!card.visible) return
     // A pitched helix rather than a row of billboards. New art enters

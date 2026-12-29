@@ -70,7 +70,7 @@ export function makeParticles(low: boolean) {
       vec3 spiral=vec3(radius*cos(b), (s.x-.5)*13.+w+sin(b+t)*1.48,radius*.66*sin(b)-3.2);
       pos=mix(pos,spiral,smoothstep(.81,1.85,p));
       color=mix(color,mix(accent,vec3(.52,.12,1.),.35*layer+.35*g),gallery);
-      size*=1.+gallery*.84;fade+=gallery*(.21+1.04*glow);
+      size*=1.+gallery*.84;fade+=gallery*(.21+1.04*glow)*mix(.18,.78,smoothstep(.9,4.9,abs(spiral.x)));
       if(gold>0.){
        float theta=s.x*tau+t*.43+2.*burst;
        float r=(2.38+(s.y-.5)*.52+.33*sin(6.*theta+t*1.9))*(1.+burst*2.7*f);

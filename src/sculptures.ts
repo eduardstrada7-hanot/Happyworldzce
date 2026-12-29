@@ -4,43 +4,6 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { glass } from './materials'
 
 const tau = 2 * Math.PI
-function tube(points: T.Vector3[], radius: number, sides = 8) {
-  return new T.TubeGeometry(new T.CatmullRomCurve3(points), 96, radius, sides, false)
-}
-
-export function sculpture() {
-  const mat = glass()
-  const pieces: T.BufferGeometry[] = []
-  // Three intertwined strands and a succession of flared, irregular glass
-  // vertebrae make a continuous twisting column behind the orbit.
-  for (let n = 0; n < 3; n++) {
-    const curve = Array.from({ length: 101 }, (_, i) => {
-      const a = (n * tau) / 3 + i * 0.21
-      return new T.Vector3(Math.cos(a) * 0.51, (i - 50) * 0.36, Math.sin(a) * 0.51)
-    })
-    pieces.push(tube(curve, 0.46, 12))
-  }
-  for (let n = -17; n <= 17; n++) {
-    const geo = new T.TorusGeometry(1.03, 0.4, 14, 48)
-    const v = geo.attributes.position
-    for (let j = 0; j < v.count; j++) {
-      const x = v.getX(j),
-        y = v.getY(j)
-      const a = Math.atan2(y, x)
-      const r = 1 + 0.5 * Math.pow(Math.abs(Math.sin(a * 1.5)), 5)
-      v.setXYZ(j, x * r, y * r, v.getZ(j) * 0.95 + 0.32 * Math.cos(a * 3) - 0.31 * r)
-    }
-    geo.computeVertexNormals()
-    geo
-      .rotateX(Math.PI * 0.5)
-      .rotateY(n * 0.51)
-      .translate(0, n * 0.98, 0)
-    pieces.push(geo)
-  }
-  const spine = new T.Mesh(mergeGeometries(pieces), mat)
-  pieces.forEach((g) => g.dispose())
-  return spine
-}
 
 export function portal() {
   const group = new T.Group(),

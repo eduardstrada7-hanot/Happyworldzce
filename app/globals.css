@@ -667,6 +667,13 @@ footer {
 .lite .fallback {
   display: block;
 }
+.ready.lite[data-scene='2'] .fallback::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: center / min(160vw, 133vh) 100% no-repeat url('/art/vine.webp');
+  opacity: var(--gallery);
+}
 .lite .panelFallback {
   display: grid;
   place-content: center;

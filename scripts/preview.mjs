@@ -77,6 +77,8 @@ const built = await build({
   },
 })
 const script = built.outputFiles[0].text.replace(/<\/script/gi, '<\\/script')
+// The still vine is embedded in CSS only. Avoid a second copy in the JavaScript image map.
+delete images['/art/vine.webp']
 const file = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HappyWorld — Art for Humanity</title><link rel="icon" href="${icon}"><style>${styles}</style></head><body><div id="web"></div><script>const __files=${JSON.stringify(images)};${script}</script></body></html>`
 mkdirSync('out', { recursive: true })
 writeFileSync('out/HappyWorld-Preview.html', file)
