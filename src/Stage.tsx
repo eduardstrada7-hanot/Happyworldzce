@@ -7,7 +7,7 @@ import { type Journey, causes, clamp, smooth, first, last, lab, finale, end } fr
 import { cardMaterial, labelTexture } from './materials'
 import { makeParticles, makeTree } from './particles'
 import { labSpace, portal, orbits } from './sculptures'
-import { makeVine } from './vine'
+import { desktopRootHeight, makeRoots, makeVine } from './vine'
 
 type Props = {
   obscured: boolean
@@ -26,7 +26,8 @@ function build(textures: T.Texture[], low: boolean) {
   const tree = makeTree(textures[0], low),
     dust = makeParticles(low),
     orbit = orbits()
-  const vine = makeVine(low),
+  const roots = makeRoots(low),
+    vine = makeVine(low),
     gate = portal(),
     room = labSpace()
   const plane = new T.PlaneGeometry(1, 1)
@@ -40,7 +41,7 @@ function build(textures: T.Texture[], low: boolean) {
     root.add(mesh)
     return mesh
   })
-  root.add(tree.tree, dust, orbit.group, vine, gate.group, room.chamber)
+  root.add(tree.tree, dust, orbit.group, roots, vine, gate.group, room.chamber)
   // Only the canopy and panels are selectable. Skip expensive intersection
   // checks against the point clouds and the glass geometry on pointer moves.
   root.traverse((obj) => {
@@ -59,7 +60,7 @@ function build(textures: T.Texture[], low: boolean) {
     })
     cards.forEach((c) => c.material.uniforms.caption.value.dispose())
   }
-  return { root, tree, dust, orbit, vine, gate, room, cards, dispose }
+  return { root, tree, dust, orbit, roots, vine, gate, room, cards, dispose }
 }
 type State = ReturnType<typeof build>
 const mix = T.MathUtils.lerp
@@ -82,7 +83,7 @@ function placeCards(
   const radius = compact ? w * 0.9 : Math.max(width * 1.18, w * 0.51)
   const offset = (outro - intro) * 10.2
   if (vine.visible) {
-    // Keep the root fan just outside the front card on both phones and wide screens.
+    // The leaves frame the active work while the stem winds between the cards.
     const depth = 0.72 * radius
     const size = (12 + depth) / 19.2
     const spread = Math.min(w / 12, 1.12)
@@ -141,7 +142,7 @@ function animate(
   arrival: number,
 ) {
   const { p, compact } = path
-  const { tree, dust, orbit, gate, room } = world
+  const { tree, dust, orbit, roots, gate, room } = world
   const dissolve = smooth(0.05, 0.91, p)
   const gallery = smooth(1.14, 1.93, p) * (1 - smooth(last + 0.05, lab - 0.05, p))
   const gold = smooth(lab + 0.24, finale - 0.04, p),
@@ -192,24 +193,39 @@ function animate(
       moon.material.opacity = 1 - dissolve
     })
   }
-  const circular = smooth(0.15, 0.89, p) * (1 - smooth(1.13, 1.86, p))
-  const visible = Math.max(circular, arrival) + gold
+  // Scroll down the tree into the root system, then follow the central strand
+  // into the climbing vine. All positions are reversible, even mid-transition.
+  const below = smooth(0.24, 0.93, p)
+  const climb = smooth(1.07, 1.85, p)
+  const rootAlpha = smooth(0.27, 0.74, p) * (1 - smooth(1.28, 1.75, p))
+  roots.visible = rootAlpha > 0.001
+  if (roots.visible) {
+    const short = compact && h <= 740
+    const size = compact ? Math.min(short ? 0.425 : 0.465, w * 0.12) : desktopRootHeight
+    // Keep the outer forks inside the gap between the headline and gallery link
+    // even at the closest point of the idle turn.
+    const spread = compact ? size : Math.min(1, w * 0.048)
+    const x = compact ? 0 : mix(0.14, 0.05, below) * w
+    const y = compact ? (short ? 2.55 : 2.35) : 0.12
+    roots.position.set(x * (1 - climb), y - 4.7 * (1 - below) + climb * 6.6, -0.06 - climb * 2.5)
+    roots.scale.set(spread, size, spread)
+    roots.rotation.set(
+      0.04 * Math.cos(time * 0.4),
+      1.38 * (1 - below) + 0.2 * Math.sin(time * 0.32) + climb * 0.76,
+      0.014 * Math.sin(time * 0.34),
+    )
+    roots.material.uniforms.opacity.value = rootAlpha
+    roots.material.uniforms.growth.value = smooth(0.24, 0.99, p)
+    roots.material.uniforms.uTime.value = time
+    roots.material.uniforms.dpr.value = dpr
+  }
+  const visible = arrival + gold
   gate.group.visible = visible > 0.001
   if (gate.group.visible) {
     const finish = p > lab
-    const x = finish
-      ? compact
-        ? 0
-        : contact * w * 0.22
-      : compact
-        ? 0
-        : (0.085 - 0.05 * Math.sin(Math.PI * (p - 0.58))) * w
-    const y = finish ? (compact ? 1.88 : 0.7 * (1 - contact)) : compact ? 1.9 : smooth(1, 1.88, p) * 9
-    gate.group.position.set(
-      x * (1 - arrival),
-      y * (1 - arrival),
-      finish ? 0 : mix(-3 + 3 * circular, 4, arrival),
-    )
+    const x = finish && !compact ? contact * w * 0.22 : 0
+    const y = compact ? 1.88 : 0.7 * (1 - contact)
+    gate.group.position.set(x * (1 - arrival), y * (1 - arrival), finish ? 0 : 4 * arrival)
     gate.group.scale.setScalar(
       (compact ? Math.min(0.59, w * 0.137) : 1) *
         (finish ? 0.82 : 0.94) *

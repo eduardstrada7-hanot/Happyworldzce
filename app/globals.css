@@ -238,11 +238,32 @@ nav :is(button, a)[aria-current]:before {
   opacity: var(--home);
   transform: translateY(calc(-48% + var(--float)));
 }
-.world[data-scene='0'] .stage {
+.world[data-scene='0'] .stage,
+.world[data-scene='1'] .stage {
   z-index: 0;
 }
-.world[data-scene='1'] .stage {
-  z-index: 2;
+.ready.lite[data-scene='1'] .fallback::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 55.6%;
+  transform: translateX(-50%);
+  width: min(54vw, 100dvh);
+  height: 100%;
+  background: center / 100% 100% no-repeat url('/art/root.webp');
+  opacity: calc(var(--mission) * var(--home));
+}
+@media (max-aspect-ratio: 4/5) {
+  .ready.lite[data-scene='1'] .fallback::before {
+    left: 50%;
+    width: min(120vw, 46.5dvh);
+    height: 46.5dvh;
+  }
+}
+@media (max-aspect-ratio: 4/5) and (max-height: 740px) {
+  .ready.lite[data-scene='1'] .fallback::before {
+    height: 42.5dvh;
+  }
 }
 .kicker,
 .motion,
@@ -714,7 +735,7 @@ footer {
     inset 0 0 75px #3874ff;
   border-radius: 50%;
   transform: translate(-50%, -50%) rotate(28deg) scaleX(0.6);
-  opacity: calc(var(--mission) * var(--home));
+  opacity: 0;
 }
 [data-scene='3'] .halo,
 [data-scene='4'] .halo,

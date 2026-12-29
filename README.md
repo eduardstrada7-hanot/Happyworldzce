@@ -22,7 +22,7 @@ Open [localhost:3000](http://localhost:3000). Use a Next.js server or compatible
 
 The fixed canvas uses React Three Fiber. The tree uses a textured relief with orbiting geometry and thousands of separately animated leaves. ScrollTrigger and Lenis share a normalized scroll position with the camera, the shader particles and the helical gallery. The panels are individually raycast 3D meshes with a refractive edge shader. The renderer reduces pixel density and particle count and drops bloom on slower devices.
 
-The cause gallery turns around a [procedural tree vine](src/vine.ts). Its winding trunk, forked roots and folded leaves share an indexed mesh. Leaf movement and the light traveling along the bark follow the scene clock, including pause. To update the illustration for reduced motion and devices without WebGL after changing this mesh, run `node scripts/render-vine.mjs` with Playwright Chromium installed before running the build.
+Scrolling down from the canopy reveals a branching taproot beside the mission statement. A climbing vine then winds through the cause gallery. The [two procedural sculptures](src/vine.ts) share a glass shader and use separate indexed meshes. Root growth follows scroll in either direction. The drifting lights and leaf movement pause with the scene clock. To regenerate both illustrations for reduced motion and devices without WebGL, run `node scripts/render-vine.mjs` with Playwright Chromium installed before building.
 
 ## Charity finder
 
