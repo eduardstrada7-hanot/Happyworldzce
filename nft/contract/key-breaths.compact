@@ -1,0 +1,164 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+// Vendored OpenZeppelin Compact Contracts 0.4.1, with disclose() added on
+// nested operator-approval lookups so the modules compile under Compact 0.37.
+import "./vendor/openzeppelin/token/NonFungibleToken"
+  prefix NonFungibleToken_;
+import "./vendor/openzeppelin/access/Ownable"
+  prefix Ownable_;
+
+// 2 KiB chunks keep each append under the ledger 9 per-transaction write
+// budget (~32 KiB) and under the 32 KiB ledger-cell cap. A 20 KiB artwork
+// needs 10 appends. Larger chunks compile, but their prover keys grow
+// linearly and proving cost jumps with circuit k.
+// CHUNK_SIZE = 2048, MAX_CHUNKS = 16, MAX_BYTES = 32768.
+
+export struct Artwork {
+  length: Uint<32>;
+  chunkCount: Uint<16>;
+  nextChunk: Uint<16>;
+  hash: Bytes<32>;
+  locked: Boolean;
+}
+
+export ledger artworks: Map<Uint<8>, Artwork>;
+export ledger artChunks: Map<Uint<32>, Bytes<2048>>;
+
+constructor(
+  name_: Opaque<"string">,
+  symbol_: Opaque<"string">,
+  initialOwner: Either<Bytes<32>, ContractAddress>,
+) {
+  NonFungibleToken_initialize(name_, symbol_);
+  Ownable_initialize(initialOwner);
+}
+
+circuit chunkKey(tokenId: Uint<8>, index: Uint<16>): Uint<32> {
+  return ((tokenId as Uint<32>) * 256 + (index as Uint<32>)) as Uint<32>;
+}
+
+circuit requireTokenId(tokenId: Uint<8>): [] {
+  assert(tokenId >= 1 && tokenId <= 8, "KeyBreaths: token id must be 1-8");
+}
+
+circuit requireOpenArtwork(tokenId: Uint<8>): Artwork {
+  requireTokenId(tokenId);
+  assert(artworks.member(disclose(tokenId)), "KeyBreaths: artwork upload has not begun");
+  const art = artworks.lookup(disclose(tokenId));
+  assert(!art.locked, "KeyBreaths: artwork is sealed");
+  return art;
+}
+
+export circuit name(): Opaque<"string"> {
+  return NonFungibleToken_name();
+}
+
+export circuit symbol(): Opaque<"string"> {
+  return NonFungibleToken_symbol();
+}
+
+export circuit ownerOf(tokenId: Uint<128>): Either<Bytes<32>, ContractAddress> {
+  return NonFungibleToken_ownerOf(tokenId);
+}
+
+export circuit balanceOf(owner: Either<Bytes<32>, ContractAddress>): Uint<128> {
+  return NonFungibleToken_balanceOf(owner);
+}
+
+export circuit collectionOwner(): Either<Bytes<32>, ContractAddress> {
+  return Ownable_owner();
+}
+
+export circuit approve(to: Either<Bytes<32>, ContractAddress>, tokenId: Uint<128>): [] {
+  NonFungibleToken_approve(to, tokenId);
+}
+
+export circuit setApprovalForAll(
+  operator: Either<Bytes<32>, ContractAddress>,
+  approved: Boolean,
+): [] {
+  NonFungibleToken_setApprovalForAll(operator, approved);
+}
+
+export circuit transferFrom(
+  fromAddress: Either<Bytes<32>, ContractAddress>,
+  to: Either<Bytes<32>, ContractAddress>,
+  tokenId: Uint<128>,
+): [] {
+  NonFungibleToken_transferFrom(fromAddress, to, tokenId);
+}
+
+export circuit beginArtwork(tokenId: Uint<8>, length: Uint<32>, chunkCount: Uint<16>): [] {
+  Ownable_assertOnlyOwner();
+  requireTokenId(tokenId);
+  assert(length > 0 && length <= 32768, "KeyBreaths: artwork length out of range");
+  assert(chunkCount > 0 && chunkCount <= 16, "KeyBreaths: chunk count out of range");
+  const capacity = (chunkCount as Uint<32>) * 2048;
+  assert(capacity >= length, "KeyBreaths: chunk count too small for length");
+  const previous = ((chunkCount - 1) as Uint<32>) * 2048;
+  assert(chunkCount == 1 || previous < length, "KeyBreaths: chunk count too large for length");
+  if (artworks.member(disclose(tokenId))) {
+    assert(!artworks.lookup(disclose(tokenId)).locked, "KeyBreaths: artwork is sealed");
+  }
+  artworks.insert(
+    disclose(tokenId),
+    disclose(Artwork {
+      length: length,
+      chunkCount: chunkCount,
+      nextChunk: 0,
+      hash: default<Bytes<32>>,
+      locked: false,
+    }),
+  );
+}
+
+export circuit appendChunk(tokenId: Uint<8>, index: Uint<16>, chunk: Bytes<2048>): [] {
+  Ownable_assertOnlyOwner();
+  const art = requireOpenArtwork(tokenId);
+  assert(index == art.nextChunk, "KeyBreaths: chunks must be appended in order");
+  assert(index < art.chunkCount, "KeyBreaths: chunk index past declared count");
+  const piece = persistentHash<Bytes<2048>>(chunk);
+  const nextHash = persistentHash<Vector<2, Bytes<32>>>([art.hash, piece]);
+  artChunks.insert(disclose(chunkKey(tokenId, index)), disclose(chunk));
+  artworks.insert(
+    disclose(tokenId),
+    disclose(Artwork {
+      length: art.length,
+      chunkCount: art.chunkCount,
+      nextChunk: (art.nextChunk + 1) as Uint<16>,
+      hash: nextHash,
+      locked: false,
+    }),
+  );
+}
+
+export circuit sealArtwork(tokenId: Uint<8>): [] {
+  Ownable_assertOnlyOwner();
+  const art = requireOpenArtwork(tokenId);
+  assert(art.nextChunk == art.chunkCount, "KeyBreaths: artwork is incomplete");
+  artworks.insert(
+    disclose(tokenId),
+    disclose(Artwork {
+      length: art.length,
+      chunkCount: art.chunkCount,
+      nextChunk: art.nextChunk,
+      hash: art.hash,
+      locked: true,
+    }),
+  );
+}
+
+export circuit mint(to: Either<Bytes<32>, ContractAddress>, tokenId: Uint<128>): [] {
+  Ownable_assertOnlyOwner();
+  assert(tokenId >= 1 && tokenId <= 8, "KeyBreaths: token id must be 1-8");
+  const id = tokenId as Uint<8>;
+  assert(artworks.member(disclose(id)), "KeyBreaths: artwork upload has not begun");
+  assert(artworks.lookup(disclose(id)).locked, "KeyBreaths: artwork must be sealed before mint");
+  NonFungibleToken__mint(to, tokenId);
+}
+
+export pure circuit computeAccountId(secretKey: Bytes<32>): Bytes<32> {
+  return persistentHash<Vector<1, Bytes<32>>>([secretKey]);
+}

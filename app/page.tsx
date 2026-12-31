@@ -121,6 +121,9 @@ export default function Home() {
             <a className="soulLink" href="/soul">
               Soul
             </a>
+            <a className="soulLink" href="/key-breaths">
+              Key Breaths
+            </a>
             <a href={findURL} className="openFind" aria-label="Find a charity">
               <Search size={15} />
               <span>Find a charity</span>

@@ -1,0 +1,613 @@
+{
+  "network": "local",
+  "contractAddress": "61cfd58b84391d6f1e6b84d97689b8eaee2b3fee6d8918fdccbeca4bfe67b5ab",
+  "totalBytes": 162827,
+  "artworks": [
+    {
+      "tokenId": 1,
+      "bytes": 20300,
+      "chunks": 10,
+      "transactions": 13,
+      "sha256": "f8587cead672ebd40e34bcbc970a9c57247751ee9f3cbc4cd31dc5d2465883e0",
+      "hash": "296496ce2f3cabac09236663bc2c5fccc3f4bcc5500950adc45f3db93e78c961",
+      "txs": [
+        {
+          "circuit": "beginArtwork",
+          "txId": "00db0cd23f9b1f6bc0d75f8ab5bf16d88bc9f85a12cad26ff7c3579155fa09d381",
+          "ms": 18441
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "007ad7dc92bbbaafdf57d0102f1662223977dc429c4e8190b0fa8db0cabe60c065",
+          "ms": 46718
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "009494d442cc305defeb8336547a93a9e1fadf17b856ded2425dce22ff3fd93a26",
+          "ms": 42665
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "007b8bb2d46a357c2ae5892107563eb504604347c22d53ce7a4eae10b58182aa92",
+          "ms": 41349
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00f5b8fd9a91b71d24a9d48c9b9f2c4587a584e31bc5b2c9926f517bd6306fa49f",
+          "ms": 42691
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "0003b6d591e2e74eb86404158ac0a7a7519061d132884e57f3299d319826d67926",
+          "ms": 41367
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00468fc8bb8572669b7cdb131046062a3b5db9bf0240260ec9d2e8b1abeaedd564",
+          "ms": 42685
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00aa0f9dee3cd68dba7939763de5dc9e1ece537b4143f1e1ecfb55df91e2222803",
+          "ms": 41366
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00d6278e4bbd102c2b6f44c9507d3578bfcb6321536bd291c72416723e542b058b",
+          "ms": 42690
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00d908857169cc5f20150d33c5bbfb6348817a558f4d60b7b0fdd02f6198c1e449",
+          "ms": 41337
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "007eac8214df8fac44389d9cd2555ebc812a4cc0ca8fc8fbf398e61a5cac31d6eb",
+          "ms": 42695
+        },
+        {
+          "circuit": "sealArtwork",
+          "txId": "00288da6b1016c66c4074baedaf67bb0ed8fbb0e8ee9829a04349ff41ce21be5c5",
+          "ms": 17341
+        },
+        {
+          "circuit": "mint",
+          "txId": "000f2f6092ab6a22ea4c8c754da29b2883d4b3ab6355feb29ab98d3691c16c8d95",
+          "ms": 18676
+        }
+      ]
+    },
+    {
+      "tokenId": 2,
+      "bytes": 20236,
+      "chunks": 10,
+      "transactions": 13,
+      "sha256": "18a829fd73a6b3b311fb99c3c5a0cab9732143b8760dd0f784b4c59d72ad830d",
+      "hash": "5447452e548f4761e62a1223286b22b82abf7b555750f23909f874033ad092f7",
+      "txs": [
+        {
+          "circuit": "beginArtwork",
+          "txId": "0073dcffdbc3469034c99e8cb8f2bfc83b4db1f135807374e9aa78f3dea607e255",
+          "ms": 17298
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "0089e0de7c506afabac4fc95f719fefb1d3a5919a2e4bacf433678b054a5ce8fd4",
+          "ms": 42692
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00951671220290d31f78cffb2ad2f13009972bd9221d5ee3b5938f8a82a16c6706",
+          "ms": 41353
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "0057add02cab80a799e8b65d42d9bd68380290b015ffd7b378a40c114c7439a623",
+          "ms": 42693
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00fab32bee178b163259a82c8a8f2e201f609a627036900ca5eb7182cff97e976b",
+          "ms": 41352
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00646650b205cf498bbd0dc8454ba415da3f65f7aee033fc37ebe258bc5cde3c0a",
+          "ms": 42684
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "0087b7c7b1182d145a7e4dec55c1f0634e1bc0196492d20f94b1adff0cc377d4be",
+          "ms": 41358
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "004737d66a594727bde044bf1c4c95ad86abdf6d7827684467d2c13b716c670330",
+          "ms": 42687
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00c48f4e3e33de215a9ce34aad81bc007195d8f85f993401681e9fe27cf6471541",
+          "ms": 41352
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "009a7858d33433f2645a7baf9db37e1b3022f635c131ee7de0dd693454c57e1d97",
+          "ms": 42698
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00181542ab14bb78324a3c5b21f364aa01c730a6b792f639e2e7aa7f0879522bf1",
+          "ms": 41359
+        },
+        {
+          "circuit": "sealArtwork",
+          "txId": "0091c9f883a4a0c6af7f6d30d3cb400254d1479ff2eab44d653cc6b0d2d276aac1",
+          "ms": 18679
+        },
+        {
+          "circuit": "mint",
+          "txId": "00040f5300496e615b3a03a82bc79224b7f7e1f4e96b1462009a37557c976f82e9",
+          "ms": 17333
+        }
+      ]
+    },
+    {
+      "tokenId": 3,
+      "bytes": 20329,
+      "chunks": 10,
+      "transactions": 13,
+      "sha256": "9e790ac3227d298ae31393917abc085d85c1cad09a73059a9f559afc12bff92b",
+      "hash": "5234ebb53deefd2c00a321ad041efa69036d31e606345cf3daabab2c2a00ff49",
+      "txs": [
+        {
+          "circuit": "beginArtwork",
+          "txId": "003179a92148b7697df0ef07558fb342ddb452d04dbf110ef67f7cb0f0196e2d34",
+          "ms": 18628
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "001cbfe38a111e7fd19bd7039c2ebfe5e8f34b264aa09999d235ae00d75ba59665",
+          "ms": 41337
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00e6bd468416c41bc2ed9a0c70bf8b146ee9e505d52a911e0328fafaab713a182e",
+          "ms": 42696
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "008504812014ea2704b6abb09e5a0d44886813f74b245fcf060b9bbbe3164128d4",
+          "ms": 41349
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "000c092513d9b2658146f121763c51fcdee8be2382b8f1c1f75739c43d37b10b98",
+          "ms": 42693
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00b621e2318c3978dd8cb6b25df8d7f9d435616cea8a27da9fac06925b0baa35aa",
+          "ms": 41345
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00cb7ce379aaa935a5689d7d0b9df89b6ae2dab13bcdbf8d1ece04be60e60fa9b2",
+          "ms": 42691
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00f60f1361268bb51d6bd2fee2a7e8eb3524e9d7e03d7ded93857fe04a55fd894d",
+          "ms": 41354
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00d70a85b4e984e64b52dabb854e19153c17f058a0fa35735c402aa59c0d43d2bf",
+          "ms": 42695
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00551e88b5df0f8a55411f92c8479e13900249b22b710859d6efcf7d33dab30932",
+          "ms": 41353
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00934b6acb99237b30082d1d5bdcada01e5f06a6e59e63b39c3e7bc48d783799c3",
+          "ms": 41349
+        },
+        {
+          "circuit": "sealArtwork",
+          "txId": "00d185a935a91d771c5f846d2dbbbc8be9e36a2a5bb5b17526168700bda324c36e",
+          "ms": 18673
+        },
+        {
+          "circuit": "mint",
+          "txId": "005ba6d6f6a65b51fed83c763a59a261b8f3237542d210389f7e710a9a82398c71",
+          "ms": 17336
+        }
+      ]
+    },
+    {
+      "tokenId": 4,
+      "bytes": 20380,
+      "chunks": 10,
+      "transactions": 13,
+      "sha256": "f881cc7595adff2cbe383d12e42f9f7931452e9ac4790a5c63e18da17ca7c410",
+      "hash": "89351afc9e2586d9ee088c4884875519c21c0a589c9cc8cbe8cd8874c0d5176b",
+      "txs": [
+        {
+          "circuit": "beginArtwork",
+          "txId": "00a32058fe7c54b06c35061c3fd12a0e045212150ac947804ca59b1fc16c3922c0",
+          "ms": 18626
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "0009aa93c6842cc9772f2ef943a8dc597e7ae4a31b4e3b1dd377e3a1bac59d52d6",
+          "ms": 41346
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "0027e0a5c0af35717e3b136602c010f6ff6f84506f5f96a06a9154cea5bd1adbf3",
+          "ms": 42682
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00854f3940d1561a3d1b74853ddbe528b0e0f510f44d200daf835908f202db3db8",
+          "ms": 41360
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00413915afb141a8f0a700ade015f2c1506ed56d198e4ab0a893a631def400f926",
+          "ms": 42682
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "0025d7b7f596935e5a5cba1f72d7143cd2c12a922d41b41fdaa9197f0b93fd6a25",
+          "ms": 41351
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "000f2eb819f659a1ddcb86a7b33e94acbc7ab09fc35ab44708bb1780eef23329c6",
+          "ms": 42685
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00a3964a13ccf9bbe6717aab65aed11a628303b53d278b6d0837761ac12c9321cf",
+          "ms": 41349
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00fbd4fc9de256f82a9e97529aeb5f1a5029c554584d4e05d74d88b2e44f75d235",
+          "ms": 42689
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00daf6e686ccc1f5f22106dcb2fdb5e3b4d18d0b02f3320dad66f447f40b2ffcf2",
+          "ms": 41348
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00ad1344f5622a4fd96102d3fc74a40a7f8bfdba3e7e4b0a5a31399da8e4e97520",
+          "ms": 42678
+        },
+        {
+          "circuit": "sealArtwork",
+          "txId": "004fc831e32c5f9b544dee08f94edf8db6c7cdac931bbbed19e196eaddd2c84289",
+          "ms": 17339
+        },
+        {
+          "circuit": "mint",
+          "txId": "0025a5df56e0de0df4ed8221ba60170854ab824b40257ece1847a09915cb9cd1b3",
+          "ms": 18671
+        }
+      ]
+    },
+    {
+      "tokenId": 5,
+      "bytes": 20223,
+      "chunks": 10,
+      "transactions": 13,
+      "sha256": "ff42875da9f9945b4e3c1aa9fa7ac29112921b3a6077648b7e1741e43abaaae9",
+      "hash": "3a3c2bda099cdfc6d55f467b5ca96720e8705978e9ced89e0accd75ba8f5b074",
+      "txs": [
+        {
+          "circuit": "beginArtwork",
+          "txId": "00fa4b83958f81c7ea7fd1cb37744468f347ed25da12f2f7091790e0f00f790a56",
+          "ms": 17283
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00a747d59e55e1e04803d65b86f8d4355745c0f06fb75133883fe6641b0410678e",
+          "ms": 42700
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "0098567662aacd1b037625216ac9bd12ebe038ab07b76e9d46ac49933738642eee",
+          "ms": 41352
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00ab2c173b5b6b16e1d813026ef09233a16e39a27bdb6c74bcb40a4c9cca6a3bf2",
+          "ms": 42679
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00fe7a57ac05557b3c9495db2f5db39c7d5f34feaf672d289d6b83c37a3c996010",
+          "ms": 41367
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "009e5cb0602a93f11e539deea859bb684451fc239f84701a3341c8edf8a8192ca6",
+          "ms": 42691
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00eb7627837c61f380057a0cdfeb85bbb1d4588b651180a116fd5a6a0dbc78e4e5",
+          "ms": 41359
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00c0fa614b264c23a9a60b1acbaff77f0108abefbece07900770b5bbb42d7fdf9c",
+          "ms": 42679
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "000fe6e35800e3a4a16d2ea674130eb9d9586a747896d29ffa5bcda1084e55b467",
+          "ms": 41363
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "006d05cb8a3658285e1c943f6414b59b4ca4f7c4e4e4accda406b78ef77d8af10d",
+          "ms": 42685
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "0046671925179740ce70c4de0cfb18a882fd5dfa05272387f5cfcf9a8ad284541c",
+          "ms": 41346
+        },
+        {
+          "circuit": "sealArtwork",
+          "txId": "00e0622b91c31be4b61abfe0331084ff876be25f1b6f1a770aceec90ab60ac9e92",
+          "ms": 18677
+        },
+        {
+          "circuit": "mint",
+          "txId": "00c0fd768104e8c6d277f85de6e48398b6985889950069888f972667b54f722e16",
+          "ms": 17343
+        }
+      ]
+    },
+    {
+      "tokenId": 6,
+      "bytes": 20440,
+      "chunks": 10,
+      "transactions": 13,
+      "sha256": "a002a1c3134e49915658a07d8463ec9b0cf4290690c0380314c6f56f05ea2b73",
+      "hash": "b7dca687e027a85ec70c7c61498c864d57d1672cf92a72135b7db942c261f1ad",
+      "txs": [
+        {
+          "circuit": "beginArtwork",
+          "txId": "008859fb137c66184c2f60e05b28b0d63904a0b72578a1e174bdcbb15faf0b6caf",
+          "ms": 18603
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00a9d59ddd7559a7172dba807b813a73880c1ca5d901c320ca652342f53321b9d7",
+          "ms": 41353
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "0041d3b967b13fb9078ffdf22cf092089d48aea7149f7941f01eaf79912c022849",
+          "ms": 42677
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00f686f6bbd1f899dd1dd7a58b7e553f163ece98169b86bda42a48c1e0c19e4bde",
+          "ms": 41352
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00c4bfb116def5ce5c72e460d545729d3bd5555a8961d253e2ab060d86c234c2b7",
+          "ms": 42687
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "0073b00b10e153bbc7d881afaab1a51809e4b9c69bf379872650e00101a0d96ad8",
+          "ms": 41354
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "004e8ca5362a5c531d78ff8946c46fa37e332a9aed30238cb1597a483d701f4064",
+          "ms": 42685
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "008cc67360560ea5264ea9e2c5b7abe167c9d6b0308bedeeee718fe1e2e0a22047",
+          "ms": 41353
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00d3b5b056a2ac5cf68c897e25e90b106c2e9445040d0181740abab9f7c53a7bbe",
+          "ms": 42692
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "0076e049a00eaca1abb8a11410e0e58e5ec521a9981a4fa66a842bb5594a2d8116",
+          "ms": 41364
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00db69a9984ea8d2c25567c3e044601e27a213d75b877d38ddf659a00d52eb592a",
+          "ms": 42683
+        },
+        {
+          "circuit": "sealArtwork",
+          "txId": "00a813ca0f657288f8cdf2d43278839516239ad5dcba7a8a91fd0cb1560390ce6e",
+          "ms": 17335
+        },
+        {
+          "circuit": "mint",
+          "txId": "00ab6aec992adfe608b7abdd6e96c9c703e41ec64757f8f8839f05dc24eed62da5",
+          "ms": 17340
+        }
+      ]
+    },
+    {
+      "tokenId": 7,
+      "bytes": 20754,
+      "chunks": 11,
+      "transactions": 14,
+      "sha256": "5bdebd4b19ed1358ca731a5c5967c41afd54d51dbead3a5a05c5fffbd772ce16",
+      "hash": "ac3022ef6f0f82ff920fb43c576308070c63e0b210df26b347e4c1978d1265b9",
+      "txs": [
+        {
+          "circuit": "beginArtwork",
+          "txId": "006335afc59d947b394b94a7d5c8bb8d22628b9e769f1d320e326b15b54727f15c",
+          "ms": 18614
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00aa178d7a778a780cb7badf103e0d3b5690b0b1a07ac523f316c18c32e5e1573e",
+          "ms": 41357
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "0065dbde3ccfc15335c7b37756171abebe082c047e9161e173c8697b084bae2fe6",
+          "ms": 42677
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "000cc7c80956153569d74dcf0c90983db38e7642316a79f1b06b776ebf89f43ee6",
+          "ms": 41362
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00cc5f11ba65ab0b0f35d4a8e1700d1536e669b25b1db4f88b8208d1e832331dd8",
+          "ms": 42691
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "0024618e87858b73ee6c9e81cef5b5a0242027c495258047619e3e559d296600dd",
+          "ms": 41360
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00d2c7d01587ad049dd7f05fd3943e9fde0a8cd32ba75b71d160ec4612ece2cd63",
+          "ms": 42682
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "001f464f7786f6e36fcb0b28cae826146dfa22d1bf64c695e6f1b3b17519481c90",
+          "ms": 41364
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "001fe8b743c22d476e0c02a9ea8350f3df95bb3f68a9687e1ae43e7fed798bd969",
+          "ms": 42678
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "001f44b893a29651addcf9fc3a2c6d0c00761113d3fe99134f54caa8b381f46542",
+          "ms": 41357
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "003fe192e36bf81d80f2a7acf9c2020f1e86b0a0b9f91feea3c04f36856dbf959f",
+          "ms": 42686
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00959d99e6f4170bc9a9ec37391465ba2fe788b914e3fa9e576c7765a37e814dc5",
+          "ms": 41350
+        },
+        {
+          "circuit": "sealArtwork",
+          "txId": "00ad7583560308a5e6af419d99966296903e634652f1178add3994701525621060",
+          "ms": 18672
+        },
+        {
+          "circuit": "mint",
+          "txId": "004b6ca8cafe180f440d859acb74290180a0458fc5bee67f4b9d5ee4ea678cb149",
+          "ms": 17339
+        }
+      ]
+    },
+    {
+      "tokenId": 8,
+      "bytes": 20165,
+      "chunks": 10,
+      "transactions": 13,
+      "sha256": "f07f8e3a7430b747c87d789f8a57a35584724da7a00c3680e924e9fa0e53c60d",
+      "hash": "7d11ce2103e697b11204d43078e994fb1e87b95678fa907f52aa4c09b75e4aee",
+      "txs": [
+        {
+          "circuit": "beginArtwork",
+          "txId": "00140c102b7a83d26c2a2a72164eff222e00d7918e5581ed20f90673982f1f07e0",
+          "ms": 18595
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00971d5e6aeb5677061191d7f49ca45264742d69601a8fc556a7fe7153318b456b",
+          "ms": 41348
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00da97eed4bb565d88525b726dcf233ad17f2317007461a84372ed5639523b0fdb",
+          "ms": 42678
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "0002ad44992977909ec9acd5a7d4ca41e39506dadc7d311ce0d9201343285dfa86",
+          "ms": 41349
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "008550f0513402c3141807be1c74dcf4b12e3954517d9f6b26c577aa18c310bca2",
+          "ms": 42702
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "002779ef5d2f87a307bd79bee07e52976bacc2db5b3268304d9124c9dd90379a1d",
+          "ms": 41356
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00a4f731965549d66d852779bf4eca82a3186b15e625a491474724f6ef3f48a1db",
+          "ms": 42689
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "006da06febfdb31a0bbae4f530d2215007297c2e6e4cc97f7ceea77fa40698164c",
+          "ms": 41361
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00527c9983b6ca08c6cfe361fe71ef9f31d3035d3e2365be3eb083ec791c31f611",
+          "ms": 42689
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "00f3901af1368e7fac8a6b556746c55b3c98ee250469d27dadc81f0600288096d5",
+          "ms": 41348
+        },
+        {
+          "circuit": "appendChunk",
+          "txId": "002af81cabed9c08b8a4c82db6715bff51ee2d73dbe103a1ea3fdd1b780733c6ae",
+          "ms": 42691
+        },
+        {
+          "circuit": "sealArtwork",
+          "txId": "00ff45e159675992002bcdcf1dfca9b2a4ac8e0d702e8e3fbe07c44c34250206af",
+          "ms": 17343
+        },
+        {
+          "circuit": "mint",
+          "txId": "00c3fc2f549be4975a4a2c0cd80938af25866fe1a788cacdc69ef9e89e392a8b4e",
+          "ms": 18671
+        }
+      ]
+    }
+  ],
+  "measuredAt": "2026-12-31T22:31:20.925Z"
+}
