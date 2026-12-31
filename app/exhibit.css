@@ -721,11 +721,8 @@
   inset: -5px;
   border-radius: 50%;
 }
-.world .node:nth-child(2):before {
-  animation-delay: -1s;
-}
-.world .node:nth-child(3):before {
-  animation-delay: -2s;
+.world .node:before {
+  animation-delay: inherit;
 }
 .lite .panelFallback {
   background-color: #15192833;
@@ -759,8 +756,12 @@
   .world .node {
     width: 33px;
   }
-  .world .node:nth-child(2) span {
+  .world .node.alignRight span {
     right: 0;
+  }
+  .world .node span {
+    font-size: 11px;
+    padding: 6px 10px;
   }
 }
 @media (max-height: 590px) and (min-aspect-ratio: 4/5) {

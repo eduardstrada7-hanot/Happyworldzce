@@ -9,8 +9,14 @@ import {
   ArrowDown,
   ArrowUp,
   Droplet,
+  HeartPulse,
   PawPrint,
+  Baby,
+  Compass,
+  Wheat,
   BookOpen,
+  House,
+  Waves,
   Pause,
   Play,
   LayoutGrid,
@@ -24,6 +30,17 @@ import { studioURL } from '../src/submissions'
 import { useJourney } from '../src/useJourney'
 
 const Stage = dynamic(() => import('../src/Stage'), { ssr: false })
+const treeMarks = [
+  { x: 21, y: 35, Icon: Droplet },
+  { x: 50, y: 16, Icon: HeartPulse },
+  { x: 74, y: 22, Icon: PawPrint },
+  { x: 85, y: 34, Icon: Baby },
+  { x: 33, y: 18, Icon: Compass },
+  { x: 15, y: 43, Icon: Wheat },
+  { x: 63, y: 63, Icon: BookOpen },
+  { x: 41, y: 48, Icon: House },
+  { x: 78, y: 40, Icon: Waves },
+]
 class Boundary extends Component<{ fail: () => void; children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
   static getDerivedStateFromError() {
@@ -185,24 +202,23 @@ export default function Home() {
           </Boundary>
         )}
         <div className="treeTargets" inert={step !== 0}>
-          {[
-            [0, 21, 35],
-            [2, 74, 22],
-            [6, 63, 63],
-          ].map(([n, x, y]) => (
-            <button
-              key={n}
-              style={{ left: x + '%', top: y + '%' }}
-              onClick={() => open(n)}
-              aria-label={'Explore ' + causes[n].title}
-              className="node"
-            >
-              {n === 0 ? <Droplet /> : n === 2 ? <PawPrint /> : <BookOpen />}
-              <span>
-                {causes[n].title} <ArrowUpRight size={13} />
-              </span>
-            </button>
-          ))}
+          {causes.map((cause, n) => {
+            const { x, y, Icon } = treeMarks[n]
+            return (
+              <button
+                key={cause.id}
+                style={{ left: x + '%', top: y + '%', animationDelay: n * -0.35 + 's' }}
+                onClick={() => open(n)}
+                aria-label={'Explore ' + cause.title}
+                className={'node' + (x < 28 ? ' alignLeft' : x > 72 ? ' alignRight' : '')}
+              >
+                <Icon />
+                <span>
+                  {cause.title} <ArrowUpRight size={13} />
+                </span>
+              </button>
+            )
+          })}
         </div>
         <div className="gallery" inert={!gallery}>
           <div className="galleryLabel kicker">
