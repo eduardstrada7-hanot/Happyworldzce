@@ -416,6 +416,8 @@ nav :is(button, a)[aria-current]:before {
 .node span {
   position: absolute;
   top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
   white-space: nowrap;
   background: #050925ed;
   padding: 5px 13px;
@@ -424,6 +426,15 @@ nav :is(button, a)[aria-current]:before {
   font-size: 12px;
   opacity: 0;
   transition: opacity 0.2s;
+}
+.node.alignLeft span {
+  left: 0;
+  transform: none;
+}
+.node.alignRight span {
+  left: auto;
+  right: 0;
+  transform: none;
 }
 .node:hover,
 .node:focus-visible {
