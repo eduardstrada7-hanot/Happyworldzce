@@ -1,0 +1,98 @@
+{
+  "network": "local",
+  "contractAddress": "61cfd58b84391d6f1e6b84d97689b8eaee2b3fee6d8918fdccbeca4bfe67b5ab",
+  "deployDust": 6.94487,
+  "callDust": 124.07755,
+  "totalDust": 131.02242,
+  "totalBytes": 162827,
+  "artworks": [
+    {
+      "tokenId": 1,
+      "bytes": 20300,
+      "chunks": 10,
+      "transactions": 13,
+      "dust": 15.54892,
+      "begin": 0.72759,
+      "appendAvg": 1.330353,
+      "seal": 0.70425,
+      "mint": 0.81355
+    },
+    {
+      "tokenId": 2,
+      "bytes": 20236,
+      "chunks": 10,
+      "transactions": 13,
+      "dust": 15.61667,
+      "begin": 0.77167,
+      "appendAvg": 1.331593,
+      "seal": 0.71851,
+      "mint": 0.81056
+    },
+    {
+      "tokenId": 3,
+      "bytes": 20329,
+      "chunks": 10,
+      "transactions": 13,
+      "dust": 15.57721,
+      "begin": 0.75371,
+      "appendAvg": 1.344572,
+      "seal": 0.72882,
+      "mint": 0.64896
+    },
+    {
+      "tokenId": 4,
+      "bytes": 20380,
+      "chunks": 10,
+      "transactions": 13,
+      "dust": 15.30041,
+      "begin": 0.69757,
+      "appendAvg": 1.318405,
+      "seal": 0.70267,
+      "mint": 0.71612
+    },
+    {
+      "tokenId": 5,
+      "bytes": 20223,
+      "chunks": 10,
+      "transactions": 13,
+      "dust": 15.25591,
+      "begin": 0.69752,
+      "appendAvg": 1.31383,
+      "seal": 0.70262,
+      "mint": 0.71747
+    },
+    {
+      "tokenId": 6,
+      "bytes": 20440,
+      "chunks": 10,
+      "transactions": 13,
+      "dust": 15.32201,
+      "begin": 0.69757,
+      "appendAvg": 1.320205,
+      "seal": 0.70297,
+      "mint": 0.71942
+    },
+    {
+      "tokenId": 7,
+      "bytes": 20754,
+      "chunks": 11,
+      "transactions": 14,
+      "dust": 16.06156,
+      "begin": 0.69757,
+      "appendAvg": 1.267627,
+      "seal": 0.70267,
+      "mint": 0.71742
+    },
+    {
+      "tokenId": 8,
+      "bytes": 20165,
+      "chunks": 10,
+      "transactions": 13,
+      "dust": 15.39486,
+      "begin": 0.69757,
+      "appendAvg": 1.32774,
+      "seal": 0.70337,
+      "mint": 0.71652
+    }
+  ]
+}

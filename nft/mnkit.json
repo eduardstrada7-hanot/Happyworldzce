@@ -1,0 +1,147 @@
+{
+  "name": "key-breaths",
+  "template": "example",
+  "witnesses": false,
+  "mnkit": "0.2.1",
+  "toolchain": {
+    "compact": {
+      "compiler": "0.37.0",
+      "language": "0.29",
+      "cli": "0.5.3",
+      "installerSha256": "5ad9c8f53dd09c39ebd4290dc47d1742d36b01ad65859eed41e7658ac65bdff8"
+    },
+    "node": "22",
+    "npm": {
+      "midnight-js": "6.0.0",
+      "testkit-js": "6.0.0",
+      "compact-runtime": "0.22.0",
+      "wallet-sdk": "2.0.1",
+      "wallet-sdk-abstractions": "3.0.0",
+      "wallet-sdk-address-format": "4.0.1",
+      "dapp-connector-api": "4.1.0",
+      "vitest": "5.1.2",
+      "vite": "6.4.6"
+    },
+    "images": {
+      "midnightntwrk/proof-server": "9.0.2",
+      "midnightntwrk/indexer-standalone": "4.4.200",
+      "midnightntwrk/midnight-node": "2.1.300"
+    },
+    "networks": {
+      "local": {
+        "networkId": "undeployed",
+        "node": "http://127.0.0.1:9944",
+        "nodeWS": "ws://127.0.0.1:9944",
+        "indexer": "http://127.0.0.1:8088/api/v4/graphql",
+        "indexerWS": "ws://127.0.0.1:8088/api/v4/graphql/ws",
+        "faucet": ""
+      },
+      "preview": {
+        "networkId": "preview",
+        "node": "https://rpc.preview.midnight.network",
+        "nodeWS": "wss://rpc.preview.midnight.network",
+        "indexer": "https://indexer.preview.midnight.network/api/v4/graphql",
+        "indexerWS": "wss://indexer.preview.midnight.network/api/v4/graphql/ws",
+        "faucet": "https://midnight-tmnight-preview.nethermind.dev/"
+      },
+      "preprod": {
+        "networkId": "preprod",
+        "node": "https://rpc.midnight-preprod.blockfrost.io",
+        "nodeWS": "wss://rpc.midnight-preprod.blockfrost.io",
+        "indexer": "https://midnight-preprod.blockfrost.io/api/v0",
+        "indexerWS": "wss://midnight-preprod.blockfrost.io/api/v0/ws",
+        "faucet": "https://midnight-tmnight-preprod.nethermind.dev/"
+      }
+    },
+    "overrides": {
+      "@midnightntwrk/wallet-sdk": "2.0.1",
+      "@midnightntwrk/ledger-v9": "1.0.2",
+      "@midnightntwrk/onchain-runtime-v4": "4.0.2",
+      "@midnightntwrk/zkir-v3": "3.2.1",
+      "vite-plugin-top-level-await/@swc/core": "1.15.47",
+      "vite-plugin-top-level-await/uuid": "11.1.1"
+    }
+  },
+  "files": {
+    ".gitignore": "c422916e7172e0b56cf667e8d08387dff226edf461c5cd53e552b458d346e08c",
+    "AGENTS.md": "d100187e2d9444d7740cf54e7747d44bfee966e6c8774a2f3f7873cf72be71e9",
+    "compose.yml": "9a15a6761bf92637dd13f5a11f14afda269ce99c8bfa89eaf130d7d4e780272b",
+    "scripts/deploy.ts": "dacf9090581885cf0696c6dc59808e150dc7480012040a9a7eb81233c5e18aca",
+    "scripts/fund-wallet.ts": "734a31beb5dd8694ce6825f271ceef6183df53beffb73c27fedc550d9a112fe3",
+    "scripts/wait-for-dust.ts": "ca705c740ce655aa63f120e4fbe3d85208810d40acef7e58d4220fa9d6002f66",
+    "src/config.ts": "71b9dbec296c6126701e8666710b617dc06f3ffb8f44f9d42b6689b5991d8d4a",
+    "src/deployments.ts": "3b51ab0f4d6f9f27d49278c864f51061076ec1d615280dbc1b92994d65e50ccb",
+    "src/providers.ts": "03810b306341e5a4901f776ea7bb86f863373b1c2a673233fa15e509ddd96469",
+    "tsconfig.json": "4a226ab02d453fc52678ce0d6ca4fd2f849f28ca22f68523f15f0e6168fe0ca3",
+    "vitest.config.ts": "899cb206b0c8aefeddf62dcca580f97cfc0c5b3a2581aaf756758b3fd277fa4c"
+  },
+  "packageBase": {
+    "package.json": {
+      "dependencies": {
+        "@midnight-ntwrk/compact-runtime": "0.22.0",
+        "@midnightntwrk/midnight-js-contracts": "6.0.0",
+        "@midnightntwrk/midnight-js-http-client-proof-provider": "6.0.0",
+        "@midnightntwrk/midnight-js-indexer-public-data-provider": "6.0.0",
+        "@midnightntwrk/midnight-js-level-private-state-provider": "6.0.0",
+        "@midnightntwrk/midnight-js-node-zk-config-provider": "6.0.0",
+        "@midnightntwrk/midnight-js-protocol": "6.0.0",
+        "@midnightntwrk/midnight-js-types": "6.0.0",
+        "@midnightntwrk/midnight-js-utils": "6.0.0",
+        "@midnightntwrk/mnkit-coins": "^0.2.1",
+        "@midnightntwrk/mnkit-sim": "^0.2.1",
+        "@midnightntwrk/mnkit-wallet": "^0.2.1",
+        "@midnightntwrk/testkit-js": "6.0.0",
+        "@midnightntwrk/wallet-sdk": "2.0.1",
+        "pino": "^9.0.0",
+        "pino-pretty": "^13.0.0",
+        "rxjs": "^7.8.2",
+        "ws": "^8.23.0"
+      },
+      "devDependencies": {
+        "@types/node": "^22.0.0",
+        "@types/ws": "^8.5.9",
+        "mnkit": "^0.2.1",
+        "typescript": "^5.7.0",
+        "vite": "6.4.6",
+        "vite-node": "^6.0.0",
+        "vitest": "^5.1.2"
+      },
+      "scripts": {
+        "compile": "mnkit compile",
+        "compile:fast": "mnkit compile --skip-zk",
+        "typecheck": "tsc --noEmit -p .",
+        "test": "NODE_OPTIONS='--experimental-vm-modules' vitest run --exclude 'src/**/*.sim.test.ts'",
+        "test:sim": "vitest run --passWithNoTests .sim.test.ts",
+        "test:local": "MIDNIGHT_NETWORK=local NODE_OPTIONS='--experimental-vm-modules' vitest run --exclude 'src/**/*.sim.test.ts'",
+        "test:preview": "MIDNIGHT_NETWORK=preview NODE_OPTIONS='--experimental-vm-modules' vitest run --exclude 'src/**/*.sim.test.ts'",
+        "test:preprod": "MIDNIGHT_NETWORK=preprod NODE_OPTIONS='--experimental-vm-modules' vitest run --exclude 'src/**/*.sim.test.ts'",
+        "env:up": "docker compose up -d --wait",
+        "env:down": "docker compose down",
+        "proof:up": "docker compose up -d --wait proof-server",
+        "proof:down": "docker compose stop proof-server",
+        "wait:dust": "vite-node scripts/wait-for-dust.ts",
+        "deploy": "mnkit deploy",
+        "deploy:preview": "mnkit deploy --network preview",
+        "deploy:preprod": "mnkit deploy --network preprod",
+        "validate": "mnkit validate",
+        "derive": "mnkit derive",
+        "fund:wallet": "vite-node scripts/fund-wallet.ts",
+        "doctor:preview": "mnkit doctor --network preview",
+        "doctor:preprod": "mnkit doctor --network preprod"
+      },
+      "overrides": {
+        "@midnightntwrk/wallet-sdk": "2.0.1",
+        "@midnightntwrk/ledger-v9": "1.0.2",
+        "@midnightntwrk/onchain-runtime-v4": "4.0.2",
+        "@midnightntwrk/zkir-v3": "3.2.1",
+        "vite-plugin-top-level-await": {
+          "@swc/core": "1.15.47",
+          "uuid": "11.1.1"
+        }
+      },
+      "engines": {
+        "node": ">=22.0.0"
+      }
+    }
+  }
+}
